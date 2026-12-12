@@ -333,17 +333,15 @@ textarea {
    VIEW TRANSITIONS
    ========================================================= */
 .view-section.view-entering {
-  animation: viewFadeSlide 0.55s var(--ease-velvet) both;
+  animation: viewFadeSlide 0.45s var(--ease-velvet);
 }
 
 @keyframes viewFadeSlide {
   from {
     opacity: 0;
-    transform: translateY(10px);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
   }
 }
 
@@ -630,7 +628,7 @@ textarea {
     #E8D8E0 46px,
     #E8D8E0 92px
   );
-  border-bottom: 1px solid var(--hairline);
+  background-attachment: fixed;
   padding: 88px 36px;
 }
 
@@ -2611,7 +2609,7 @@ textarea {
     bottom: 76px;
     left: 50%;
     transform: translateX(-50%);
-    z-index: 55;
+    z-index: 65;
     display: inline-flex;
     background: rgba(252, 251, 249, 0.96);
     backdrop-filter: blur(14px);

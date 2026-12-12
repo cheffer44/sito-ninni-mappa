@@ -109,12 +109,70 @@
       </svg>
     </div>
 
-    <!-- 2. SEZIONE CHIARA SU TESSUTO RIGATO: I MIEI DIARI DI VIAGGIO (SCORREVOLE) -->
-    <section id="sec-schedule" class="sec-striped scroll-reveal" aria-labelledby="schedule-title">
+    <!-- 2. SEZIONE SU TESSUTO RIGATO VERDE: "SECONDO IL TUO UMORE" -->
+    <section id="sec-mood" class="sec-striped scroll-reveal" aria-labelledby="moods-title">
       <div class="sec-inner">
         <div class="sec-head-split">
           <div>
-            <p class="mono-kicker">II · I MIEI DIARI DI VIAGGIO</p>
+            <p class="mono-kicker">II · ISPIRAZIONE IMMEDIATA</p>
+            <h2 id="moods-title" class="sec-title">Secondo il <em>tuo umore.</em></h2>
+          </div>
+        </div>
+
+        <div class="moods-bento-grid">
+          <button type="button" class="bento-mood-card is-hotel-mood" data-mood-cat="Hotel" data-mood-status="Tutti">
+            <span class="mono-kicker">01 · PRIORITÀ ASSOLUTA</span>
+            <h3 class="bento-mood-title">Un albergo dove restare tutto il giorno</h3>
+            <p class="bento-mood-desc">Dimore silenziose, lenzuola impeccabili e cortili dove non avere fretta di uscire.</p>
+            <span class="bento-mood-cta">Esplora gli Hotel &rarr;</span>
+          </button>
+
+          <button type="button" class="bento-mood-card" data-mood-cat="Ristoranti" data-mood-status="approved">
+            <span class="mono-kicker">02 · A TAVOLA</span>
+            <h3 class="bento-mood-title">Una cena con la luce giusta</h3>
+            <p class="bento-mood-desc">Tavoli d'angolo, cristalli sottili e cucine schiette senza effetti speciali.</p>
+            <span class="bento-mood-cta">Esplora i Ristoranti &rarr;</span>
+          </button>
+
+          <button type="button" class="bento-mood-card" data-mood-cat="Esperienze" data-mood-status="Tutti">
+            <span class="mono-kicker">03 · FUORI ROTTA</span>
+            <h3 class="bento-mood-title">Voglio sparire per un weekend</h3>
+            <p class="bento-mood-desc">Bagni termali tra la neve, traversate in gozzo al tramonto e club di vinili.</p>
+            <span class="bento-mood-cta">Esplora le Esperienze &rarr;</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SEZIONE SCURA CHIAROSCURO BORDEAUX-VIOLA: "I MIEI LUOGHI DEL CUORE" -->
+    <section id="sec-hearts" class="sec-plum scroll-reveal" aria-labelledby="hearts-portal-title">
+      <div class="sec-inner">
+        <button type="button" id="hearts-portal-btn" class="hearts-plum-stage">
+          <div class="plum-copy">
+            <span class="mono-kicker-light">III · SELEZIONE RISERVATA</span>
+            <h2 id="hearts-portal-title" class="plum-title">I miei luoghi <em>del cuore.</em></h2>
+            <p class="plum-lead">
+              Pochi hotel, poche tavole, nessuna eccezione. Gli indirizzi intoccabili in cui torno da sempre, isolati sulla mappa solo per chi entra da qui.
+            </p>
+            <span class="plum-cta">Isola sulla Mappa &rarr;</span>
+          </div>
+          <div class="plum-media">
+            <img
+              src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1200&q=85"
+              alt="Dimora alpina tra i miei luoghi del cuore"
+              loading="lazy"
+            />
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- 4. SEZIONE SU TESSUTO RIGATO BORDEAUX: I MIEI DIARI DI VIAGGIO (SCORREVOLE) -->
+    <section id="sec-schedule" class="sec-stone scroll-reveal" aria-labelledby="schedule-title">
+      <div class="sec-inner">
+        <div class="sec-head-split">
+          <div>
+            <p class="mono-kicker">IV · I MIEI DIARI DI VIAGGIO</p>
             <h2 id="schedule-title" class="sec-title">I viaggi che voglio <em>raccontarti.</em></h2>
           </div>
           <button type="button" id="schedule-open-trip-btn" class="mono-link-btn">
@@ -146,69 +204,8 @@
       </div>
     </section>
 
-    <!-- Bordo smerlato sartoriale tra tessuto verde e tessuto bordeaux -->
-    <div class="textile-scallop-seam" aria-hidden="true"></div>
-
-    <!-- 3. SEZIONE PIETRA CALDA: "SECONDO IL TUO UMORE" -->
-    <section id="sec-mood" class="sec-stone scroll-reveal" aria-labelledby="moods-title">
-      <div class="sec-inner">
-        <div class="sec-head-split">
-          <div>
-            <p class="mono-kicker">III · ISPIRAZIONE IMMEDIATA</p>
-            <h2 id="moods-title" class="sec-title">Secondo il <em>tuo umore.</em></h2>
-          </div>
-        </div>
-
-        <div class="moods-bento-grid">
-          <button type="button" class="bento-mood-card is-hotel-mood" data-mood-cat="Hotel" data-mood-status="Tutti">
-            <span class="mono-kicker">01 · PRIORITÀ ASSOLUTA</span>
-            <h3 class="bento-mood-title">Un albergo dove restare tutto il giorno</h3>
-            <p class="bento-mood-desc">Dimore silenziose, lenzuola impeccabili e cortili dove non avere fretta di uscire.</p>
-            <span class="bento-mood-cta">Esplora gli Hotel &rarr;</span>
-          </button>
-
-          <button type="button" class="bento-mood-card" data-mood-cat="Ristoranti" data-mood-status="approved">
-            <span class="mono-kicker">02 · A TAVOLA</span>
-            <h3 class="bento-mood-title">Una cena con la luce giusta</h3>
-            <p class="bento-mood-desc">Tavoli d'angolo, cristalli sottili e cucine schiette senza effetti speciali.</p>
-            <span class="bento-mood-cta">Esplora i Ristoranti &rarr;</span>
-          </button>
-
-          <button type="button" class="bento-mood-card" data-mood-cat="Esperienze" data-mood-status="Tutti">
-            <span class="mono-kicker">03 · FUORI ROTTA</span>
-            <h3 class="bento-mood-title">Voglio sparire per un weekend</h3>
-            <p class="bento-mood-desc">Bagni termali tra la neve, traversate in gozzo al tramonto e club di vinili.</p>
-            <span class="bento-mood-cta">Esplora le Esperienze &rarr;</span>
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. SEZIONE SCURA CHIAROSCURO BORDEAUX-VIOLA: "I MIEI LUOGHI DEL CUORE" -->
-    <section id="sec-hearts" class="sec-plum scroll-reveal" aria-labelledby="hearts-portal-title">
-      <div class="sec-inner">
-        <button type="button" id="hearts-portal-btn" class="hearts-plum-stage">
-          <div class="plum-copy">
-            <span class="mono-kicker-light">IV · SELEZIONE RISERVATA</span>
-            <h2 id="hearts-portal-title" class="plum-title">I miei luoghi <em>del cuore.</em></h2>
-            <p class="plum-lead">
-              Pochi hotel, poche tavole, nessuna eccezione. Gli indirizzi intoccabili in cui torno da sempre, isolati sulla mappa solo per chi entra da qui.
-            </p>
-            <span class="plum-cta">Isola sulla Mappa &rarr;</span>
-          </div>
-          <div class="plum-media">
-            <img
-              src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1200&q=85"
-              alt="Dimora alpina tra i miei luoghi del cuore"
-              loading="lazy"
-            />
-          </div>
-        </button>
-      </div>
-    </section>
-
-    <!-- 5. SEZIONE CHIARA SU TESSUTO RIGATO: LE 6 CATEGORIE (HOTEL PROTAGONISTA) -->
-    <section id="sec-categories" class="sec-striped scroll-reveal" aria-label="Tutte le categorie">
+    <!-- 5. SEZIONE SU TESSUTO RIGATO BORDEAUX: LE 6 CATEGORIE (HOTEL AL CENTRO) -->
+    <section id="sec-categories" class="sec-stone scroll-reveal" aria-label="Tutte le categorie">
       <div class="sec-inner">
         <div class="sec-head-split">
           <div>
