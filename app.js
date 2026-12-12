@@ -46,10 +46,16 @@
     // Esplora Dashboard
     heroSearchForm: document.getElementById('hero-search-form'),
     heroSearchInput: document.getElementById('hero-search-input'),
-    heartsGrid: document.getElementById('hearts-grid'),
+    categoryIndexRows: document.querySelectorAll('#category-index .category-index-row'),
+    floatingPostcard: document.getElementById('floating-postcard'),
+    floatingPostcardImg: document.getElementById('floating-postcard-img'),
+    floatingPostcardCaption: document.getElementById('floating-postcard-caption'),
     cityCarousel: document.getElementById('city-guide-carousel'),
-    newVenuesGrid: document.getElementById('new-venues-grid'),
-    pathCards: document.querySelectorAll('.path-card'),
+    cityPrevBtn: document.getElementById('city-prev-btn'),
+    cityNextBtn: document.getElementById('city-next-btn'),
+    heartsGrid: document.getElementById('hearts-grid'),
+    recentApprovedList: document.getElementById('recent-approved-list'),
+    recentWishlistList: document.getElementById('recent-wishlist-list'),
 
     // Mappa Mondiale
     mapSearchInput: document.getElementById('map-search-input'),
@@ -122,13 +128,19 @@
   }
 
   // =========================================================
-  // NAVIGATION BETWEEN VIEWS
+  // NAVIGATION WITH SMOOTH TRANSITIONS
   // =========================================================
   function switchView(viewName, options = {}) {
     state.currentView = viewName;
 
     Object.entries(els.views).forEach(([key, section]) => {
-      section.classList.toggle('hidden', key !== viewName);
+      const isTarget = key === viewName;
+      section.classList.toggle('hidden', !isTarget);
+      if (isTarget) {
+        section.classList.remove('view-entering');
+        void section.offsetWidth;
+        section.classList.add('view-entering');
+      }
     });
 
     els.navTabs.forEach((tab) => {
@@ -141,7 +153,7 @@
       renderMapView(Boolean(options.refocusMap));
       setTimeout(() => {
         if (map) map.invalidateSize();
-      }, 60);
+      }, 80);
     } else if (viewName === 'salvati') {
       renderSavedView();
     }
@@ -150,10 +162,152 @@
   }
 
   // =========================================================
-  // VIEW 1: ESPLORA (DASHBOARD)
+  // EDITORIAL PARALLAX & SCROLL REVEAL
+  // =========================================================
+  function initEditorialParallax() {
+    const imgs = document.querySelectorAll('.parallax-img');
+    if (!imgs.length || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    let ticking = false;
+    const updateParallax = () => {
+      const scrollY = window.scrollY;
+      imgs.forEach((img) => {
+        const speed = parseFloat(img.dataset.parallax || '0.12');
+        const offset = Math.min(Math.max(scrollY * speed, -40), 55);
+        img.style.transform = `translate3d(0, ${offset}px, 0)`;
+      });
+      ticking = false;
+    };
+
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (state.currentView !== 'esplora' || ticking) return;
+        ticking = true;
+        requestAnimationFrame(updateParallax);
+      },
+      { passive: true }
+    );
+  }
+
+  function initScrollReveal() {
+    const sections = document.querySelectorAll('.scroll-reveal');
+    if (!sections.length) return;
+
+    if (!('IntersectionObserver' in window)) {
+      sections.forEach((s) => s.classList.add('is-visible'));
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+    );
+
+    sections.forEach((s) => observer.observe(s));
+  }
+
+  // =========================================================
+  // FLOATING POSTCARD ON CATEGORY INDEX (DESKTOP)
+  // =========================================================
+  function initFloatingPostcard() {
+    const postcard = els.floatingPostcard;
+    if (!postcard) return;
+
+    let targetX = -999;
+    let targetY = -999;
+    let currentX = -999;
+    let currentY = -999;
+    let isHovered = false;
+    let rafId = null;
+
+    const animate = () => {
+      currentX += (targetX - currentX) * 0.16;
+      currentY += (targetY - currentY) * 0.16;
+      postcard.style.transform = `translate3d(${currentX}px, ${currentY}px, 0) rotate(-3deg) scale(${isHovered ? 1 : 0.92})`;
+
+      if (isHovered || Math.abs(targetX - currentX) > 0.5) {
+        rafId = requestAnimationFrame(animate);
+      } else {
+        rafId = null;
+      }
+    };
+
+    els.categoryIndexRows.forEach((row) => {
+      row.addEventListener('mouseenter', (e) => {
+        if (window.innerWidth <= 860) return;
+        els.floatingPostcardImg.src = row.dataset.catImg;
+        els.floatingPostcardCaption.textContent = row.dataset.catLabel;
+        isHovered = true;
+        postcard.classList.add('visible');
+
+        targetX = e.clientX + 26;
+        targetY = e.clientY - 90;
+        if (currentX < -500) {
+          currentX = targetX;
+          currentY = targetY;
+        }
+        if (!rafId) rafId = requestAnimationFrame(animate);
+      });
+
+      row.addEventListener('mousemove', (e) => {
+        if (window.innerWidth <= 860) return;
+        targetX = Math.min(e.clientX + 26, window.innerWidth - 260);
+        targetY = Math.max(84, Math.min(e.clientY - 95, window.innerHeight - 230));
+      });
+
+      row.addEventListener('mouseleave', () => {
+        isHovered = false;
+        postcard.classList.remove('visible');
+      });
+
+      row.addEventListener('click', () => {
+        isHovered = false;
+        postcard.classList.remove('visible');
+        state.filters = {
+          search: '',
+          status: 'Tutti',
+          category: row.dataset.cat,
+          city: 'Tutte',
+          budget: 'Tutti'
+        };
+        switchView('mappa', { refocusMap: true });
+      });
+    });
+  }
+
+  // =========================================================
+  // VIEW 1: ESPLORA DASHBOARD RENDERING
   // =========================================================
   function renderEsploraDashboard() {
-    // 1. I Luoghi del Cuore di Ludovica
+    // 1. Carosello City Guide
+    els.cityCarousel.innerHTML = CITY_GUIDES.map((g) => {
+      const count = VENUES.filter((v) => v.city === g.city).length;
+      return `
+        <button type="button" class="city-cover-card" data-city-guide="${escapeHtml(g.city)}">
+          <div class="city-cover-img">
+            <img src="${escapeHtml(g.image)}" alt="${escapeHtml(g.city)}" loading="lazy" onerror="this.onerror=null;this.src='${FALLBACK_IMAGE}';" />
+            <div class="city-cover-overlay">
+              <span class="city-cover-issue">${escapeHtml(g.issue)}</span>
+              <span class="city-cover-name">${escapeHtml(g.city)}</span>
+            </div>
+          </div>
+          <div class="city-cover-footer">
+            <span>${count} ${count === 1 ? 'indirizzo' : 'indirizzi'}</span>
+            <span>Esplora &rarr;</span>
+          </div>
+        </button>
+      `;
+    }).join('');
+
+    // 2. I Luoghi del Cuore di Ludovica
     const heartVenues = VENUES.filter((v) => v.isHeart);
     els.heartsGrid.innerHTML = heartVenues
       .map(
@@ -169,7 +323,7 @@
           <p class="card-excerpt">${escapeHtml(v.story)}</p>
           <div class="card-link-row">
             <span>${escapeHtml(v.category)}</span>
-            <span>Apri scheda &rarr;</span>
+            <span class="heart-invite">Leggi la nota di Ludovica &rarr;</span>
           </div>
         </div>
       </article>
@@ -177,53 +331,27 @@
       )
       .join('');
 
-    // 2. Carosello City Guide
-    els.cityCarousel.innerHTML = CITY_GUIDES.map((g) => {
-      const count = VENUES.filter((v) => v.city === g.city).length;
-      return `
-        <button type="button" class="city-cover-card" data-city-guide="${escapeHtml(g.city)}">
-          <div class="city-cover-img">
-            <img src="${escapeHtml(g.image)}" alt="${escapeHtml(g.city)}" loading="lazy" onerror="this.onerror=null;this.src='${FALLBACK_IMAGE}';" />
-            <div class="city-cover-overlay">
-              <span class="city-cover-issue">${escapeHtml(g.issue)}</span>
-              <span class="city-cover-name">${escapeHtml(g.city)}</span>
-            </div>
-          </div>
-          <div class="city-cover-footer">
-            <span>${count} ${count === 1 ? 'indirizzo' : 'indirizzi'}</span>
-            <span>Mappa &rarr;</span>
-          </div>
-        </button>
-      `;
-    }).join('');
+    // 3. Appena Approvati vs Nella Mia Lista Desideri
+    const recentApproved = VENUES.filter((v) => v.status === 'approved').slice(0, 4);
+    const recentWishlist = VENUES.filter((v) => v.status === 'wishlist').slice(0, 4);
 
-    // 3. Appena aggiunti
-    const newVenues = VENUES.filter((v) => v.isNew).slice(0, 4);
-    els.newVenuesGrid.innerHTML = newVenues
-      .map(
-        (v) => `
-      <article class="heart-card" data-open-venue="${escapeHtml(v.id)}" tabindex="0">
-        <div class="heart-card-media">
-          <img src="${escapeHtml(v.images[0])}" alt="${escapeHtml(v.name)}" loading="lazy" onerror="this.onerror=null;this.src='${FALLBACK_IMAGE}';" />
-          <span class="badge-peony">Nuovo</span>
+    const renderCompItem = (v) => `
+      <button type="button" class="comp-item" data-open-venue="${escapeHtml(v.id)}">
+        <img src="${escapeHtml(v.images[0])}" alt="${escapeHtml(v.name)}" loading="lazy" onerror="this.onerror=null;this.src='${FALLBACK_IMAGE}';" />
+        <div>
+          <div class="comp-item-city">${escapeHtml(v.city)} · ${escapeHtml(v.neighborhood)}</div>
+          <div class="comp-item-name">${escapeHtml(v.name)}</div>
+          <div class="comp-item-cat">${escapeHtml(v.category)} · ${escapeHtml(v.budget)}</div>
         </div>
-        <div class="heart-card-body">
-          <div class="card-location">${escapeHtml(v.city)} · ${escapeHtml(v.category)}</div>
-          <h3 class="card-title">${escapeHtml(v.name)}</h3>
-          <p class="card-excerpt">${escapeHtml(v.story)}</p>
-          <div class="card-link-row">
-            <span>${v.status === 'approved' ? 'Approvato' : 'Lista Desideri'}</span>
-            <span>Leggi &rarr;</span>
-          </div>
-        </div>
-      </article>
-    `
-      )
-      .join('');
+      </button>
+    `;
+
+    els.recentApprovedList.innerHTML = recentApproved.map(renderCompItem).join('');
+    els.recentWishlistList.innerHTML = recentWishlist.map(renderCompItem).join('');
   }
 
   // =========================================================
-  // VIEW 2: MAPPA MONDIALE
+  // VIEW 2: MAPPA MONDIALE (OpenStreetMap gratuito)
   // =========================================================
   function initMapIfNeeded() {
     if (state.mapInitialized) return;
@@ -284,22 +412,32 @@
     });
   }
 
+  const CATEGORY_PIN_CLASSES = {
+    'Ristoranti': 'pin-cat-ristoranti',
+    'Hotel': 'pin-cat-hotel',
+    'Cocktail Bar': 'pin-cat-cocktail',
+    'Caffè & Pasticcerie': 'pin-cat-caffe',
+    'Negozi di arredamento': 'pin-cat-arredamento',
+    'Esperienze': 'pin-cat-esperienze'
+  };
+
   function createVenuePinIcon(venue, isActive) {
+    const catClass = CATEGORY_PIN_CLASSES[venue.category] || 'pin-cat-hotel';
     if (venue.status === 'wishlist') {
       return L.divIcon({
         className: 'ludovica-pin',
-        html: `<div class="pin-wishlist${isActive ? ' active' : ''}" title="In Lista Desideri">★</div>`,
-        iconSize: [24, 24],
+        html: `<div class="pin-wishlist ${catClass}${isActive ? ' active' : ''}" title="${escapeHtml(venue.category)} · In Lista Desideri">★</div>`,
+        iconSize: [25, 25],
         iconAnchor: [12, 12],
         popupAnchor: [0, -14]
       });
     }
     return L.divIcon({
       className: 'ludovica-pin',
-      html: `<div class="pin-approved${isActive ? ' active' : ''}" title="Approvato da Ludovica"></div>`,
-      iconSize: [24, 24],
-      iconAnchor: [12, 24],
-      popupAnchor: [0, -24]
+      html: `<div class="pin-approved ${catClass}${isActive ? ' active' : ''}" title="${escapeHtml(venue.category)} · Approvato da Ludovica"></div>`,
+      iconSize: [26, 26],
+      iconAnchor: [13, 26],
+      popupAnchor: [0, -26]
     });
   }
 
@@ -406,11 +544,11 @@
 
     if (refocusMap && bounds.length > 0) {
       if (state.filters.city === 'Tutte' && !hasActiveFilters()) {
-        map.flyTo(WORLD_CENTER, WORLD_ZOOM, { duration: 0.85 });
+        map.flyTo(WORLD_CENTER, WORLD_ZOOM, { duration: 0.9 });
       } else if (bounds.length === 1) {
-        map.flyTo(bounds[0], 13, { duration: 0.85 });
+        map.flyTo(bounds[0], 13, { duration: 0.9 });
       } else {
-        map.flyToBounds(bounds, { padding: [48, 48], maxZoom: 13, duration: 0.85 });
+        map.flyToBounds(bounds, { padding: [48, 48], maxZoom: 13, duration: 0.9 });
       }
     }
   }
@@ -544,11 +682,11 @@
       </div>
 
       <div class="drawer-actions">
-        <a href="${mapsUrl}" target="_blank" rel="noopener noreferrer" class="btn-primary">
-          Apri su Google Maps
+        <a href="${mapsUrl}" target="_blank" rel="noopener noreferrer" class="btn-ink btn-ink-bordeaux">
+          <span>Apri su Google Maps</span>
         </a>
-        <button type="button" class="btn-outline" id="drawer-fav-btn">
-          ${isSaved ? '♥ Salvato nei preferiti' : '♡ Salva nei preferiti'}
+        <button type="button" class="btn-ink btn-ink-peony" id="drawer-fav-btn">
+          <span>${isSaved ? '♥ Salvato nei preferiti' : '♡ Salva nei preferiti'}</span>
         </button>
       </div>
     `;
@@ -624,42 +762,39 @@
     switchView('esplora');
   });
 
-  // Hero Search -> opens Mappa Mondiale filtered
   els.heroSearchForm.addEventListener('submit', (e) => {
     e.preventDefault();
-    state.filters.search = els.heroSearchInput.value.trim();
-    state.filters.city = 'Tutte';
-    state.filters.category = 'Tutte';
-    state.filters.status = 'Tutti';
-    state.filters.budget = 'Tutti';
+    state.filters = {
+      search: els.heroSearchInput.value.trim(),
+      status: 'Tutti',
+      category: 'Tutte',
+      city: 'Tutte',
+      budget: 'Tutti'
+    };
     switchView('mappa', { refocusMap: true });
   });
 
-  // City Guide Cover Click -> opens Mappa Mondiale centered on that city
   els.cityCarousel.addEventListener('click', (e) => {
     const cityBtn = e.target.closest('[data-city-guide]');
     if (!cityBtn) return;
-    state.filters.search = '';
-    state.filters.category = 'Tutte';
-    state.filters.status = 'Tutti';
-    state.filters.budget = 'Tutti';
-    state.filters.city = cityBtn.dataset.cityGuide;
+    state.filters = {
+      search: '',
+      status: 'Tutti',
+      category: 'Tutte',
+      city: cityBtn.dataset.cityGuide,
+      budget: 'Tutti'
+    };
     switchView('mappa', { refocusMap: true });
   });
 
-  // Curated Paths Click -> opens Mappa Mondiale pre-filtered
-  els.pathCards.forEach((card) => {
-    card.addEventListener('click', () => {
-      state.filters.search = '';
-      state.filters.city = 'Tutte';
-      state.filters.budget = 'Tutti';
-      state.filters.category = card.dataset.pathCategory;
-      state.filters.status = card.dataset.pathStatus;
-      switchView('mappa', { refocusMap: true });
-    });
+  els.cityPrevBtn.addEventListener('click', () => {
+    els.cityCarousel.scrollBy({ left: -320, behavior: 'smooth' });
   });
 
-  // Map Filters
+  els.cityNextBtn.addEventListener('click', () => {
+    els.cityCarousel.scrollBy({ left: 320, behavior: 'smooth' });
+  });
+
   els.mapSearchInput.addEventListener('input', (e) => {
     state.filters.search = e.target.value;
     renderMapView(true);
@@ -696,10 +831,9 @@
   els.savedGoExploreBtn.addEventListener('click', () => switchView('esplora'));
 
   els.resetWorldBtn.addEventListener('click', () => {
-    if (map) map.flyTo(WORLD_CENTER, WORLD_ZOOM, { duration: 0.85 });
+    if (map) map.flyTo(WORLD_CENTER, WORLD_ZOOM, { duration: 0.9 });
   });
 
-  // Mobile switcher on Mappa
   els.mobileSwitchBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
       const view = btn.dataset.view;
@@ -715,7 +849,6 @@
     });
   });
 
-  // Global delegated clicks for opening cards, popups & saving hearts
   document.addEventListener('click', (e) => {
     const favBtn = e.target.closest('[data-fav-id]');
     if (favBtn) {
@@ -736,7 +869,6 @@
     }
   });
 
-  // Drawer & Modal close
   els.drawerCloseBtn.addEventListener('click', closeDrawer);
   els.drawerBackdrop.addEventListener('click', closeDrawer);
 
@@ -755,4 +887,7 @@
   // Init
   updateSavedCountUI();
   renderEsploraDashboard();
+  initEditorialParallax();
+  initScrollReveal();
+  initFloatingPostcard();
 })();

@@ -24,8 +24,8 @@
   <!-- Barra di Navigazione Principale -->
   <header class="site-header">
     <div class="header-inner">
-      <a href="#esplora" class="brand-link" data-nav="esplora" aria-label="Ludovica - Torna a Esplora">
-        <span class="brand-kicker">ARCHIVIO PERSONALE</span>
+      <a href="#esplora" class="brand-link" data-nav="esplora" aria-label="Ludovica - Torna alla Guida">
+        <span class="brand-kicker">ARCHIVIO PERSONALE &amp; TACCUINO</span>
         <span class="brand-title-row">
           <span class="brand-logo">LUDOVICA</span>
           <span class="brand-sublogo">— Le mie mappe</span>
@@ -33,19 +33,16 @@
       </a>
 
       <nav class="main-nav" aria-label="Navigazione principale">
-        <button type="button" class="nav-tab active" data-nav="esplora">Esplora</button>
+        <button type="button" class="nav-tab active" data-nav="esplora">La Guida (Home)</button>
         <button type="button" class="nav-tab" data-nav="mappa">Mappa Mondiale</button>
         <button type="button" class="nav-tab" data-nav="salvati">
-          <span>I miei salvati</span>
+          <span>I Miei Salvati</span>
           <span id="nav-saved-count" class="count-pill">0</span>
         </button>
       </nav>
 
       <div class="header-actions">
-        <button type="button" id="save-home-btn" class="btn-outline">
-          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8">
-            <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
-          </svg>
+        <button type="button" id="save-home-btn" class="btn-ink btn-ink-peony">
           <span>Salva su Home</span>
         </button>
       </div>
@@ -53,112 +50,190 @@
   </header>
 
   <!-- =========================================================
-       VISTA 1: ESPLORA (Home / Dashboard iniziale)
+       VISTA 1: ESPLORA (Dashboard / Home Editoriale)
        ========================================================= -->
-  <main id="view-esplora" class="view-section">
-    <!-- Hero Editoriale -->
+  <main id="view-esplora" class="view-section view-active">
+    <!-- 1. Hero Editoriale con Apertura Scenografica & Parallasse -->
     <section class="hero-section">
-      <div class="hero-card">
-        <div class="hero-eyebrow">QUADERNO DI VIAGGIO &amp; INDIRIZZI</div>
-        <h1 class="hero-title">Il mio taccuino di indirizzi tra tavoli giusti, stanze silenziose e botteghe che non si trovano per caso.</h1>
-        <p class="hero-subtitle">
-          Qui tengo in ordine i posti in cui torno sempre — da Milano a Tokyo — insieme a quelli che ho appena segnato in agenda per il prossimo biglietto aereo.
-        </p>
+      <div class="hero-editorial-frame double-ruled">
+        <div class="hero-text-col">
+          <div class="hero-eyebrow reveal-stagger" style="--stagger: 1;">EDIZIONE MONDIALE · ARCHIVIO PRIVATO</div>
+          <h1 class="hero-monumental reveal-stagger" style="--stagger: 2;">
+            <span class="hero-name-highlight">LUDOVICA</span>
+            <span class="hero-monumental-sub">Le mie mappe tra tavoli giusti, stanze silenziose e botteghe rare.</span>
+          </h1>
+          <p class="hero-letter reveal-stagger" style="--stagger: 3;">
+            Benvenuti nel mio quaderno personale. Qui raccolgo con ordine gli indirizzi in cui torno sempre — da Milano a Tokyo — insieme alle prossime mete segnate in agenda prima di salire su un aereo.
+          </p>
 
-        <form id="hero-search-form" class="hero-search-row" role="search">
-          <div class="hero-search-wrap">
-            <svg class="search-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8">
-              <circle cx="11" cy="11" r="8"></circle>
-              <path d="m21 21-4.35-4.35"></path>
-            </svg>
-            <input
-              type="search"
-              id="hero-search-input"
-              class="hero-search-input"
-              placeholder="Cerca una città, un ristorante, un negozio, un'esperienza…"
-              autocomplete="off"
-            />
-          </div>
-          <button type="submit" class="btn-peony-cta" id="hero-open-map-btn">
-            <span>Apri la Mappa Mondiale</span>
-            <span aria-hidden="true">&rarr;</span>
-          </button>
-        </form>
-      </div>
-    </section>
-
-    <!-- Collezione Speciale: I Luoghi del Cuore di Ludovica -->
-    <section class="dashboard-section">
-      <div class="section-header-box">
-        <div>
-          <p class="section-eyebrow">SELEZIONE ESCLUSIVA · ARCHIVIO STORICO</p>
-          <h2 class="section-title">I Luoghi del Cuore di Ludovica</h2>
+          <form id="hero-search-form" class="hero-search-row reveal-stagger" style="--stagger: 4;" role="search">
+            <div class="hero-search-wrap">
+              <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.35-4.35"></path>
+              </svg>
+              <input
+                type="search"
+                id="hero-search-input"
+                class="hero-search-input"
+                placeholder="Cerca una città, un ristorante, un negozio o un'esperienza…"
+                autocomplete="off"
+              />
+            </div>
+            <button type="submit" class="btn-ink btn-ink-bordeaux" id="hero-open-map-btn">
+              <span>Apri la Mappa Mondiale</span>
+              <span aria-hidden="true">&rarr;</span>
+            </button>
+          </form>
         </div>
-        <p class="section-caption">I miei indirizzi intoccabili di sempre: quelli in cui torno a occhi chiusi, in qualunque stagione.</p>
-      </div>
-      <div id="hearts-grid" class="hearts-grid">
-        <!-- Popolato da app.js -->
+
+        <div class="hero-media-col">
+          <div class="hero-photo-reveal" id="hero-photo-reveal">
+            <img
+              src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=1200&q=85"
+              alt="Interno editoriale di un boutique hotel parigino selezionato da Ludovica"
+              class="parallax-img"
+              data-parallax="0.14"
+            />
+            <div class="hero-photo-caption">
+              <span>PARIS · LE MARAIS</span>
+              <span>Archivio Fotografico Personale</span>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- Carosello City Guide -->
-    <section class="dashboard-section">
-      <div class="section-header-box">
+    <!-- 2. Indice delle 6 Categorie con Cartolina Fluttuante Interattiva -->
+    <section class="dashboard-section scroll-reveal" aria-labelledby="categories-index-title">
+      <div class="section-header-box double-ruled">
+        <div>
+          <p class="section-eyebrow">SOMMARIO DELL'ARCHIVIO</p>
+          <h2 id="categories-index-title" class="section-title">Sfoglia per Categoria</h2>
+        </div>
+        <p class="section-caption">Passa il cursore su una voce per sbirciare la cartolina e clicca per aprire la mappa filtrata.</p>
+      </div>
+
+      <div class="category-index-wrapper double-ruled" id="category-index">
+        <button type="button" class="category-index-row" data-cat="Ristoranti" data-cat-img="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=700&q=80" data-cat-label="Tavoli con luce morbida">
+          <span class="cat-num">I.</span>
+          <span class="cat-name">Ristoranti</span>
+          <span class="cat-meta">Osterie d'autore &amp; bistrot</span>
+          <span class="cat-arrow" aria-hidden="true">&rarr;</span>
+        </button>
+
+        <button type="button" class="category-index-row" data-cat="Hotel" data-cat-img="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=700&q=80" data-cat-label="Stanze e cortili privati">
+          <span class="cat-num">II.</span>
+          <span class="cat-name">Hotel</span>
+          <span class="cat-meta">Dimore storiche &amp; boutique</span>
+          <span class="cat-arrow" aria-hidden="true">&rarr;</span>
+        </button>
+
+        <button type="button" class="category-index-row" data-cat="Cocktail Bar" data-cat-img="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=700&q=80" data-cat-label="Martini al carrello e velluti">
+          <span class="cat-num">III.</span>
+          <span class="cat-name">Cocktail Bar</span>
+          <span class="cat-meta">Salotti serali &amp; grandi classici</span>
+          <span class="cat-arrow" aria-hidden="true">&rarr;</span>
+        </button>
+
+        <button type="button" class="category-index-row" data-cat="Caffè & Pasticcerie" data-cat-img="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=700&q=80" data-cat-label="Mattine lente al banco">
+          <span class="cat-num">IV.</span>
+          <span class="cat-name">Caffè &amp; Pasticcerie</span>
+          <span class="cat-meta">Tavolini in marmo &amp; sfogliatelle</span>
+          <span class="cat-arrow" aria-hidden="true">&rarr;</span>
+        </button>
+
+        <button type="button" class="category-index-row" data-cat="Negozi di arredamento" data-cat-img="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=700&q=80" data-cat-label="Lini, ottone e ceramiche rare">
+          <span class="cat-num">V.</span>
+          <span class="cat-name">Negozi di arredamento</span>
+          <span class="cat-meta">Antiquariati, gallerie &amp; tessuti</span>
+          <span class="cat-arrow" aria-hidden="true">&rarr;</span>
+        </button>
+
+        <button type="button" class="category-index-row" data-cat="Esperienze" data-cat-img="https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=700&q=80" data-cat-label="Bagni alpini, gozzi e vinili">
+          <span class="cat-num">VI.</span>
+          <span class="cat-name">Esperienze</span>
+          <span class="cat-meta">Itinerari &amp; momenti fuori rotta</span>
+          <span class="cat-arrow" aria-hidden="true">&rarr;</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Cartolina Fluttuante Desktop per l'Indice Categorie -->
+    <div id="floating-postcard" class="floating-postcard" aria-hidden="true">
+      <div class="postcard-frame">
+        <img id="floating-postcard-img" src="" alt="" />
+        <div id="floating-postcard-caption" class="postcard-caption"></div>
+      </div>
+    </div>
+
+    <!-- 3. Carosello "City Guide" Interattivo -->
+    <section class="dashboard-section scroll-reveal" aria-labelledby="city-guide-title">
+      <div class="section-header-box double-ruled">
         <div>
           <p class="section-eyebrow">COPERTINE &amp; DESTINAZIONI</p>
-          <h2 class="section-title">City Guide</h2>
+          <h2 id="city-guide-title" class="section-title">City Guide</h2>
         </div>
-        <p class="section-caption">Scegli una destinazione per aprire la mappa già centrata sui miei indirizzi in città.</p>
+        <div class="carousel-controls-row">
+          <p class="section-caption">Scegli una città per centrare la mappa sui miei indirizzi.</p>
+          <div class="carousel-nav-btns">
+            <button type="button" id="city-prev-btn" class="carousel-arrow-btn" aria-label="Scorri destinazioni indietro">&larr;</button>
+            <button type="button" id="city-next-btn" class="carousel-arrow-btn" aria-label="Scorri destinazioni avanti">&rarr;</button>
+          </div>
+        </div>
       </div>
       <div id="city-guide-carousel" class="city-carousel">
         <!-- Popolato da app.js -->
       </div>
     </section>
 
-    <!-- Sezione Appena aggiunti -->
-    <section class="dashboard-section">
-      <div class="section-header-box">
-        <div>
-          <p class="section-eyebrow">ULTIME SCOPERTE</p>
-          <h2 class="section-title">Appena aggiunti</h2>
+    <!-- 4. Collezione Speciale "I Luoghi del Cuore di Ludovica" -->
+    <section class="dashboard-section scroll-reveal" aria-labelledby="hearts-section-title">
+      <div class="hearts-collection-box double-ruled">
+        <div class="hearts-header">
+          <div>
+            <p class="section-eyebrow">COLLEZIONE ESCLUSIVA DELLA GUIDA</p>
+            <h2 id="hearts-section-title" class="section-title">I Luoghi del Cuore di Ludovica</h2>
+          </div>
+          <p class="section-caption">I miei sei indirizzi intoccabili di sempre: quelli in cui torno a occhi chiusi, in qualunque stagione.</p>
         </div>
-        <p class="section-caption">Le note più recenti finite sul mio taccuino tra una partenza e l'altra.</p>
-      </div>
-      <div id="new-venues-grid" class="new-venues-grid">
-        <!-- Popolato da app.js -->
+
+        <div id="hearts-grid" class="hearts-grid">
+          <!-- Popolato da app.js -->
+        </div>
       </div>
     </section>
 
-    <!-- Sezione Percorsi & Occasioni -->
-    <section class="dashboard-section">
-      <div class="section-header-box">
+    <!-- 5. Sezione "Appena Approvati" vs "Nella Mia Lista Desideri" -->
+    <section class="dashboard-section scroll-reveal" aria-labelledby="comparison-title">
+      <div class="section-header-box double-ruled">
         <div>
-          <p class="section-eyebrow">PERCORSI TEMATICI</p>
-          <h2 class="section-title">Percorsi &amp; Occasioni</h2>
+          <p class="section-eyebrow">DIARIO DI BORDO</p>
+          <h2 id="comparison-title" class="section-title">Appena Approvati vs Nella Mia Lista Desideri</h2>
         </div>
-        <p class="section-caption">Tre chiavi di lettura rapide per scegliere dove andare in base all'umore del giorno.</p>
+        <p class="section-caption">Gli ultimi indirizzi testati di persona a confronto con i posti segnati per i prossimi viaggi.</p>
       </div>
-      <div class="curated-paths-grid">
-        <button type="button" class="path-card" data-path-category="Ristoranti" data-path-status="approved">
-          <span class="path-tag">A TAVOLA</span>
-          <h3 class="path-title">Tavoli dove fare colpo</h3>
-          <p class="path-desc">Luci morbide, cristalli sottili e cucine che non hanno bisogno di effetti speciali.</p>
-          <span class="path-cta">Esplora sulla mappa &rarr;</span>
-        </button>
 
-        <button type="button" class="path-card" data-path-category="Negozi di arredamento" data-path-status="Tutti">
-          <span class="path-tag">INTERIOR &amp; OGGETTI</span>
-          <h3 class="path-title">Indirizzi per la casa che non trovi ovunque</h3>
-          <p class="path-desc">Ceramiche, tessuti d'archivio, lampade d'epoca e gallerie dove vorrei svuotare il portafoglio.</p>
-          <span class="path-cta">Esplora sulla mappa &rarr;</span>
-        </button>
+      <div class="comparison-grid">
+        <div class="comparison-column double-ruled">
+          <div class="comp-col-header">
+            <span class="comp-badge approved">APPROVATI DI PERSONA</span>
+            <h3 class="comp-col-title">Appena Approvati</h3>
+          </div>
+          <div id="recent-approved-list" class="comp-list">
+            <!-- Popolato da app.js -->
+          </div>
+        </div>
 
-        <button type="button" class="path-card" data-path-category="Esperienze" data-path-status="Tutti">
-          <span class="path-tag">FUORI ROTTA</span>
-          <h3 class="path-title">Fughe ed esperienze da ricordare</h3>
-          <p class="path-desc">Bagni termali, club di vinili e traversate al tramonto che valgono il viaggio da sole.</p>
-          <span class="path-cta">Esplora sulla mappa &rarr;</span>
-        </button>
+        <div class="comparison-column double-ruled">
+          <div class="comp-col-header">
+            <span class="comp-badge wishlist">PROSSIME PARTENZE</span>
+            <h3 class="comp-col-title">Nella Mia Lista Desideri</h3>
+          </div>
+          <div id="recent-wishlist-list" class="comp-list">
+            <!-- Popolato da app.js -->
+          </div>
+        </div>
       </div>
     </section>
   </main>
@@ -223,12 +298,12 @@
         <!-- 6 Categorie + Tutte -->
         <div class="category-pills" id="category-pills" role="group" aria-label="Filtra per categoria">
           <button type="button" class="cat-pill active" data-category="Tutte">Tutte</button>
-          <button type="button" class="cat-pill" data-category="Ristoranti">Ristoranti</button>
-          <button type="button" class="cat-pill" data-category="Hotel">Hotel</button>
-          <button type="button" class="cat-pill" data-category="Cocktail Bar">Cocktail Bar</button>
-          <button type="button" class="cat-pill" data-category="Caffè & Pasticcerie">Caffè &amp; Pasticcerie</button>
-          <button type="button" class="cat-pill" data-category="Negozi di arredamento">Negozi di arredamento</button>
-          <button type="button" class="cat-pill" data-category="Esperienze">Esperienze</button>
+          <button type="button" class="cat-pill" data-category="Ristoranti"><span class="cat-swatch cat-ristoranti"></span>Ristoranti</button>
+          <button type="button" class="cat-pill" data-category="Hotel"><span class="cat-swatch cat-hotel"></span>Hotel</button>
+          <button type="button" class="cat-pill" data-category="Cocktail Bar"><span class="cat-swatch cat-cocktail"></span>Cocktail Bar</button>
+          <button type="button" class="cat-pill" data-category="Caffè & Pasticcerie"><span class="cat-swatch cat-caffe"></span>Caffè &amp; Pasticcerie</button>
+          <button type="button" class="cat-pill" data-category="Negozi di arredamento"><span class="cat-swatch cat-arredamento"></span>Negozi di arredamento</button>
+          <button type="button" class="cat-pill" data-category="Esperienze"><span class="cat-swatch cat-esperienze"></span>Esperienze</button>
         </div>
       </div>
     </div>
@@ -240,19 +315,29 @@
           <!-- Popolato da app.js -->
         </div>
 
-        <div id="empty-state" class="empty-state hidden">
+        <div id="empty-state" class="empty-state double-ruled hidden">
           <p class="empty-eyebrow">NESSUN RISULTATO</p>
           <h2 class="empty-title">Nemmeno nel mio rullino c'è tutto questo.</h2>
           <p class="empty-desc">Prova ad ampliare la destinazione, lo stato o la categoria per ritrovare gli indirizzi in archivio.</p>
-          <button type="button" id="empty-reset-btn" class="btn-primary">Mostra tutti gli indirizzi</button>
+          <button type="button" id="empty-reset-btn" class="btn-ink btn-ink-bordeaux">Mostra tutti gli indirizzi</button>
         </div>
       </div>
 
       <div class="map-pane" id="map-pane">
         <div id="map" class="map-container"></div>
         <div class="map-legend">
-          <span class="legend-item"><span class="legend-dot approved"></span> Approvato da Ludovica</span>
-          <span class="legend-item"><span class="legend-dot wishlist">★</span> In Lista Desideri</span>
+          <div class="legend-group">
+            <span class="legend-item"><span class="legend-dot approved"></span> Approvato</span>
+            <span class="legend-item"><span class="legend-dot wishlist">★</span> Lista Desideri</span>
+          </div>
+          <div class="legend-cats">
+            <span class="legend-cat"><span class="cat-swatch cat-ristoranti"></span>Ristoranti</span>
+            <span class="legend-cat"><span class="cat-swatch cat-hotel"></span>Hotel</span>
+            <span class="legend-cat"><span class="cat-swatch cat-cocktail"></span>Cocktail Bar</span>
+            <span class="legend-cat"><span class="cat-swatch cat-caffe"></span>Caffè</span>
+            <span class="legend-cat"><span class="cat-swatch cat-arredamento"></span>Arredamento</span>
+            <span class="legend-cat"><span class="cat-swatch cat-esperienze"></span>Esperienze</span>
+          </div>
         </div>
         <button type="button" id="reset-world-btn" class="map-floating-btn" title="Mostra vista mondiale">
           <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8">
@@ -276,10 +361,10 @@
        ========================================================= -->
   <section id="view-salvati" class="view-section hidden" aria-label="I miei salvati">
     <div class="saved-container">
-      <div class="section-header-box">
+      <div class="section-header-box double-ruled">
         <div>
           <p class="section-eyebrow">IL TUO TACCUINO PERSONALE</p>
-          <h2 class="section-title">I miei salvati</h2>
+          <h2 class="section-title">I Miei Salvati</h2>
         </div>
         <p class="section-caption">Tutti i luoghi che hai messo da parte con il cuore, pronti per il prossimo viaggio.</p>
       </div>
@@ -288,11 +373,11 @@
         <!-- Popolato da app.js -->
       </div>
 
-      <div id="saved-empty" class="empty-state hidden">
+      <div id="saved-empty" class="empty-state double-ruled hidden">
         <p class="empty-eyebrow">TACCUINO VUOTO</p>
         <h2 class="empty-title">Non hai ancora salvato nessun indirizzo.</h2>
-        <p class="empty-desc">Esplora la collezione di Ludovica o apri la Mappa Mondiale e tocca il cuore sui posti che vuoi tenere a mente.</p>
-        <button type="button" id="saved-go-explore-btn" class="btn-primary">Torna a Esplora</button>
+        <p class="empty-desc">Esplora la Guida di Ludovica o apri la Mappa Mondiale e tocca il cuore sui posti che vuoi tenere a mente.</p>
+        <button type="button" id="saved-go-explore-btn" class="btn-ink btn-ink-bordeaux">Torna alla Guida</button>
       </div>
     </div>
   </section>
@@ -321,7 +406,7 @@
        MODALE SALVA SU HOME (PWA)
        ========================================================= -->
   <div id="pwa-backdrop" class="backdrop hidden" aria-hidden="true"></div>
-  <div id="pwa-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="pwa-modal-title">
+  <div id="pwa-modal" class="modal double-ruled hidden" role="dialog" aria-modal="true" aria-labelledby="pwa-modal-title">
     <button type="button" id="pwa-close-btn" class="modal-close" aria-label="Chiudi">
       <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
         <line x1="18" y1="6" x2="6" y2="18"></line>
@@ -354,7 +439,7 @@
     </div>
 
     <div class="modal-footer">
-      <button type="button" id="pwa-ok-btn" class="btn-primary">Perfetto</button>
+      <button type="button" id="pwa-ok-btn" class="btn-ink btn-ink-bordeaux">Perfetto</button>
     </div>
   </div>
 
