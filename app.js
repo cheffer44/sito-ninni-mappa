@@ -670,12 +670,15 @@
         <div>
           <div class="map-popup-city">${escapeHtml(v.city)} · ${escapeHtml(v.category)}</div>
           <div class="map-popup-title">${escapeHtml(v.name)}</div>
-          <button type="button" class="map-popup-btn" data-open-venue="${escapeHtml(v.id)}">Apri scheda &rarr;</button>
+          <div class="map-popup-actions">
+            <button type="button" class="map-popup-btn" data-open-venue="${escapeHtml(v.id)}">Apri scheda &rarr;</button>
+            <button type="button" class="map-popup-link" data-scroll-venue="${escapeHtml(v.id)}">Vedi nella lista &darr;</button>
+          </div>
         </div>
       `;
 
       marker.bindPopup(popupHtml);
-      marker.on('click', () => highlightVenueCard(v.id, true));
+      marker.on('click', () => highlightVenueCard(v.id, false));
       marker.addTo(markersLayer);
       markersById.set(v.id, { marker, venue: v });
       bounds.push([v.lat, v.lng]);
@@ -1171,6 +1174,12 @@
     const openAttr = e.target.closest('[data-open-venue]');
     if (openAttr) {
       openDrawer(openAttr.dataset.openVenue);
+      return;
+    }
+
+    const scrollAttr = e.target.closest('[data-scroll-venue]');
+    if (scrollAttr) {
+      highlightVenueCard(scrollAttr.dataset.scrollVenue, true);
       return;
     }
 
