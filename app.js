@@ -2,7 +2,7 @@
   'use strict';
 
   const STORAGE_KEY = 'ludovica_archive_saved_v1';
-  const WORLD_CENTER = [36, 12];
+  const WORLD_CENTER = [26, 12];
   const WORLD_ZOOM = 2;
   const WIDE_RADIUS_KM = 180;
   const FOOD_CATEGORIES = new Set(['Ristoranti', 'Cocktail Bar', 'Caffè & Pasticcerie']);
@@ -505,12 +505,15 @@
     map = L.map('map', {
       zoomControl: true,
       scrollWheelZoom: true,
-      worldCopyJump: true
+      minZoom: 2,
+      maxBounds: [[-80, -180], [82, 180]],
+      maxBoundsViscosity: 1.0
     }).setView(WORLD_CENTER, WORLD_ZOOM);
 
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
       attribution: '&copy; OpenStreetMap contributors',
-      maxZoom: 19
+      maxZoom: 19,
+      noWrap: true
     }).addTo(map);
 
     markersLayer = L.layerGroup().addTo(map);
