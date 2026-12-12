@@ -630,9 +630,21 @@ textarea {
     #E8D8E0 46px,
     #E8D8E0 92px
   );
-  border-top: 1px solid var(--hairline);
   border-bottom: 1px solid var(--hairline);
   padding: 88px 36px;
+}
+
+.textile-scallop-seam {
+  position: relative;
+  width: 100%;
+  height: 18px;
+  margin-top: -9px;
+  margin-bottom: -9px;
+  z-index: 3;
+  pointer-events: none;
+  background-repeat: repeat-x;
+  background-size: 36px 18px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='18' viewBox='0 0 36 18'%3E%3Cpath d='M0,9 Q9,0 18,9 Q27,0 36,9 L36,9 Q27,18 18,9 Q9,18 0,9 Z' fill='%23FAF7F2' stroke='%23581835' stroke-width='0.9' stroke-opacity='0.42'/%3E%3Ccircle cx='9' cy='9' r='1.1' fill='%23F4C2C2' stroke='%23581835' stroke-width='0.6'/%3E%3Ccircle cx='27' cy='9' r='1.1' fill='%23F4C2C2' stroke='%23581835' stroke-width='0.6'/%3E%3C/svg%3E");
 }
 
 .sec-plum {
@@ -1087,8 +1099,8 @@ textarea {
 }
 
 .embroidered-linen-patch {
-  width: 118px;
-  height: 118px;
+  width: 176px;
+  height: 176px;
   perspective: 700px;
   cursor: inherit;
 }
@@ -1110,13 +1122,12 @@ textarea {
   position: absolute;
   inset: 0;
   backface-visibility: hidden;
-  background: var(--surface-paper);
-  border: 1px solid rgba(88, 24, 53, 0.2);
-  padding: 12px;
+  background: transparent;
+  border: none;
+  padding: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: var(--shadow-soft);
 }
 
 .embroidered-back {
@@ -1128,13 +1139,13 @@ textarea {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  mix-blend-mode: multiply;
   display: block;
+  filter: contrast(1.12) drop-shadow(0 0 0.65px rgba(120, 65, 25, 0.55)) drop-shadow(0 6px 14px rgba(22, 34, 28, 0.1));
 }
 
 .embroidered-empty-img {
-  width: 96px;
-  height: 96px;
+  width: 128px;
+  height: 128px;
   margin: 0 auto 14px;
 }
 
