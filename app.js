@@ -6,6 +6,15 @@
   const WORLD_ZOOM = 2;
   const FOOD_CATEGORIES = new Set(['Ristoranti', 'Cocktail Bar', 'Caffè & Pasticcerie']);
 
+  const CATEGORY_PIN_CLASSES = {
+    'Ristoranti': 'pin-cat-ristoranti',
+    'Hotel': 'pin-cat-hotel',
+    'Cocktail Bar': 'pin-cat-cocktail',
+    'Caffè & Pasticcerie': 'pin-cat-caffe',
+    'Negozi di arredamento': 'pin-cat-arredamento',
+    'Esperienze': 'pin-cat-esperienze'
+  };
+
   const FALLBACK_IMAGE =
     'data:image/svg+xml;utf8,' +
     encodeURIComponent(
@@ -27,7 +36,8 @@
       status: 'Tutti',
       category: 'Tutte',
       city: 'Tutte',
-      budget: 'Tutti'
+      budget: 'Tutti',
+      onlyHearts: false
     }
   };
 
@@ -43,21 +53,18 @@
       salvati: document.getElementById('view-salvati')
     },
 
-    // Esplora Dashboard
+    // Esplora (3 Atti)
     heroSearchForm: document.getElementById('hero-search-form'),
     heroSearchInput: document.getElementById('hero-search-input'),
-    categoryIndexRows: document.querySelectorAll('#category-index .category-index-row'),
-    floatingPostcard: document.getElementById('floating-postcard'),
-    floatingPostcardImg: document.getElementById('floating-postcard-img'),
-    floatingPostcardCaption: document.getElementById('floating-postcard-caption'),
+    heartsPortalBtn: document.getElementById('hearts-portal-btn'),
     cityCarousel: document.getElementById('city-guide-carousel'),
     cityPrevBtn: document.getElementById('city-prev-btn'),
     cityNextBtn: document.getElementById('city-next-btn'),
-    heartsGrid: document.getElementById('hearts-grid'),
-    recentApprovedList: document.getElementById('recent-approved-list'),
-    recentWishlistList: document.getElementById('recent-wishlist-list'),
+    homeCategoryPills: document.querySelectorAll('#home-category-pills .home-cat-pill'),
 
     // Mappa Mondiale
+    heartsSpecialBanner: document.getElementById('hearts-special-banner'),
+    exitHeartsBtn: document.getElementById('exit-hearts-btn'),
     mapSearchInput: document.getElementById('map-search-input'),
     statusPills: document.querySelectorAll('#status-pills .status-pill'),
     categoryPills: document.querySelectorAll('#category-pills .cat-pill'),
@@ -172,7 +179,7 @@
     const updateParallax = () => {
       const scrollY = window.scrollY;
       imgs.forEach((img) => {
-        const speed = parseFloat(img.dataset.parallax || '0.12');
+        const speed = parseFloat(img.dataset.parallax || '0.14');
         const offset = Math.min(Math.max(scrollY * speed, -40), 55);
         img.style.transform = `translate3d(0, ${offset}px, 0)`;
       });
@@ -215,79 +222,9 @@
   }
 
   // =========================================================
-  // FLOATING POSTCARD ON CATEGORY INDEX (DESKTOP)
+  // VIEW 1: ESPLORA (GALLERIA DESTINAZIONI)
   // =========================================================
-  function initFloatingPostcard() {
-    const postcard = els.floatingPostcard;
-    if (!postcard) return;
-
-    let targetX = -999;
-    let targetY = -999;
-    let currentX = -999;
-    let currentY = -999;
-    let isHovered = false;
-    let rafId = null;
-
-    const animate = () => {
-      currentX += (targetX - currentX) * 0.16;
-      currentY += (targetY - currentY) * 0.16;
-      postcard.style.transform = `translate3d(${currentX}px, ${currentY}px, 0) rotate(-3deg) scale(${isHovered ? 1 : 0.92})`;
-
-      if (isHovered || Math.abs(targetX - currentX) > 0.5) {
-        rafId = requestAnimationFrame(animate);
-      } else {
-        rafId = null;
-      }
-    };
-
-    els.categoryIndexRows.forEach((row) => {
-      row.addEventListener('mouseenter', (e) => {
-        if (window.innerWidth <= 860) return;
-        els.floatingPostcardImg.src = row.dataset.catImg;
-        els.floatingPostcardCaption.textContent = row.dataset.catLabel;
-        isHovered = true;
-        postcard.classList.add('visible');
-
-        targetX = e.clientX + 26;
-        targetY = e.clientY - 90;
-        if (currentX < -500) {
-          currentX = targetX;
-          currentY = targetY;
-        }
-        if (!rafId) rafId = requestAnimationFrame(animate);
-      });
-
-      row.addEventListener('mousemove', (e) => {
-        if (window.innerWidth <= 860) return;
-        targetX = Math.min(e.clientX + 26, window.innerWidth - 260);
-        targetY = Math.max(84, Math.min(e.clientY - 95, window.innerHeight - 230));
-      });
-
-      row.addEventListener('mouseleave', () => {
-        isHovered = false;
-        postcard.classList.remove('visible');
-      });
-
-      row.addEventListener('click', () => {
-        isHovered = false;
-        postcard.classList.remove('visible');
-        state.filters = {
-          search: '',
-          status: 'Tutti',
-          category: row.dataset.cat,
-          city: 'Tutte',
-          budget: 'Tutti'
-        };
-        switchView('mappa', { refocusMap: true });
-      });
-    });
-  }
-
-  // =========================================================
-  // VIEW 1: ESPLORA DASHBOARD RENDERING
-  // =========================================================
-  function renderEsploraDashboard() {
-    // 1. Carosello City Guide
+  function renderCityCarousel() {
     els.cityCarousel.innerHTML = CITY_GUIDES.map((g) => {
       const count = VENUES.filter((v) => v.city === g.city).length;
       return `
@@ -301,53 +238,11 @@
           </div>
           <div class="city-cover-footer">
             <span>${count} ${count === 1 ? 'indirizzo' : 'indirizzi'}</span>
-            <span>Esplora &rarr;</span>
+            <span>Mappa &rarr;</span>
           </div>
         </button>
       `;
     }).join('');
-
-    // 2. I Luoghi del Cuore di Ludovica
-    const heartVenues = VENUES.filter((v) => v.isHeart);
-    els.heartsGrid.innerHTML = heartVenues
-      .map(
-        (v) => `
-      <article class="heart-card" data-open-venue="${escapeHtml(v.id)}" tabindex="0">
-        <div class="heart-card-media">
-          <img src="${escapeHtml(v.images[0])}" alt="${escapeHtml(v.name)}" loading="lazy" onerror="this.onerror=null;this.src='${FALLBACK_IMAGE}';" />
-          <span class="badge-peony">♥ Luogo del Cuore</span>
-        </div>
-        <div class="heart-card-body">
-          <div class="card-location">${escapeHtml(v.city)} · ${escapeHtml(v.neighborhood)}</div>
-          <h3 class="card-title">${escapeHtml(v.name)}</h3>
-          <p class="card-excerpt">${escapeHtml(v.story)}</p>
-          <div class="card-link-row">
-            <span>${escapeHtml(v.category)}</span>
-            <span class="heart-invite">Leggi la nota di Ludovica &rarr;</span>
-          </div>
-        </div>
-      </article>
-    `
-      )
-      .join('');
-
-    // 3. Appena Approvati vs Nella Mia Lista Desideri
-    const recentApproved = VENUES.filter((v) => v.status === 'approved').slice(0, 4);
-    const recentWishlist = VENUES.filter((v) => v.status === 'wishlist').slice(0, 4);
-
-    const renderCompItem = (v) => `
-      <button type="button" class="comp-item" data-open-venue="${escapeHtml(v.id)}">
-        <img src="${escapeHtml(v.images[0])}" alt="${escapeHtml(v.name)}" loading="lazy" onerror="this.onerror=null;this.src='${FALLBACK_IMAGE}';" />
-        <div>
-          <div class="comp-item-city">${escapeHtml(v.city)} · ${escapeHtml(v.neighborhood)}</div>
-          <div class="comp-item-name">${escapeHtml(v.name)}</div>
-          <div class="comp-item-cat">${escapeHtml(v.category)} · ${escapeHtml(v.budget)}</div>
-        </div>
-      </button>
-    `;
-
-    els.recentApprovedList.innerHTML = recentApproved.map(renderCompItem).join('');
-    els.recentWishlistList.innerHTML = recentWishlist.map(renderCompItem).join('');
   }
 
   // =========================================================
@@ -373,6 +268,7 @@
   function hasActiveFilters() {
     const f = state.filters;
     return (
+      f.onlyHearts ||
       f.search.trim() !== '' ||
       f.status !== 'Tutti' ||
       f.category !== 'Tutte' ||
@@ -384,6 +280,7 @@
   function getFilteredVenues() {
     const q = state.filters.search.trim().toLowerCase();
     return VENUES.filter((v) => {
+      if (state.filters.onlyHearts && !v.isHeart) return false;
       if (state.filters.status !== 'Tutti' && v.status !== state.filters.status) return false;
       if (state.filters.category !== 'Tutte' && v.category !== state.filters.category) return false;
       if (state.filters.city !== 'Tutte' && v.city !== state.filters.city) return false;
@@ -400,6 +297,7 @@
   }
 
   function syncFilterControlsUI() {
+    els.heartsSpecialBanner.classList.toggle('hidden', !state.filters.onlyHearts);
     els.mapSearchInput.value = state.filters.search;
     els.filterCity.value = state.filters.city;
     els.filterBudget.value = state.filters.budget;
@@ -411,15 +309,6 @@
       pill.classList.toggle('active', pill.dataset.category === state.filters.category);
     });
   }
-
-  const CATEGORY_PIN_CLASSES = {
-    'Ristoranti': 'pin-cat-ristoranti',
-    'Hotel': 'pin-cat-hotel',
-    'Cocktail Bar': 'pin-cat-cocktail',
-    'Caffè & Pasticcerie': 'pin-cat-caffe',
-    'Negozi di arredamento': 'pin-cat-arredamento',
-    'Esperienze': 'pin-cat-esperienze'
-  };
 
   function createVenuePinIcon(venue, isActive) {
     const catClass = CATEGORY_PIN_CLASSES[venue.category] || 'pin-cat-hotel';
@@ -742,7 +631,8 @@
       status: 'Tutti',
       category: 'Tutte',
       city: 'Tutte',
-      budget: 'Tutti'
+      budget: 'Tutti',
+      onlyHearts: false
     };
     syncFilterControlsUI();
     renderMapView(true);
@@ -753,6 +643,9 @@
   // =========================================================
   els.navTabs.forEach((tab) => {
     tab.addEventListener('click', () => {
+      if (tab.dataset.nav === 'mappa') {
+        state.filters.onlyHearts = false;
+      }
       switchView(tab.dataset.nav, { refocusMap: tab.dataset.nav === 'mappa' });
     });
   });
@@ -762,6 +655,7 @@
     switchView('esplora');
   });
 
+  // ATTO I: Hero Search -> Mappa Mondiale
   els.heroSearchForm.addEventListener('submit', (e) => {
     e.preventDefault();
     state.filters = {
@@ -769,11 +663,28 @@
       status: 'Tutti',
       category: 'Tutte',
       city: 'Tutte',
-      budget: 'Tutti'
+      budget: 'Tutti',
+      onlyHearts: false
     };
     switchView('mappa', { refocusMap: true });
   });
 
+  // ATTO II: Portale Esclusivo Luoghi del Cuore -> Mappa Mondiale con onlyHearts: true
+  els.heartsPortalBtn.addEventListener('click', () => {
+    state.filters = {
+      search: '',
+      status: 'Tutti',
+      category: 'Tutte',
+      city: 'Tutte',
+      budget: 'Tutti',
+      onlyHearts: true
+    };
+    switchView('mappa', { refocusMap: true });
+  });
+
+  els.exitHeartsBtn.addEventListener('click', resetAllFilters);
+
+  // ATTO III: City Guide Carousel & 6 Home Category Pills
   els.cityCarousel.addEventListener('click', (e) => {
     const cityBtn = e.target.closest('[data-city-guide]');
     if (!cityBtn) return;
@@ -782,9 +693,24 @@
       status: 'Tutti',
       category: 'Tutte',
       city: cityBtn.dataset.cityGuide,
-      budget: 'Tutti'
+      budget: 'Tutti',
+      onlyHearts: false
     };
     switchView('mappa', { refocusMap: true });
+  });
+
+  els.homeCategoryPills.forEach((pill) => {
+    pill.addEventListener('click', () => {
+      state.filters = {
+        search: '',
+        status: 'Tutti',
+        category: pill.dataset.cat,
+        city: 'Tutte',
+        budget: 'Tutti',
+        onlyHearts: false
+      };
+      switchView('mappa', { refocusMap: true });
+    });
   });
 
   els.cityPrevBtn.addEventListener('click', () => {
@@ -795,6 +721,7 @@
     els.cityCarousel.scrollBy({ left: 320, behavior: 'smooth' });
   });
 
+  // Map Filters
   els.mapSearchInput.addEventListener('input', (e) => {
     state.filters.search = e.target.value;
     renderMapView(true);
@@ -886,8 +813,7 @@
 
   // Init
   updateSavedCountUI();
-  renderEsploraDashboard();
+  renderCityCarousel();
   initEditorialParallax();
   initScrollReveal();
-  initFloatingPostcard();
 })();
