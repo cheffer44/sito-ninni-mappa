@@ -1,50 +1,75 @@
 (() => {
   'use strict';
 
-  const STORAGE_KEY = 'the_edit_favorites_v1';
-  const MILAN_CENTER = [45.4685, 9.1882];
-  const MILAN_ZOOM = 13;
+  const STORAGE_KEY = 'ludovica_archive_saved_v1';
+  const WORLD_CENTER = [36, 12];
+  const WORLD_ZOOM = 2;
+  const FOOD_CATEGORIES = new Set(['Ristoranti', 'Cocktail Bar', 'Caffè & Pasticcerie']);
+
   const FALLBACK_IMAGE =
     'data:image/svg+xml;utf8,' +
     encodeURIComponent(
       '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">' +
-        '<rect width="800" height="500" fill="#F3F0E9"/>' +
+        '<rect width="800" height="500" fill="#FAF7F2"/>' +
         '<text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" ' +
-        'font-family="Georgia, serif" font-size="36" letter-spacing="6" fill="#B89B72">THE EDIT</text>' +
+        'font-family="Georgia, serif" font-size="34" letter-spacing="6" fill="#6B1D2F">LUDOVICA</text>' +
       '</svg>'
     );
 
   // State
   const state = {
-    favorites: loadFavorites(),
+    currentView: 'esplora',
+    savedIds: loadSavedIds(),
     activeVenueId: null,
+    mapInitialized: false,
     filters: {
       search: '',
+      status: 'Tutti',
+      category: 'Tutte',
       city: 'Tutte',
-      category: 'Tutti',
-      budget: 'Tutti',
-      occasion: 'Tutte',
-      onlyFavorites: false
+      budget: 'Tutti'
     }
   };
 
   // DOM Elements
   const els = {
-    searchInput: document.getElementById('search-input'),
+    navTabs: document.querySelectorAll('.nav-tab'),
+    brandLink: document.querySelector('.brand-link'),
+    navSavedCount: document.getElementById('nav-saved-count'),
+
+    views: {
+      esplora: document.getElementById('view-esplora'),
+      mappa: document.getElementById('view-mappa'),
+      salvati: document.getElementById('view-salvati')
+    },
+
+    // Esplora Dashboard
+    heroSearchForm: document.getElementById('hero-search-form'),
+    heroSearchInput: document.getElementById('hero-search-input'),
+    heartsGrid: document.getElementById('hearts-grid'),
+    cityCarousel: document.getElementById('city-guide-carousel'),
+    newVenuesGrid: document.getElementById('new-venues-grid'),
+    pathCards: document.querySelectorAll('.path-card'),
+
+    // Mappa Mondiale
+    mapSearchInput: document.getElementById('map-search-input'),
+    statusPills: document.querySelectorAll('#status-pills .status-pill'),
+    categoryPills: document.querySelectorAll('#category-pills .cat-pill'),
     filterCity: document.getElementById('filter-city'),
-    filterCategory: document.getElementById('filter-category'),
     filterBudget: document.getElementById('filter-budget'),
-    filterOccasion: document.getElementById('filter-occasion'),
-    favoritesToggle: document.getElementById('favorites-toggle'),
-    favoritesCount: document.getElementById('favorites-count'),
     resultsCount: document.getElementById('results-count'),
     resetFiltersBtn: document.getElementById('reset-filters-btn'),
     emptyResetBtn: document.getElementById('empty-reset-btn'),
     venuesGrid: document.getElementById('venues-grid'),
     emptyState: document.getElementById('empty-state'),
     splitLayout: document.getElementById('split-layout'),
-    centerMilanBtn: document.getElementById('center-milan-btn'),
+    resetWorldBtn: document.getElementById('reset-world-btn'),
     mobileSwitchBtns: document.querySelectorAll('.switch-btn'),
+
+    // Salvati
+    savedGrid: document.getElementById('saved-grid'),
+    savedEmpty: document.getElementById('saved-empty'),
+    savedGoExploreBtn: document.getElementById('saved-go-explore-btn'),
 
     // Drawer
     drawer: document.getElementById('detail-drawer'),
@@ -60,23 +85,12 @@
     pwaOkBtn: document.getElementById('pwa-ok-btn')
   };
 
-  // Map initialization
-  const map = L.map('map', {
-    zoomControl: true,
-    scrollWheelZoom: true
-  }).setView(MILAN_CENTER, MILAN_ZOOM);
-
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
-    attribution: '&copy; OpenStreetMap &copy; CARTO',
-    subdomains: 'abcd',
-    maxZoom: 19
-  }).addTo(map);
-
-  const markersLayer = L.layerGroup().addTo(map);
+  let map = null;
+  let markersLayer = null;
   const markersById = new Map();
 
   // Helpers
-  function loadFavorites() {
+  function loadSavedIds() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       const parsed = raw ? JSON.parse(raw) : [];
@@ -86,11 +100,11 @@
     }
   }
 
-  function saveFavorites() {
+  function persistSavedIds() {
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify([...state.favorites]));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify([...state.savedIds]));
     } catch {
-      // Ignore storage quota errors in private mode
+      // Ignore storage errors
     }
   }
 
@@ -103,518 +117,642 @@
       .replace(/'/g, '&#39;');
   }
 
+  function updateSavedCountUI() {
+    els.navSavedCount.textContent = String(state.savedIds.size);
+  }
+
+  // =========================================================
+  // NAVIGATION BETWEEN VIEWS
+  // =========================================================
+  function switchView(viewName, options = {}) {
+    state.currentView = viewName;
+
+    Object.entries(els.views).forEach(([key, section]) => {
+      section.classList.toggle('hidden', key !== viewName);
+    });
+
+    els.navTabs.forEach((tab) => {
+      tab.classList.toggle('active', tab.dataset.nav === viewName);
+    });
+
+    if (viewName === 'mappa') {
+      initMapIfNeeded();
+      syncFilterControlsUI();
+      renderMapView(Boolean(options.refocusMap));
+      setTimeout(() => {
+        if (map) map.invalidateSize();
+      }, 60);
+    } else if (viewName === 'salvati') {
+      renderSavedView();
+    }
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // =========================================================
+  // VIEW 1: ESPLORA (DASHBOARD)
+  // =========================================================
+  function renderEsploraDashboard() {
+    // 1. I Luoghi del Cuore di Ludovica
+    const heartVenues = VENUES.filter((v) => v.isHeart);
+    els.heartsGrid.innerHTML = heartVenues
+      .map(
+        (v) => `
+      <article class="heart-card" data-open-venue="${escapeHtml(v.id)}" tabindex="0">
+        <div class="heart-card-media">
+          <img src="${escapeHtml(v.images[0])}" alt="${escapeHtml(v.name)}" loading="lazy" onerror="this.onerror=null;this.src='${FALLBACK_IMAGE}';" />
+          <span class="badge-peony">♥ Luogo del Cuore</span>
+        </div>
+        <div class="heart-card-body">
+          <div class="card-location">${escapeHtml(v.city)} · ${escapeHtml(v.neighborhood)}</div>
+          <h3 class="card-title">${escapeHtml(v.name)}</h3>
+          <p class="card-excerpt">${escapeHtml(v.story)}</p>
+          <div class="card-link-row">
+            <span>${escapeHtml(v.category)}</span>
+            <span>Apri scheda &rarr;</span>
+          </div>
+        </div>
+      </article>
+    `
+      )
+      .join('');
+
+    // 2. Carosello City Guide
+    els.cityCarousel.innerHTML = CITY_GUIDES.map((g) => {
+      const count = VENUES.filter((v) => v.city === g.city).length;
+      return `
+        <button type="button" class="city-cover-card" data-city-guide="${escapeHtml(g.city)}">
+          <div class="city-cover-img">
+            <img src="${escapeHtml(g.image)}" alt="${escapeHtml(g.city)}" loading="lazy" onerror="this.onerror=null;this.src='${FALLBACK_IMAGE}';" />
+            <div class="city-cover-overlay">
+              <span class="city-cover-issue">${escapeHtml(g.issue)}</span>
+              <span class="city-cover-name">${escapeHtml(g.city)}</span>
+            </div>
+          </div>
+          <div class="city-cover-footer">
+            <span>${count} ${count === 1 ? 'indirizzo' : 'indirizzi'}</span>
+            <span>Mappa &rarr;</span>
+          </div>
+        </button>
+      `;
+    }).join('');
+
+    // 3. Appena aggiunti
+    const newVenues = VENUES.filter((v) => v.isNew).slice(0, 4);
+    els.newVenuesGrid.innerHTML = newVenues
+      .map(
+        (v) => `
+      <article class="heart-card" data-open-venue="${escapeHtml(v.id)}" tabindex="0">
+        <div class="heart-card-media">
+          <img src="${escapeHtml(v.images[0])}" alt="${escapeHtml(v.name)}" loading="lazy" onerror="this.onerror=null;this.src='${FALLBACK_IMAGE}';" />
+          <span class="badge-peony">Nuovo</span>
+        </div>
+        <div class="heart-card-body">
+          <div class="card-location">${escapeHtml(v.city)} · ${escapeHtml(v.category)}</div>
+          <h3 class="card-title">${escapeHtml(v.name)}</h3>
+          <p class="card-excerpt">${escapeHtml(v.story)}</p>
+          <div class="card-link-row">
+            <span>${v.status === 'approved' ? 'Approvato' : 'Lista Desideri'}</span>
+            <span>Leggi &rarr;</span>
+          </div>
+        </div>
+      </article>
+    `
+      )
+      .join('');
+  }
+
+  // =========================================================
+  // VIEW 2: MAPPA MONDIALE
+  // =========================================================
+  function initMapIfNeeded() {
+    if (state.mapInitialized) return;
+    map = L.map('map', {
+      zoomControl: true,
+      scrollWheelZoom: true,
+      worldCopyJump: true
+    }).setView(WORLD_CENTER, WORLD_ZOOM);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; OpenStreetMap contributors',
+      maxZoom: 19
+    }).addTo(map);
+
+    markersLayer = L.layerGroup().addTo(map);
+    state.mapInitialized = true;
+  }
+
+  function hasActiveFilters() {
+    const f = state.filters;
+    return (
+      f.search.trim() !== '' ||
+      f.status !== 'Tutti' ||
+      f.category !== 'Tutte' ||
+      f.city !== 'Tutte' ||
+      f.budget !== 'Tutti'
+    );
+  }
+
   function getFilteredVenues() {
     const q = state.filters.search.trim().toLowerCase();
-
     return VENUES.filter((v) => {
-      if (state.filters.onlyFavorites && !state.favorites.has(v.id)) return false;
+      if (state.filters.status !== 'Tutti' && v.status !== state.filters.status) return false;
+      if (state.filters.category !== 'Tutte' && v.category !== state.filters.category) return false;
       if (state.filters.city !== 'Tutte' && v.city !== state.filters.city) return false;
-      if (state.filters.category !== 'Tutti' && v.category !== state.filters.category) return false;
       if (state.filters.budget !== 'Tutti' && v.budget !== state.filters.budget) return false;
-      if (state.filters.occasion !== 'Tutte' && !v.occasions.includes(state.filters.occasion)) return false;
 
       if (q) {
-        const haystack = [
-          v.name,
-          v.city,
-          v.neighborhood,
-          v.category,
-          v.personalNote,
-          v.mustOrder,
-          ...v.occasions
-        ]
+        const hay = [v.name, v.city, v.neighborhood, v.category, v.story, v.highlight]
           .join(' ')
           .toLowerCase();
-        if (!haystack.includes(q)) return false;
+        if (!hay.includes(q)) return false;
       }
-
       return true;
     });
   }
 
-  function hasActiveFilters() {
-    return (
-      state.filters.search.trim() !== '' ||
-      state.filters.city !== 'Tutte' ||
-      state.filters.category !== 'Tutti' ||
-      state.filters.budget !== 'Tutti' ||
-      state.filters.occasion !== 'Tutte' ||
-      state.filters.onlyFavorites
-    );
-  }
+  function syncFilterControlsUI() {
+    els.mapSearchInput.value = state.filters.search;
+    els.filterCity.value = state.filters.city;
+    els.filterBudget.value = state.filters.budget;
 
-  function updateFavoritesUI() {
-    els.favoritesCount.textContent = String(state.favorites.size);
-    els.favoritesToggle.setAttribute('aria-pressed', String(state.filters.onlyFavorites));
-
-    document.querySelectorAll('.card-fav-btn').forEach((btn) => {
-      const isFav = state.favorites.has(btn.dataset.id);
-      btn.classList.toggle('is-fav', isFav);
-      btn.setAttribute('aria-pressed', String(isFav));
+    els.statusPills.forEach((pill) => {
+      pill.classList.toggle('active', pill.dataset.status === state.filters.status);
     });
-
-    const drawerFavBtn = document.getElementById('drawer-fav-btn');
-    if (drawerFavBtn) {
-      const isFav = state.favorites.has(drawerFavBtn.dataset.id);
-      drawerFavBtn.classList.toggle('is-fav', isFav);
-      drawerFavBtn.setAttribute('aria-pressed', String(isFav));
-    }
+    els.categoryPills.forEach((pill) => {
+      pill.classList.toggle('active', pill.dataset.category === state.filters.category);
+    });
   }
 
-  function toggleFavorite(venueId) {
-    if (state.favorites.has(venueId)) {
-      state.favorites.delete(venueId);
-    } else {
-      state.favorites.add(venueId);
+  function createVenuePinIcon(venue, isActive) {
+    if (venue.status === 'wishlist') {
+      return L.divIcon({
+        className: 'ludovica-pin',
+        html: `<div class="pin-wishlist${isActive ? ' active' : ''}" title="In Lista Desideri">★</div>`,
+        iconSize: [24, 24],
+        iconAnchor: [12, 12],
+        popupAnchor: [0, -14]
+      });
     }
-    saveFavorites();
-    updateFavoritesUI();
-
-    if (state.filters.onlyFavorites) {
-      renderAll();
-    }
-  }
-
-  // Render Cards
-  function renderCards(venues) {
-    if (venues.length === 0) {
-      els.venuesGrid.innerHTML = '';
-      els.emptyState.classList.remove('hidden');
-      return;
-    }
-
-    els.emptyState.classList.add('hidden');
-
-    els.venuesGrid.innerHTML = venues
-      .map((venue, index) => {
-        const isFav = state.favorites.has(venue.id);
-        const isHighlighted = state.activeVenueId === venue.id;
-        return `
-          <article
-            class="venue-card ${isHighlighted ? 'is-highlighted' : ''}"
-            data-id="${escapeHtml(venue.id)}"
-            tabindex="0"
-            role="button"
-            aria-label="Apri scheda di ${escapeHtml(venue.name)}"
-          >
-            <div class="card-media">
-              <img
-                src="${escapeHtml(venue.image)}"
-                alt="${escapeHtml(venue.name)} — ${escapeHtml(venue.neighborhood)}"
-                loading="lazy"
-                onerror="this.onerror=null;this.src='${FALLBACK_IMAGE}';"
-              />
-              <span class="card-badge">${escapeHtml(venue.category)}</span>
-              <button
-                type="button"
-                class="card-fav-btn ${isFav ? 'is-fav' : ''}"
-                data-id="${escapeHtml(venue.id)}"
-                aria-label="Salva nei preferiti"
-                aria-pressed="${isFav}"
-              >
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8">
-                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
-                </svg>
-              </button>
-            </div>
-
-            <div class="card-body">
-              <div class="card-meta-row">
-                <span>${index + 1}. ${escapeHtml(venue.neighborhood)} · ${escapeHtml(venue.city)}</span>
-                <span class="card-price">${escapeHtml(venue.budget)}</span>
-              </div>
-
-              <h2 class="card-title">${escapeHtml(venue.name)}</h2>
-              <p class="card-quote">${escapeHtml(venue.personalNote)}</p>
-
-              <div class="card-footer">
-                <span class="card-occasions">${escapeHtml(venue.occasions.join(' · '))}</span>
-                <span class="card-cta">Dettagli &rarr;</span>
-              </div>
-            </div>
-          </article>
-        `;
-      })
-      .join('');
-  }
-
-  // Render Map Markers
-  function createPinIcon(index, isActive) {
     return L.divIcon({
-      className: 'edit-pin-wrapper',
-      html: `<div class="edit-pin ${isActive ? 'is-active' : ''}"><span class="edit-pin-inner">${index + 1}</span></div>`,
-      iconSize: [30, 30],
-      iconAnchor: [15, 30],
-      popupAnchor: [0, -30]
+      className: 'ludovica-pin',
+      html: `<div class="pin-approved${isActive ? ' active' : ''}" title="Approvato da Ludovica"></div>`,
+      iconSize: [24, 24],
+      iconAnchor: [12, 24],
+      popupAnchor: [0, -24]
     });
   }
 
-  function renderMarkers(venues) {
-    markersLayer.clearLayers();
-    markersById.clear();
-
-    venues.forEach((venue, index) => {
-      const isActive = state.activeVenueId === venue.id;
-      const marker = L.marker([venue.lat, venue.lng], {
-        icon: createPinIcon(index, isActive),
-        zIndexOffset: isActive ? 500 : 0
-      });
-
-      const popupHtml = `
-        <div class="map-popup">
-          <div class="map-popup-kicker">${escapeHtml(venue.category)} · ${escapeHtml(venue.budget)}</div>
-          <h3 class="map-popup-title">${escapeHtml(venue.name)}</h3>
-          <p class="map-popup-sub">${escapeHtml(venue.neighborhood)}, ${escapeHtml(venue.city)}</p>
-          <button type="button" class="map-popup-btn" data-open-id="${escapeHtml(venue.id)}">Leggi la nota</button>
-        </div>
-      `;
-
-      marker.bindPopup(popupHtml);
-
-      marker.on('click', () => {
-        highlightVenue(venue.id, { scrollCard: true, panMap: false });
-      });
-
-      marker.addTo(markersLayer);
-      markersById.set(venue.id, { marker, index, venue });
+  function syncMarkerIcons() {
+    markersById.forEach(({ marker, venue }) => {
+      marker.setIcon(createVenuePinIcon(venue, venue.id === state.activeVenueId));
     });
   }
 
-  function highlightVenue(venueId, options = { scrollCard: false, panMap: true }) {
+  function highlightVenueCard(venueId, scrollIntoView = false) {
     state.activeVenueId = venueId;
-
-    // Update cards highlight
-    document.querySelectorAll('.venue-card').forEach((card) => {
+    document.querySelectorAll('#venues-grid .venue-card').forEach((card) => {
       const match = card.dataset.id === venueId;
-      card.classList.toggle('is-highlighted', match);
-      if (match && options.scrollCard) {
+      card.classList.toggle('is-active', match);
+      if (match && scrollIntoView) {
         card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       }
     });
-
-    // Update pin icons
-    markersById.forEach(({ marker, index, venue }) => {
-      const isActive = venue.id === venueId;
-      marker.setIcon(createPinIcon(index, isActive));
-      marker.setZIndexOffset(isActive ? 500 : 0);
-
-      if (isActive && options.panMap) {
-        map.flyTo([venue.lat, venue.lng], Math.max(map.getZoom(), 14), {
-          duration: 0.6
-        });
-        marker.openPopup();
-      }
-    });
+    syncMarkerIcons();
   }
 
-  function fitMapToVenues(venues) {
-    if (venues.length === 0) return;
+  function renderVenueCardHTML(v) {
+    const isSaved = state.savedIds.has(v.id);
+    const isActive = state.activeVenueId === v.id;
+    const statusLabel = v.status === 'approved' ? 'Approvato da Ludovica' : 'In Lista Desideri';
 
-    if (state.filters.city === 'Tutte' && !state.filters.onlyFavorites && !state.filters.search.trim()) {
-      map.flyTo(MILAN_CENTER, MILAN_ZOOM, { duration: 0.7 });
-      return;
-    }
-
-    if (venues.length === 1) {
-      map.flyTo([venues[0].lat, venues[0].lng], 14, { duration: 0.7 });
-      return;
-    }
-
-    const bounds = L.latLngBounds(venues.map((v) => [v.lat, v.lng]));
-    map.flyToBounds(bounds, { padding: [50, 50], maxZoom: 14, duration: 0.7 });
-  }
-
-  // Render All
-  function renderAll(options = { refitMap: false }) {
-    const filtered = getFilteredVenues();
-
-    els.resultsCount.textContent =
-      filtered.length === 1 ? '1 indirizzo' : `${filtered.length} indirizzi`;
-
-    els.resetFiltersBtn.classList.toggle('hidden', !hasActiveFilters());
-
-    // Mark active selects
-    [
-      [els.filterCity, 'Tutte'],
-      [els.filterCategory, 'Tutti'],
-      [els.filterBudget, 'Tutti'],
-      [els.filterOccasion, 'Tutte']
-    ].forEach(([selectEl, defaultVal]) => {
-      selectEl.classList.toggle('is-filtered', selectEl.value !== defaultVal);
-    });
-
-    renderCards(filtered);
-    renderMarkers(filtered);
-    updateFavoritesUI();
-
-    if (options.refitMap) {
-      fitMapToVenues(filtered);
-    }
-  }
-
-  // Detail Drawer
-  function openDrawer(venueId) {
-    const venue = VENUES.find((v) => v.id === venueId);
-    if (!venue) return;
-
-    highlightVenue(venueId, { scrollCard: false, panMap: true });
-
-    const isFav = state.favorites.has(venue.id);
-    const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-      `${venue.name} ${venue.neighborhood} ${venue.city}`
-    )}`;
-
-    els.drawerContent.innerHTML = `
-      <div class="drawer-hero">
-        <img
-          src="${escapeHtml(venue.image)}"
-          alt="${escapeHtml(venue.name)}"
-          onerror="this.onerror=null;this.src='${FALLBACK_IMAGE}';"
-        />
-        <span class="drawer-hero-badge">${escapeHtml(venue.category)}</span>
-      </div>
-
-      <div class="drawer-body">
-        <div class="drawer-header-top">
-          <div>
-            <div class="drawer-location">${escapeHtml(venue.neighborhood)} · ${escapeHtml(venue.city)}</div>
-            <h2 id="drawer-title" class="drawer-title">${escapeHtml(venue.name)}</h2>
-          </div>
-
+    return `
+      <article class="venue-card${isActive ? ' is-active' : ''}" data-id="${escapeHtml(v.id)}" tabindex="0">
+        <div class="card-media">
+          <img
+            src="${escapeHtml(v.images[0])}"
+            alt="${escapeHtml(v.name)} — ${escapeHtml(v.city)}"
+            loading="lazy"
+            onerror="this.onerror=null;this.src='${FALLBACK_IMAGE}';"
+          />
+          <span class="card-status-pill ${v.status}">${statusLabel}</span>
           <button
             type="button"
-            id="drawer-fav-btn"
-            class="drawer-fav-btn ${isFav ? 'is-fav' : ''}"
-            data-id="${escapeHtml(venue.id)}"
-            aria-label="Salva nei preferiti"
-            aria-pressed="${isFav}"
+            class="card-fav-btn${isSaved ? ' saved' : ''}"
+            data-fav-id="${escapeHtml(v.id)}"
+            aria-label="${isSaved ? 'Rimuovi dai salvati' : 'Salva nei preferiti'}"
+            aria-pressed="${isSaved}"
           >
-            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8">
               <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
             </svg>
           </button>
         </div>
+        <div class="card-body">
+          <div class="card-meta-row">
+            <span class="card-location">${escapeHtml(v.city)} · ${escapeHtml(v.neighborhood)}</span>
+            <span class="card-budget">${escapeHtml(v.budget)}</span>
+          </div>
+          <h3 class="card-title">${escapeHtml(v.name)}</h3>
+          <p class="card-excerpt">${escapeHtml(v.story)}</p>
+          <div class="card-link-row">
+            <span>${escapeHtml(v.category)}</span>
+            <span>Dettagli &rarr;</span>
+          </div>
+        </div>
+      </article>
+    `;
+  }
 
-        <div class="drawer-tags">
-          <span class="tag-pill price-pill">${escapeHtml(venue.budget)}</span>
-          ${venue.occasions.map((occ) => `<span class="tag-pill">${escapeHtml(occ)}</span>`).join('')}
+  function renderMapView(refocusMap = false) {
+    const filtered = getFilteredVenues();
+
+    if (filtered.length === 0) {
+      els.venuesGrid.innerHTML = '';
+      els.emptyState.classList.remove('hidden');
+    } else {
+      els.emptyState.classList.add('hidden');
+      els.venuesGrid.innerHTML = filtered.map(renderVenueCardHTML).join('');
+    }
+
+    els.resultsCount.textContent = filtered.length === 1 ? '1 indirizzo' : `${filtered.length} indirizzi`;
+    els.resetFiltersBtn.classList.toggle('hidden', !hasActiveFilters());
+
+    if (!map || !markersLayer) return;
+
+    markersLayer.clearLayers();
+    markersById.clear();
+
+    const bounds = [];
+    filtered.forEach((v) => {
+      const marker = L.marker([v.lat, v.lng], {
+        icon: createVenuePinIcon(v, v.id === state.activeVenueId)
+      });
+
+      const popupHtml = `
+        <div>
+          <div class="map-popup-city">${escapeHtml(v.city)} · ${escapeHtml(v.category)}</div>
+          <div class="map-popup-title">${escapeHtml(v.name)}</div>
+          <button type="button" class="map-popup-btn" data-open-venue="${escapeHtml(v.id)}">Apri scheda &rarr;</button>
+        </div>
+      `;
+
+      marker.bindPopup(popupHtml);
+      marker.on('click', () => highlightVenueCard(v.id, true));
+      marker.addTo(markersLayer);
+      markersById.set(v.id, { marker, venue: v });
+      bounds.push([v.lat, v.lng]);
+    });
+
+    if (refocusMap && bounds.length > 0) {
+      if (state.filters.city === 'Tutte' && !hasActiveFilters()) {
+        map.flyTo(WORLD_CENTER, WORLD_ZOOM, { duration: 0.85 });
+      } else if (bounds.length === 1) {
+        map.flyTo(bounds[0], 13, { duration: 0.85 });
+      } else {
+        map.flyToBounds(bounds, { padding: [48, 48], maxZoom: 13, duration: 0.85 });
+      }
+    }
+  }
+
+  // =========================================================
+  // VIEW 3: I MIEI SALVATI
+  // =========================================================
+  function renderSavedView() {
+    const savedVenues = VENUES.filter((v) => state.savedIds.has(v.id));
+    if (savedVenues.length === 0) {
+      els.savedGrid.innerHTML = '';
+      els.savedEmpty.classList.remove('hidden');
+      return;
+    }
+
+    els.savedEmpty.classList.add('hidden');
+    els.savedGrid.innerHTML = savedVenues.map(renderVenueCardHTML).join('');
+  }
+
+  // =========================================================
+  // FAVORITES TOGGLE
+  // =========================================================
+  function toggleSaved(venueId) {
+    if (state.savedIds.has(venueId)) {
+      state.savedIds.delete(venueId);
+    } else {
+      state.savedIds.add(venueId);
+    }
+    persistSavedIds();
+    updateSavedCountUI();
+
+    if (state.currentView === 'mappa') renderMapView(false);
+    if (state.currentView === 'salvati') renderSavedView();
+
+    if (state.activeVenueId === venueId && els.drawer.classList.contains('open')) {
+      const venue = VENUES.find((v) => v.id === venueId);
+      if (venue) renderDrawerContent(venue);
+    }
+  }
+
+  // =========================================================
+  // DETAIL DRAWER + GALLERIA
+  // =========================================================
+  function renderDrawerContent(v) {
+    const isSaved = state.savedIds.has(v.id);
+    const isApproved = v.status === 'approved';
+    const highlightTitle = FOOD_CATEGORIES.has(v.category)
+      ? 'Il Must-Have da provare'
+      : 'Cosa non perdere';
+
+    const imgs = v.images && v.images.length ? v.images : [FALLBACK_IMAGE];
+    const sideImgs = imgs.slice(1, 3);
+
+    const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+      `${v.name} ${v.neighborhood} ${v.city}`
+    )}`;
+
+    els.drawerContent.innerHTML = `
+      <p class="drawer-gallery-kicker">LE FOTO DI LUDOVICA</p>
+      <div class="drawer-gallery">
+        <div class="gallery-main">
+          <img src="${escapeHtml(imgs[0])}" alt="${escapeHtml(v.name)}" onerror="this.onerror=null;this.src='${FALLBACK_IMAGE}';" />
+        </div>
+        ${
+          sideImgs.length > 0
+            ? `<div class="gallery-side">
+                ${sideImgs
+                  .map(
+                    (src) => `
+                  <div class="gallery-thumb">
+                    <img src="${escapeHtml(src)}" alt="${escapeHtml(v.name)}" onerror="this.onerror=null;this.src='${FALLBACK_IMAGE}';" />
+                  </div>
+                `
+                  )
+                  .join('')}
+              </div>`
+            : ''
+        }
+      </div>
+
+      <div class="drawer-badges">
+        <span class="drawer-cat-pill">${escapeHtml(v.category)}</span>
+        <span class="drawer-status-pill ${v.status}">
+          ${isApproved ? 'Approvato da Ludovica' : 'Nella Lista Desideri'}
+        </span>
+      </div>
+
+      <div class="drawer-location">${escapeHtml(v.city)} · ${escapeHtml(v.neighborhood)}</div>
+      <h2 id="drawer-title" class="drawer-title">${escapeHtml(v.name)}</h2>
+
+      ${
+        isApproved
+          ? `
+        <div class="story-box">
+          <p class="box-kicker">IL RACCONTO DI LUDOVICA</p>
+          <p class="story-text">“${escapeHtml(v.story)}”</p>
         </div>
 
-        <section class="editorial-note">
-          <h3 class="section-label">La mia nota personale</h3>
-          <p>“${escapeHtml(venue.personalNote)}”</p>
-        </section>
-
-        <section class="practical-box">
-          <h3 class="section-label">Dettagli pratici</h3>
-          <dl class="practical-list">
-            <div class="practical-item">
-              <dt>Cosa ordinare assolutamente</dt>
-              <dd>${escapeHtml(venue.mustOrder)}</dd>
-            </div>
-            <div class="practical-item">
-              <dt>Quando andare / Dress code</dt>
-              <dd>${escapeHtml(venue.whenAndDressCode)}</dd>
-            </div>
-            <div class="practical-item">
-              <dt>Come prenotare</dt>
-              <dd>${escapeHtml(venue.bookingText)}</dd>
-            </div>
-          </dl>
-        </section>
-
-        <div class="drawer-actions">
-          <a href="${escapeHtml(mapsUrl)}" target="_blank" rel="noopener noreferrer" class="btn-outline">
-            Apri su Google Maps
-          </a>
-          <a href="${escapeHtml(venue.bookingUrl)}" target="_blank" rel="noopener noreferrer" class="btn-primary">
-            Prenota / Info
-          </a>
+        <div class="musthave-box">
+          <p class="box-kicker">${highlightTitle}</p>
+          <p class="musthave-text">${escapeHtml(v.highlight)}</p>
         </div>
+      `
+          : `
+        <div class="story-box wishlist-box">
+          <p class="box-kicker">PERCHÉ È NELLA MIA LISTA DESIDERI</p>
+          <p class="story-text">“${escapeHtml(v.story)}”</p>
+        </div>
+
+        <div class="musthave-box">
+          <p class="box-kicker">COSA MI INCURIOSISCE</p>
+          <p class="musthave-text">${escapeHtml(v.highlight)}</p>
+        </div>
+      `
+      }
+
+      <div class="practical-box">
+        <p class="box-kicker">INFORMAZIONI PRATICHE</p>
+        <div class="practical-row">
+          <span class="practical-label">Indirizzo / Zona</span>
+          <span class="practical-val">${escapeHtml(v.address)}</span>
+        </div>
+        <div class="practical-row">
+          <span class="practical-label">Fascia budget</span>
+          <span class="practical-val">${escapeHtml(v.budget)}</span>
+        </div>
+        <div class="practical-row">
+          <span class="practical-label">Prenotazione / Orari</span>
+          <span class="practical-val">${escapeHtml(v.bookingOrHours)}</span>
+        </div>
+      </div>
+
+      <div class="drawer-actions">
+        <a href="${mapsUrl}" target="_blank" rel="noopener noreferrer" class="btn-primary">
+          Apri su Google Maps
+        </a>
+        <button type="button" class="btn-outline" id="drawer-fav-btn">
+          ${isSaved ? '♥ Salvato nei preferiti' : '♡ Salva nei preferiti'}
+        </button>
       </div>
     `;
 
+    const favBtn = document.getElementById('drawer-fav-btn');
+    if (favBtn) {
+      favBtn.addEventListener('click', () => toggleSaved(v.id));
+    }
+  }
+
+  function openDrawer(venueId) {
+    const venue = VENUES.find((v) => v.id === venueId);
+    if (!venue) return;
+
+    state.activeVenueId = venue.id;
+    renderDrawerContent(venue);
+
     els.drawerBackdrop.classList.remove('hidden');
-    requestAnimationFrame(() => {
-      els.drawerBackdrop.classList.add('is-open');
-      els.drawer.classList.add('is-open');
-    });
+    els.drawer.classList.add('open');
     els.drawer.setAttribute('aria-hidden', 'false');
-    document.body.classList.add('no-scroll');
+    document.body.style.overflow = 'hidden';
+
+    if (state.currentView === 'mappa' && map) {
+      highlightVenueCard(venue.id, false);
+      const entry = markersById.get(venue.id);
+      if (entry) {
+        map.flyTo([venue.lat, venue.lng], Math.max(map.getZoom(), 12), { duration: 0.7 });
+        entry.marker.openPopup();
+      }
+    }
   }
 
   function closeDrawer() {
-    els.drawer.classList.remove('is-open');
-    els.drawerBackdrop.classList.remove('is-open');
+    els.drawer.classList.remove('open');
     els.drawer.setAttribute('aria-hidden', 'true');
-    document.body.classList.remove('no-scroll');
-
-    setTimeout(() => {
-      if (!els.drawer.classList.contains('is-open')) {
-        els.drawerBackdrop.classList.add('hidden');
-      }
-    }, 300);
+    els.drawerBackdrop.classList.add('hidden');
+    document.body.style.overflow = '';
   }
 
-  // PWA Modal
   function openPwaModal() {
     els.pwaBackdrop.classList.remove('hidden');
     els.pwaModal.classList.remove('hidden');
-    requestAnimationFrame(() => {
-      els.pwaBackdrop.classList.add('is-open');
-      els.pwaModal.classList.add('is-open');
-    });
-    document.body.classList.add('no-scroll');
   }
 
   function closePwaModal() {
-    els.pwaModal.classList.remove('is-open');
-    els.pwaBackdrop.classList.remove('is-open');
-    document.body.classList.remove('no-scroll');
-
-    setTimeout(() => {
-      if (!els.pwaModal.classList.contains('is-open')) {
-        els.pwaBackdrop.classList.add('hidden');
-        els.pwaModal.classList.add('hidden');
-      }
-    }, 240);
+    els.pwaBackdrop.classList.add('hidden');
+    els.pwaModal.classList.add('hidden');
   }
 
-  // Reset Filters
   function resetAllFilters() {
-    state.filters.search = '';
-    state.filters.city = 'Tutte';
-    state.filters.category = 'Tutti';
-    state.filters.budget = 'Tutti';
-    state.filters.occasion = 'Tutte';
-    state.filters.onlyFavorites = false;
-
-    els.searchInput.value = '';
-    els.filterCity.value = 'Tutte';
-    els.filterCategory.value = 'Tutti';
-    els.filterBudget.value = 'Tutti';
-    els.filterOccasion.value = 'Tutte';
-
-    renderAll({ refitMap: true });
+    state.filters = {
+      search: '',
+      status: 'Tutti',
+      category: 'Tutte',
+      city: 'Tutte',
+      budget: 'Tutti'
+    };
+    syncFilterControlsUI();
+    renderMapView(true);
   }
 
-  // Event Listeners
-  els.searchInput.addEventListener('input', (e) => {
+  // =========================================================
+  // EVENT LISTENERS
+  // =========================================================
+  els.navTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      switchView(tab.dataset.nav, { refocusMap: tab.dataset.nav === 'mappa' });
+    });
+  });
+
+  els.brandLink.addEventListener('click', (e) => {
+    e.preventDefault();
+    switchView('esplora');
+  });
+
+  // Hero Search -> opens Mappa Mondiale filtered
+  els.heroSearchForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    state.filters.search = els.heroSearchInput.value.trim();
+    state.filters.city = 'Tutte';
+    state.filters.category = 'Tutte';
+    state.filters.status = 'Tutti';
+    state.filters.budget = 'Tutti';
+    switchView('mappa', { refocusMap: true });
+  });
+
+  // City Guide Cover Click -> opens Mappa Mondiale centered on that city
+  els.cityCarousel.addEventListener('click', (e) => {
+    const cityBtn = e.target.closest('[data-city-guide]');
+    if (!cityBtn) return;
+    state.filters.search = '';
+    state.filters.category = 'Tutte';
+    state.filters.status = 'Tutti';
+    state.filters.budget = 'Tutti';
+    state.filters.city = cityBtn.dataset.cityGuide;
+    switchView('mappa', { refocusMap: true });
+  });
+
+  // Curated Paths Click -> opens Mappa Mondiale pre-filtered
+  els.pathCards.forEach((card) => {
+    card.addEventListener('click', () => {
+      state.filters.search = '';
+      state.filters.city = 'Tutte';
+      state.filters.budget = 'Tutti';
+      state.filters.category = card.dataset.pathCategory;
+      state.filters.status = card.dataset.pathStatus;
+      switchView('mappa', { refocusMap: true });
+    });
+  });
+
+  // Map Filters
+  els.mapSearchInput.addEventListener('input', (e) => {
     state.filters.search = e.target.value;
-    renderAll();
+    renderMapView(true);
+  });
+
+  els.statusPills.forEach((pill) => {
+    pill.addEventListener('click', () => {
+      state.filters.status = pill.dataset.status;
+      syncFilterControlsUI();
+      renderMapView(true);
+    });
+  });
+
+  els.categoryPills.forEach((pill) => {
+    pill.addEventListener('click', () => {
+      state.filters.category = pill.dataset.category;
+      syncFilterControlsUI();
+      renderMapView(true);
+    });
   });
 
   els.filterCity.addEventListener('change', (e) => {
     state.filters.city = e.target.value;
-    renderAll({ refitMap: true });
-  });
-
-  els.filterCategory.addEventListener('change', (e) => {
-    state.filters.category = e.target.value;
-    renderAll();
+    renderMapView(true);
   });
 
   els.filterBudget.addEventListener('change', (e) => {
     state.filters.budget = e.target.value;
-    renderAll();
-  });
-
-  els.filterOccasion.addEventListener('change', (e) => {
-    state.filters.occasion = e.target.value;
-    renderAll();
-  });
-
-  els.favoritesToggle.addEventListener('click', () => {
-    state.filters.onlyFavorites = !state.filters.onlyFavorites;
-    renderAll({ refitMap: true });
+    renderMapView(true);
   });
 
   els.resetFiltersBtn.addEventListener('click', resetAllFilters);
   els.emptyResetBtn.addEventListener('click', resetAllFilters);
+  els.savedGoExploreBtn.addEventListener('click', () => switchView('esplora'));
 
-  els.centerMilanBtn.addEventListener('click', () => {
-    map.flyTo(MILAN_CENTER, MILAN_ZOOM, { duration: 0.7 });
+  els.resetWorldBtn.addEventListener('click', () => {
+    if (map) map.flyTo(WORLD_CENTER, WORLD_ZOOM, { duration: 0.85 });
   });
 
-  // Card clicks (delegation)
-  els.venuesGrid.addEventListener('click', (e) => {
-    const favBtn = e.target.closest('.card-fav-btn');
+  // Mobile switcher on Mappa
+  els.mobileSwitchBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const view = btn.dataset.view;
+      els.splitLayout.setAttribute('data-mobile-view', view);
+      els.mobileSwitchBtns.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-selected', String(active));
+      });
+      if (view === 'map' && map) {
+        setTimeout(() => map.invalidateSize(), 60);
+      }
+    });
+  });
+
+  // Global delegated clicks for opening cards, popups & saving hearts
+  document.addEventListener('click', (e) => {
+    const favBtn = e.target.closest('[data-fav-id]');
     if (favBtn) {
       e.stopPropagation();
-      toggleFavorite(favBtn.dataset.id);
+      toggleSaved(favBtn.dataset.favId);
       return;
     }
 
-    const card = e.target.closest('.venue-card');
-    if (card) {
-      openDrawer(card.dataset.id);
+    const openAttr = e.target.closest('[data-open-venue]');
+    if (openAttr) {
+      openDrawer(openAttr.dataset.openVenue);
+      return;
+    }
+
+    const venueCard = e.target.closest('.venue-card');
+    if (venueCard) {
+      openDrawer(venueCard.dataset.id);
     }
   });
 
-  els.venuesGrid.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' || e.key === ' ') {
-      const card = e.target.closest('.venue-card');
-      if (card && !e.target.closest('.card-fav-btn')) {
-        e.preventDefault();
-        openDrawer(card.dataset.id);
-      }
-    }
-  });
-
-  // Popup button click (delegation on document)
-  document.addEventListener('click', (e) => {
-    const popupBtn = e.target.closest('.map-popup-btn');
-    if (popupBtn) {
-      openDrawer(popupBtn.dataset.openId);
-    }
-  });
-
-  // Drawer favorite button (delegation)
-  els.drawerContent.addEventListener('click', (e) => {
-    const favBtn = e.target.closest('#drawer-fav-btn');
-    if (favBtn) {
-      toggleFavorite(favBtn.dataset.id);
-    }
-  });
-
-  // Drawer close
+  // Drawer & Modal close
   els.drawerCloseBtn.addEventListener('click', closeDrawer);
   els.drawerBackdrop.addEventListener('click', closeDrawer);
 
-  // PWA Modal open/close
   els.saveHomeBtn.addEventListener('click', openPwaModal);
   els.pwaCloseBtn.addEventListener('click', closePwaModal);
   els.pwaOkBtn.addEventListener('click', closePwaModal);
   els.pwaBackdrop.addEventListener('click', closePwaModal);
 
-  // Escape key closes drawer or modal
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
-      if (els.drawer.classList.contains('is-open')) closeDrawer();
-      if (els.pwaModal.classList.contains('is-open')) closePwaModal();
+      closeDrawer();
+      closePwaModal();
     }
   });
 
-  // Mobile View Switcher
-  els.mobileSwitchBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const view = btn.dataset.view;
-      els.splitLayout.dataset.mobileView = view;
-
-      els.mobileSwitchBtns.forEach((b) => {
-        const isActive = b.dataset.view === view;
-        b.classList.toggle('active', isActive);
-        b.setAttribute('aria-selected', String(isActive));
-      });
-
-      if (view === 'map') {
-        setTimeout(() => {
-          map.invalidateSize();
-        }, 60);
-      }
-    });
-  });
-
-  // Initial Render
-  renderAll();
+  // Init
+  updateSavedCountUI();
+  renderEsploraDashboard();
 })();

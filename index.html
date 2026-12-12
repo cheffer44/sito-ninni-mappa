@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>THE EDIT — Guida Curata di Milano &amp; Fughe Chic</title>
-  <meta name="description" content="Mappa interattiva editorial-luxury curata da una creator lifestyle milanese. Posti testati per voi così non dovete fingere che vi piaccia il sushi finto." />
-  <meta name="theme-color" content="#FAF9F6" />
+  <title>LUDOVICA — Le mie mappe</title>
+  <meta name="description" content="L'archivio personale di Ludovica: indirizzi, boutique hotel, negozi di design ed esperienze curati in tutto il mondo." />
+  <meta name="theme-color" content="#FAF7F2" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="THE EDIT" />
+  <meta name="apple-mobile-web-app-title" content="LUDOVICA" />
 
   <!-- Google Fonts: Cormorant Garamond + Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <!-- Leaflet CSS -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
@@ -21,29 +21,29 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Header -->
+  <!-- Barra di Navigazione Principale -->
   <header class="site-header">
     <div class="header-inner">
-      <div class="brand-block">
-        <div class="brand-kicker">MILANO &amp; BEYOND · CURATED MAP</div>
-        <div class="brand-row">
-          <h1 class="brand-logo">THE EDIT</h1>
-          <span class="brand-divider" aria-hidden="true"></span>
-          <p class="brand-tagline">“Posti testati per voi così non dovete fingere che vi piaccia il sushi finto.”</p>
-        </div>
-      </div>
+      <a href="#esplora" class="brand-link" data-nav="esplora" aria-label="Ludovica - Torna a Esplora">
+        <span class="brand-kicker">ARCHIVIO PERSONALE</span>
+        <span class="brand-title-row">
+          <span class="brand-logo">LUDOVICA</span>
+          <span class="brand-sublogo">— Le mie mappe</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navigazione principale">
+        <button type="button" class="nav-tab active" data-nav="esplora">Esplora</button>
+        <button type="button" class="nav-tab" data-nav="mappa">Mappa Mondiale</button>
+        <button type="button" class="nav-tab" data-nav="salvati">
+          <span>I miei salvati</span>
+          <span id="nav-saved-count" class="count-pill">0</span>
+        </button>
+      </nav>
 
       <div class="header-actions">
-        <button type="button" id="favorites-toggle" class="btn-ghost" aria-pressed="false" title="Mostra solo i preferiti">
-          <svg class="icon-heart" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6">
-            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
-          </svg>
-          <span>Preferiti</span>
-          <span id="favorites-count" class="count-pill">0</span>
-        </button>
-
         <button type="button" id="save-home-btn" class="btn-outline">
-          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8">
             <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
           </svg>
           <span>Salva su Home</span>
@@ -52,164 +52,292 @@
     </div>
   </header>
 
-  <!-- Filters & Search Bar -->
-  <section class="filters-bar" aria-label="Ricerca e filtri">
-    <div class="filters-inner">
-      <div class="search-wrap">
-        <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6">
-          <circle cx="11" cy="11" r="8"></circle>
-          <path d="m21 21-4.35-4.35"></path>
-        </svg>
-        <input
-          type="search"
-          id="search-input"
-          class="search-input"
-          placeholder="Cerca locale, quartiere, piatto o mood…"
-          autocomplete="off"
-        />
+  <!-- =========================================================
+       VISTA 1: ESPLORA (Home / Dashboard iniziale)
+       ========================================================= -->
+  <main id="view-esplora" class="view-section">
+    <!-- Hero Editoriale -->
+    <section class="hero-section">
+      <div class="hero-card">
+        <div class="hero-eyebrow">QUADERNO DI VIAGGIO &amp; INDIRIZZI</div>
+        <h1 class="hero-title">Il mio taccuino di indirizzi tra tavoli giusti, stanze silenziose e botteghe che non si trovano per caso.</h1>
+        <p class="hero-subtitle">
+          Qui tengo in ordine i posti in cui torno sempre — da Milano a Tokyo — insieme a quelli che ho appena segnato in agenda per il prossimo biglietto aereo.
+        </p>
+
+        <form id="hero-search-form" class="hero-search-row" role="search">
+          <div class="hero-search-wrap">
+            <svg class="search-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.35-4.35"></path>
+            </svg>
+            <input
+              type="search"
+              id="hero-search-input"
+              class="hero-search-input"
+              placeholder="Cerca una città, un ristorante, un negozio, un'esperienza…"
+              autocomplete="off"
+            />
+          </div>
+          <button type="submit" class="btn-peony-cta" id="hero-open-map-btn">
+            <span>Apri la Mappa Mondiale</span>
+            <span aria-hidden="true">&rarr;</span>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Collezione Speciale: I Luoghi del Cuore di Ludovica -->
+    <section class="dashboard-section">
+      <div class="section-header-box">
+        <div>
+          <p class="section-eyebrow">SELEZIONE ESCLUSIVA · ARCHIVIO STORICO</p>
+          <h2 class="section-title">I Luoghi del Cuore di Ludovica</h2>
+        </div>
+        <p class="section-caption">I miei indirizzi intoccabili di sempre: quelli in cui torno a occhi chiusi, in qualunque stagione.</p>
+      </div>
+      <div id="hearts-grid" class="hearts-grid">
+        <!-- Popolato da app.js -->
+      </div>
+    </section>
+
+    <!-- Carosello City Guide -->
+    <section class="dashboard-section">
+      <div class="section-header-box">
+        <div>
+          <p class="section-eyebrow">COPERTINE &amp; DESTINAZIONI</p>
+          <h2 class="section-title">City Guide</h2>
+        </div>
+        <p class="section-caption">Scegli una destinazione per aprire la mappa già centrata sui miei indirizzi in città.</p>
+      </div>
+      <div id="city-guide-carousel" class="city-carousel">
+        <!-- Popolato da app.js -->
+      </div>
+    </section>
+
+    <!-- Sezione Appena aggiunti -->
+    <section class="dashboard-section">
+      <div class="section-header-box">
+        <div>
+          <p class="section-eyebrow">ULTIME SCOPERTE</p>
+          <h2 class="section-title">Appena aggiunti</h2>
+        </div>
+        <p class="section-caption">Le note più recenti finite sul mio taccuino tra una partenza e l'altra.</p>
+      </div>
+      <div id="new-venues-grid" class="new-venues-grid">
+        <!-- Popolato da app.js -->
+      </div>
+    </section>
+
+    <!-- Sezione Percorsi & Occasioni -->
+    <section class="dashboard-section">
+      <div class="section-header-box">
+        <div>
+          <p class="section-eyebrow">PERCORSI TEMATICI</p>
+          <h2 class="section-title">Percorsi &amp; Occasioni</h2>
+        </div>
+        <p class="section-caption">Tre chiavi di lettura rapide per scegliere dove andare in base all'umore del giorno.</p>
+      </div>
+      <div class="curated-paths-grid">
+        <button type="button" class="path-card" data-path-category="Ristoranti" data-path-status="approved">
+          <span class="path-tag">A TAVOLA</span>
+          <h3 class="path-title">Tavoli dove fare colpo</h3>
+          <p class="path-desc">Luci morbide, cristalli sottili e cucine che non hanno bisogno di effetti speciali.</p>
+          <span class="path-cta">Esplora sulla mappa &rarr;</span>
+        </button>
+
+        <button type="button" class="path-card" data-path-category="Negozi di arredamento" data-path-status="Tutti">
+          <span class="path-tag">INTERIOR &amp; OGGETTI</span>
+          <h3 class="path-title">Indirizzi per la casa che non trovi ovunque</h3>
+          <p class="path-desc">Ceramiche, tessuti d'archivio, lampade d'epoca e gallerie dove vorrei svuotare il portafoglio.</p>
+          <span class="path-cta">Esplora sulla mappa &rarr;</span>
+        </button>
+
+        <button type="button" class="path-card" data-path-category="Esperienze" data-path-status="Tutti">
+          <span class="path-tag">FUORI ROTTA</span>
+          <h3 class="path-title">Fughe ed esperienze da ricordare</h3>
+          <p class="path-desc">Bagni termali, club di vinili e traversate al tramonto che valgono il viaggio da sole.</p>
+          <span class="path-cta">Esplora sulla mappa &rarr;</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       VISTA 2: MAPPA MONDIALE
+       ========================================================= -->
+  <section id="view-mappa" class="view-section hidden" aria-label="Mappa Mondiale">
+    <!-- Barra Filtri Mappa -->
+    <div class="filters-bar">
+      <div class="filters-inner">
+        <div class="filters-top-row">
+          <div class="search-wrap">
+            <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.35-4.35"></path>
+            </svg>
+            <input
+              type="search"
+              id="map-search-input"
+              class="search-input"
+              placeholder="Cerca locale, città, quartiere o dettaglio…"
+              autocomplete="off"
+            />
+          </div>
+
+          <!-- Filtro Stato: Tutti / Approvati / Lista Desideri -->
+          <div class="status-pills" id="status-pills" role="group" aria-label="Stato del luogo">
+            <button type="button" class="status-pill active" data-status="Tutti">Tutti</button>
+            <button type="button" class="status-pill" data-status="approved">Approvati da Ludovica</button>
+            <button type="button" class="status-pill" data-status="wishlist">In Lista Desideri</button>
+          </div>
+
+          <div class="filter-selects">
+            <select id="filter-city" class="filter-select" aria-label="Destinazione">
+              <option value="Tutte">Destinazione: Tutte</option>
+              <option value="Milano">Milano</option>
+              <option value="Parigi">Parigi</option>
+              <option value="Londra">Londra</option>
+              <option value="St. Moritz">St. Moritz</option>
+              <option value="Roma">Roma</option>
+              <option value="Costiera Amalfitana">Costiera Amalfitana</option>
+              <option value="New York">New York</option>
+              <option value="Tokyo">Tokyo</option>
+              <option value="Formentera">Formentera</option>
+            </select>
+
+            <select id="filter-budget" class="filter-select" aria-label="Budget">
+              <option value="Tutti">Budget: Tutti</option>
+              <option value="€€">€€</option>
+              <option value="€€€">€€€</option>
+              <option value="€€€€">€€€€</option>
+            </select>
+          </div>
+
+          <div class="results-meta">
+            <span id="results-count" class="results-count">18 indirizzi</span>
+            <button type="button" id="reset-filters-btn" class="reset-link hidden">Azzera</button>
+          </div>
+        </div>
+
+        <!-- 6 Categorie + Tutte -->
+        <div class="category-pills" id="category-pills" role="group" aria-label="Filtra per categoria">
+          <button type="button" class="cat-pill active" data-category="Tutte">Tutte</button>
+          <button type="button" class="cat-pill" data-category="Ristoranti">Ristoranti</button>
+          <button type="button" class="cat-pill" data-category="Hotel">Hotel</button>
+          <button type="button" class="cat-pill" data-category="Cocktail Bar">Cocktail Bar</button>
+          <button type="button" class="cat-pill" data-category="Caffè & Pasticcerie">Caffè &amp; Pasticcerie</button>
+          <button type="button" class="cat-pill" data-category="Negozi di arredamento">Negozi di arredamento</button>
+          <button type="button" class="cat-pill" data-category="Esperienze">Esperienze</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Split Layout -->
+    <div class="split-layout" id="split-layout" data-mobile-view="list">
+      <div class="list-pane" id="list-pane">
+        <div id="venues-grid" class="venues-grid">
+          <!-- Popolato da app.js -->
+        </div>
+
+        <div id="empty-state" class="empty-state hidden">
+          <p class="empty-eyebrow">NESSUN RISULTATO</p>
+          <h2 class="empty-title">Nemmeno nel mio rullino c'è tutto questo.</h2>
+          <p class="empty-desc">Prova ad ampliare la destinazione, lo stato o la categoria per ritrovare gli indirizzi in archivio.</p>
+          <button type="button" id="empty-reset-btn" class="btn-primary">Mostra tutti gli indirizzi</button>
+        </div>
       </div>
 
-      <div class="filter-controls">
-        <div class="select-wrap">
-          <label for="filter-city" class="sr-only">Città</label>
-          <select id="filter-city" class="filter-select">
-            <option value="Tutte">Città: Tutte</option>
-            <option value="Milano">Milano</option>
-            <option value="Roma">Roma</option>
-            <option value="Lago di Como">Lago di Como</option>
-            <option value="Forte dei Marmi">Forte dei Marmi</option>
-          </select>
+      <div class="map-pane" id="map-pane">
+        <div id="map" class="map-container"></div>
+        <div class="map-legend">
+          <span class="legend-item"><span class="legend-dot approved"></span> Approvato da Ludovica</span>
+          <span class="legend-item"><span class="legend-dot wishlist">★</span> In Lista Desideri</span>
         </div>
+        <button type="button" id="reset-world-btn" class="map-floating-btn" title="Mostra vista mondiale">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+          </svg>
+          <span>Vista Mondo</span>
+        </button>
+      </div>
+    </div>
 
-        <div class="select-wrap">
-          <label for="filter-category" class="sr-only">Categoria</label>
-          <select id="filter-category" class="filter-select">
-            <option value="Tutti">Categoria: Tutti</option>
-            <option value="Ristoranti">Ristoranti</option>
-            <option value="Cocktail Bar">Cocktail Bar</option>
-            <option value="Boutique Hotel">Boutique Hotel</option>
-            <option value="Caffè & Pasticcerie">Caffè &amp; Pasticcerie</option>
-          </select>
-        </div>
+    <!-- Mobile View Switcher -->
+    <div class="mobile-switcher" role="tablist" aria-label="Cambia vista">
+      <button type="button" class="switch-btn active" data-view="list" role="tab" aria-selected="true">Lista</button>
+      <button type="button" class="switch-btn" data-view="map" role="tab" aria-selected="false">Mappa</button>
+    </div>
+  </section>
 
-        <div class="select-wrap">
-          <label for="filter-budget" class="sr-only">Budget</label>
-          <select id="filter-budget" class="filter-select">
-            <option value="Tutti">Budget: Tutti</option>
-            <option value="€€">€€ · Chic accessibile</option>
-            <option value="€€€">€€€ · Serata seria</option>
-            <option value="€€€€">€€€€ · Carta di credito muta</option>
-          </select>
+  <!-- =========================================================
+       VISTA 3: I MIEI SALVATI
+       ========================================================= -->
+  <section id="view-salvati" class="view-section hidden" aria-label="I miei salvati">
+    <div class="saved-container">
+      <div class="section-header-box">
+        <div>
+          <p class="section-eyebrow">IL TUO TACCUINO PERSONALE</p>
+          <h2 class="section-title">I miei salvati</h2>
         </div>
-
-        <div class="select-wrap">
-          <label for="filter-occasion" class="sr-only">Occasione</label>
-          <select id="filter-occasion" class="filter-select">
-            <option value="Tutte">Occasione: Tutte</option>
-            <option value="Primo appuntamento">Primo appuntamento</option>
-            <option value="Cena tra amiche">Cena tra amiche</option>
-            <option value="Colazione di lavoro">Colazione di lavoro</option>
-            <option value="Fughe weekend">Fughe weekend</option>
-          </select>
-        </div>
+        <p class="section-caption">Tutti i luoghi che hai messo da parte con il cuore, pronti per il prossimo viaggio.</p>
       </div>
 
-      <div class="results-meta">
-        <span id="results-count" class="results-count">12 indirizzi</span>
-        <button type="button" id="reset-filters-btn" class="reset-link hidden">Azzera filtri</button>
+      <div id="saved-grid" class="saved-grid">
+        <!-- Popolato da app.js -->
+      </div>
+
+      <div id="saved-empty" class="empty-state hidden">
+        <p class="empty-eyebrow">TACCUINO VUOTO</p>
+        <h2 class="empty-title">Non hai ancora salvato nessun indirizzo.</h2>
+        <p class="empty-desc">Esplora la collezione di Ludovica o apri la Mappa Mondiale e tocca il cuore sui posti che vuoi tenere a mente.</p>
+        <button type="button" id="saved-go-explore-btn" class="btn-primary">Torna a Esplora</button>
       </div>
     </div>
   </section>
 
-  <!-- Main Split View -->
-  <main class="split-layout" id="split-layout" data-mobile-view="list">
-    <!-- Left: List / Grid of Cards -->
-    <section class="list-pane" id="list-pane" aria-label="Lista dei locali">
-      <div id="venues-grid" class="venues-grid">
-        <!-- Cards injected by app.js -->
-      </div>
-
-      <div id="empty-state" class="empty-state hidden">
-        <p class="empty-eyebrow">NESSUN RISULTATO</p>
-        <h2 class="empty-title">Nemmeno a Brera c’è tutto questo.</h2>
-        <p class="empty-desc">Prova a cambiare filtro o a cercare un altro quartiere. Promesso che non ti mando in un posto triste.</p>
-        <button type="button" id="empty-reset-btn" class="btn-outline">Mostra tutti gli indirizzi</button>
-      </div>
-    </section>
-
-    <!-- Right: Interactive Map -->
-    <section class="map-pane" id="map-pane" aria-label="Mappa interattiva">
-      <div id="map" class="map-container"></div>
-      <button type="button" id="center-milan-btn" class="map-floating-btn" title="Centra su Milano">
-        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8">
-          <circle cx="12" cy="12" r="3"></circle>
-          <path d="M12 2v4m0 12v4M2 12h4m12 0h4"></path>
-        </svg>
-        <span>Centra su Milano</span>
-      </button>
-    </section>
-  </main>
-
-  <!-- Mobile View Switcher -->
-  <div class="mobile-switcher" role="tablist" aria-label="Cambia vista">
-    <button type="button" class="switch-btn active" data-view="list" role="tab" aria-selected="true">
-      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8">
-        <line x1="8" y1="6" x2="21" y2="6"></line>
-        <line x1="8" y1="12" x2="21" y2="12"></line>
-        <line x1="8" y1="18" x2="21" y2="18"></line>
-        <circle cx="4" cy="6" r="1"></circle>
-        <circle cx="4" cy="12" r="1"></circle>
-        <circle cx="4" cy="18" r="1"></circle>
-      </svg>
-      <span>Lista</span>
-    </button>
-    <button type="button" class="switch-btn" data-view="map" role="tab" aria-selected="false">
-      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8">
-        <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon>
-        <line x1="8" y1="2" x2="8" y2="18"></line>
-        <line x1="16" y1="6" x2="16" y2="22"></line>
-      </svg>
-      <span>Mappa</span>
-    </button>
-  </div>
-
-  <!-- Detail Drawer (Desktop right/left drawer, Mobile bottom sheet) -->
+  <!-- =========================================================
+       SCHEDA DETTAGLIO (Drawer laterale / Bottom sheet)
+       ========================================================= -->
   <div id="drawer-backdrop" class="backdrop hidden" aria-hidden="true"></div>
   <aside id="detail-drawer" class="detail-drawer" aria-hidden="true" aria-labelledby="drawer-title" role="dialog">
     <div class="drawer-handle-bar" aria-hidden="true">
       <span class="drawer-handle"></span>
     </div>
     <button type="button" id="drawer-close-btn" class="drawer-close" aria-label="Chiudi scheda">
-      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8">
         <line x1="18" y1="6" x2="6" y2="18"></line>
         <line x1="6" y1="6" x2="18" y2="18"></line>
       </svg>
     </button>
 
     <div id="drawer-content" class="drawer-content">
-      <!-- Populated dynamically by app.js -->
+      <!-- Popolato dinamicamente da app.js -->
     </div>
   </aside>
 
-  <!-- Salva su Home (PWA) Modal -->
+  <!-- =========================================================
+       MODALE SALVA SU HOME (PWA)
+       ========================================================= -->
   <div id="pwa-backdrop" class="backdrop hidden" aria-hidden="true"></div>
   <div id="pwa-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="pwa-modal-title">
     <button type="button" id="pwa-close-btn" class="modal-close" aria-label="Chiudi">
-      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
         <line x1="18" y1="6" x2="6" y2="18"></line>
         <line x1="6" y1="6" x2="18" y2="18"></line>
       </svg>
     </button>
 
-    <p class="modal-eyebrow">THE EDIT · POCKET EDITION</p>
-    <h2 id="pwa-modal-title" class="modal-title">Portami con te, come un rossetto in borsa.</h2>
-    <p class="modal-subtitle">Aggiungi <strong>THE EDIT</strong> alla schermata Home per aprirla a schermo intero senza passare da Safari o Chrome (e senza dovermi scrivere in DM alle 21:30 per sapere dove andare).</p>
+    <p class="modal-eyebrow">LUDOVICA · POCKET EDITION</p>
+    <h2 id="pwa-modal-title" class="modal-title">Porta le mie mappe sulla schermata Home.</h2>
+    <p class="modal-subtitle">Salva <strong>LUDOVICA — Le mie mappe</strong> come app sul telefono per consultare l'archivio a schermo intero durante ogni viaggio.</p>
 
     <div class="pwa-steps">
       <div class="pwa-card">
         <div class="pwa-os">iPhone (Safari)</div>
         <ol>
-          <li>Tocca l’icona <strong>Condividi</strong> (il quadrato con la freccia verso l’alto) nella barra in basso.</li>
+          <li>Tocca l’icona <strong>Condividi</strong> nella barra in basso.</li>
           <li>Scorri e seleziona <strong>“Aggiungi alla schermata Home”</strong>.</li>
           <li>Conferma con <strong>Aggiungi</strong> in alto a destra.</li>
         </ol>
@@ -220,13 +348,13 @@
         <ol>
           <li>Tocca il menu con i <strong>tre puntini</strong> in alto a destra.</li>
           <li>Seleziona <strong>“Aggiungi a schermata Home”</strong> o <strong>“Installa app”</strong>.</li>
-          <li>Conferma e posiziona l’icona dove preferisci.</li>
+          <li>Conferma per avere l’icona sempre pronta.</li>
         </ol>
       </div>
     </div>
 
     <div class="modal-footer">
-      <button type="button" id="pwa-ok-btn" class="btn-primary">Perfetto, fatto</button>
+      <button type="button" id="pwa-ok-btn" class="btn-primary">Perfetto</button>
     </div>
   </div>
 
