@@ -21,7 +21,7 @@
       '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">' +
         '<rect width="800" height="500" fill="#FAF7F2"/>' +
         '<text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" ' +
-        'font-family="Georgia, serif" font-size="34" letter-spacing="6" fill="#6B1D2F">LUDOVICA</text>' +
+        'font-family="Georgia, serif" font-size="34" letter-spacing="6" fill="#581835">LUDOVICA</text>' +
       '</svg>'
     );
 
@@ -53,14 +53,14 @@
       salvati: document.getElementById('view-salvati')
     },
 
-    // Esplora (3 Atti)
+    // Esplora
     heroSearchForm: document.getElementById('hero-search-form'),
     heroSearchInput: document.getElementById('hero-search-input'),
     heartsPortalBtn: document.getElementById('hearts-portal-btn'),
     cityCarousel: document.getElementById('city-guide-carousel'),
     cityPrevBtn: document.getElementById('city-prev-btn'),
     cityNextBtn: document.getElementById('city-next-btn'),
-    homeCategoryPills: document.querySelectorAll('#home-category-pills .home-cat-pill'),
+    homeCatLinks: document.querySelectorAll('#home-category-pills .luxury-cat-link'),
 
     // Mappa Mondiale
     heartsSpecialBanner: document.getElementById('hearts-special-banner'),
@@ -169,34 +169,8 @@
   }
 
   // =========================================================
-  // EDITORIAL PARALLAX & SCROLL REVEAL
+  // SCROLL REVEAL
   // =========================================================
-  function initEditorialParallax() {
-    const imgs = document.querySelectorAll('.parallax-img');
-    if (!imgs.length || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-    let ticking = false;
-    const updateParallax = () => {
-      const scrollY = window.scrollY;
-      imgs.forEach((img) => {
-        const speed = parseFloat(img.dataset.parallax || '0.14');
-        const offset = Math.min(Math.max(scrollY * speed, -40), 55);
-        img.style.transform = `translate3d(0, ${offset}px, 0)`;
-      });
-      ticking = false;
-    };
-
-    window.addEventListener(
-      'scroll',
-      () => {
-        if (state.currentView !== 'esplora' || ticking) return;
-        ticking = true;
-        requestAnimationFrame(updateParallax);
-      },
-      { passive: true }
-    );
-  }
-
   function initScrollReveal() {
     const sections = document.querySelectorAll('.scroll-reveal');
     if (!sections.length) return;
@@ -215,30 +189,26 @@
           }
         });
       },
-      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+      { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
     );
 
     sections.forEach((s) => observer.observe(s));
   }
 
   // =========================================================
-  // VIEW 1: ESPLORA (GALLERIA DESTINAZIONI)
+  // CITY GALLERY RENDERING
   // =========================================================
   function renderCityCarousel() {
     els.cityCarousel.innerHTML = CITY_GUIDES.map((g) => {
       const count = VENUES.filter((v) => v.city === g.city).length;
       return `
-        <button type="button" class="city-cover-card" data-city-guide="${escapeHtml(g.city)}">
-          <div class="city-cover-img">
+        <button type="button" class="luxury-city-card" data-city-guide="${escapeHtml(g.city)}">
+          <div class="luxury-city-img">
             <img src="${escapeHtml(g.image)}" alt="${escapeHtml(g.city)}" loading="lazy" onerror="this.onerror=null;this.src='${FALLBACK_IMAGE}';" />
-            <div class="city-cover-overlay">
-              <span class="city-cover-issue">${escapeHtml(g.issue)}</span>
-              <span class="city-cover-name">${escapeHtml(g.city)}</span>
+            <div class="luxury-city-overlay">
+              <span class="luxury-city-name">${escapeHtml(g.city)}</span>
+              <span class="luxury-city-meta">${count} ${count === 1 ? 'indirizzo' : 'indirizzi'}</span>
             </div>
-          </div>
-          <div class="city-cover-footer">
-            <span>${count} ${count === 1 ? 'indirizzo' : 'indirizzi'}</span>
-            <span>Mappa &rarr;</span>
           </div>
         </button>
       `;
@@ -297,6 +267,7 @@
   }
 
   function syncFilterControlsUI() {
+    els.views.mappa.classList.toggle('is-hearts-mode', state.filters.onlyHearts);
     els.heartsSpecialBanner.classList.toggle('hidden', !state.filters.onlyHearts);
     els.mapSearchInput.value = state.filters.search;
     els.filterCity.value = state.filters.city;
@@ -315,7 +286,7 @@
     if (venue.status === 'wishlist') {
       return L.divIcon({
         className: 'ludovica-pin',
-        html: `<div class="pin-wishlist ${catClass}${isActive ? ' active' : ''}" title="${escapeHtml(venue.category)} · In Lista Desideri">★</div>`,
+        html: `<div class="pin-wishlist ${catClass}${isActive ? ' active' : ''}" title="${escapeHtml(venue.category)} · La mia lista desideri">★</div>`,
         iconSize: [25, 25],
         iconAnchor: [12, 12],
         popupAnchor: [0, -14]
@@ -323,7 +294,7 @@
     }
     return L.divIcon({
       className: 'ludovica-pin',
-      html: `<div class="pin-approved ${catClass}${isActive ? ' active' : ''}" title="${escapeHtml(venue.category)} · Approvato da Ludovica"></div>`,
+      html: `<div class="pin-approved ${catClass}${isActive ? ' active' : ''}" title="${escapeHtml(venue.category)} · Approvato da me"></div>`,
       iconSize: [26, 26],
       iconAnchor: [13, 26],
       popupAnchor: [0, -26]
@@ -351,7 +322,7 @@
   function renderVenueCardHTML(v) {
     const isSaved = state.savedIds.has(v.id);
     const isActive = state.activeVenueId === v.id;
-    const statusLabel = v.status === 'approved' ? 'Approvato da Ludovica' : 'In Lista Desideri';
+    const statusLabel = v.status === 'approved' ? 'Approvato da me' : 'La mia lista desideri';
 
     return `
       <article class="venue-card${isActive ? ' is-active' : ''}" data-id="${escapeHtml(v.id)}" tabindex="0">
@@ -443,7 +414,7 @@
   }
 
   // =========================================================
-  // VIEW 3: I MIEI SALVATI
+  // VIEW 3: I TUOI SALVATI
   // =========================================================
   function renderSavedView() {
     const savedVenues = VENUES.filter((v) => state.savedIds.has(v.id));
@@ -496,7 +467,7 @@
     )}`;
 
     els.drawerContent.innerHTML = `
-      <p class="drawer-gallery-kicker">LE FOTO DI LUDOVICA</p>
+      <p class="drawer-gallery-kicker">LE MIE FOTO</p>
       <div class="drawer-gallery">
         <div class="gallery-main">
           <img src="${escapeHtml(imgs[0])}" alt="${escapeHtml(v.name)}" onerror="this.onerror=null;this.src='${FALLBACK_IMAGE}';" />
@@ -521,7 +492,7 @@
       <div class="drawer-badges">
         <span class="drawer-cat-pill">${escapeHtml(v.category)}</span>
         <span class="drawer-status-pill ${v.status}">
-          ${isApproved ? 'Approvato da Ludovica' : 'Nella Lista Desideri'}
+          ${isApproved ? 'Approvato da me' : 'La mia lista desideri'}
         </span>
       </div>
 
@@ -532,7 +503,7 @@
         isApproved
           ? `
         <div class="story-box">
-          <p class="box-kicker">IL RACCONTO DI LUDOVICA</p>
+          <p class="box-kicker">IL MIO RACCONTO</p>
           <p class="story-text">“${escapeHtml(v.story)}”</p>
         </div>
 
@@ -571,11 +542,11 @@
       </div>
 
       <div class="drawer-actions">
-        <a href="${mapsUrl}" target="_blank" rel="noopener noreferrer" class="btn-ink btn-ink-bordeaux">
-          <span>Apri su Google Maps</span>
+        <a href="${mapsUrl}" target="_blank" rel="noopener noreferrer" class="btn-luxury-primary">
+          Apri su Google Maps
         </a>
-        <button type="button" class="btn-ink btn-ink-peony" id="drawer-fav-btn">
-          <span>${isSaved ? '♥ Salvato nei preferiti' : '♡ Salva nei preferiti'}</span>
+        <button type="button" class="btn-luxury-outline" id="drawer-fav-btn">
+          ${isSaved ? 'Salvato nei preferiti' : 'Salva nei preferiti'}
         </button>
       </div>
     `;
@@ -655,7 +626,6 @@
     switchView('esplora');
   });
 
-  // ATTO I: Hero Search -> Mappa Mondiale
   els.heroSearchForm.addEventListener('submit', (e) => {
     e.preventDefault();
     state.filters = {
@@ -669,7 +639,6 @@
     switchView('mappa', { refocusMap: true });
   });
 
-  // ATTO II: Portale Esclusivo Luoghi del Cuore -> Mappa Mondiale con onlyHearts: true
   els.heartsPortalBtn.addEventListener('click', () => {
     state.filters = {
       search: '',
@@ -684,7 +653,6 @@
 
   els.exitHeartsBtn.addEventListener('click', resetAllFilters);
 
-  // ATTO III: City Guide Carousel & 6 Home Category Pills
   els.cityCarousel.addEventListener('click', (e) => {
     const cityBtn = e.target.closest('[data-city-guide]');
     if (!cityBtn) return;
@@ -699,20 +667,6 @@
     switchView('mappa', { refocusMap: true });
   });
 
-  els.homeCategoryPills.forEach((pill) => {
-    pill.addEventListener('click', () => {
-      state.filters = {
-        search: '',
-        status: 'Tutti',
-        category: pill.dataset.cat,
-        city: 'Tutte',
-        budget: 'Tutti',
-        onlyHearts: false
-      };
-      switchView('mappa', { refocusMap: true });
-    });
-  });
-
   els.cityPrevBtn.addEventListener('click', () => {
     els.cityCarousel.scrollBy({ left: -320, behavior: 'smooth' });
   });
@@ -721,7 +675,20 @@
     els.cityCarousel.scrollBy({ left: 320, behavior: 'smooth' });
   });
 
-  // Map Filters
+  els.homeCatLinks.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.filters = {
+        search: '',
+        status: 'Tutti',
+        category: btn.dataset.cat,
+        city: 'Tutte',
+        budget: 'Tutti',
+        onlyHearts: false
+      };
+      switchView('mappa', { refocusMap: true });
+    });
+  });
+
   els.mapSearchInput.addEventListener('input', (e) => {
     state.filters.search = e.target.value;
     renderMapView(true);
@@ -814,6 +781,5 @@
   // Init
   updateSavedCountUI();
   renderCityCarousel();
-  initEditorialParallax();
   initScrollReveal();
 })();

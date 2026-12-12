@@ -2,56 +2,56 @@ const CITY_GUIDES = [
   {
     city: "Milano",
     issue: "N° 01 · CASA",
-    tagline: "Cortili segreti, velluti e design",
-    image: "https://images.unsplash.com/photo-1513581166391-887a96ddeafd?auto=format&fit=crop&w=800&q=80"
+    tagline: "Osterie e cortili segreti",
+    image: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80"
   },
   {
     city: "Parigi",
     issue: "N° 02 · RIVE GAUCHE",
-    tagline: "Bistrot d'angolo e gallerie",
-    image: "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=800&q=80"
+    tagline: "Grand hotel e bistrot",
+    image: "https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=800&q=80"
   },
   {
     city: "Londra",
     issue: "N° 03 · MAYFAIR",
-    tagline: "Martini al carrello e librerie",
-    image: "https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=800&q=80"
+    tagline: "Salotti serali e tè",
+    image: "https://images.unsplash.com/photo-1572116469696-31de0f17cc34?auto=format&fit=crop&w=800&q=80"
   },
   {
     city: "St. Moritz",
     issue: "N° 04 · ENGADINA",
-    tagline: "Terrazze al sole e cirmolo",
-    image: "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=800&q=80"
+    tagline: "Chalet e dimore alpine",
+    image: "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=800&q=80"
   },
   {
     city: "Roma",
     issue: "N° 05 · CENTRO",
-    tagline: "Lino stropicciato e travertino",
-    image: "https://images.unsplash.com/photo-1552832230-c0197dd311b5?auto=format&fit=crop&w=800&q=80"
+    tagline: "Trattorie e caffè storici",
+    image: "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=800&q=80"
   },
   {
     city: "Costiera Amalfitana",
     issue: "N° 06 · TIRRENO",
-    tagline: "Limonaie, gozzi e ceramiche",
-    image: "https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=800&q=80"
+    tagline: "Terrazze sul mare e limonaie",
+    image: "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=800&q=80"
   },
   {
     city: "New York",
     issue: "N° 07 · DOWNTOWN",
-    tagline: "Loft in mattoni e jazz club",
-    image: "https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?auto=format&fit=crop&w=800&q=80"
+    tagline: "Bistrot e boutique hotel",
+    image: "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=800&q=80"
   },
   {
     city: "Tokyo",
     issue: "N° 08 · AOYAMA",
-    tagline: "Vinili rari, tè e architettura",
-    image: "https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=800&q=80"
+    tagline: "Listening bar e cucine intime",
+    image: "https://images.unsplash.com/photo-1525268323446-0505b6fe7778?auto=format&fit=crop&w=800&q=80"
   },
   {
     city: "Formentera",
     issue: "N° 09 · BALEARI",
-    tagline: "Sabbia bianca e tramonti lenti",
-    image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80"
+    tagline: "Chiringuiti e caffè bianchi",
+    image: "https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=800&q=80"
   }
 ];
 
