@@ -186,7 +186,7 @@
 
     // Hero & Esplora
     heroOpenMapBtn: document.getElementById('hero-open-map-btn'),
-    chapterHotelsBtn: document.getElementById('chapter-hotels-btn'),
+    heroPortraitTrigger: document.getElementById('hero-portrait-trigger'),
     tripsScroller: document.getElementById('trips-scroller'),
     scheduleStepsList: document.getElementById('schedule-steps-list'),
     scheduleReactiveImg: document.getElementById('schedule-reactive-img'),
@@ -918,7 +918,20 @@
   });
 
   els.dockHotelsBtn.addEventListener('click', openHotelsOnly);
-  els.chapterHotelsBtn.addEventListener('click', openHotelsOnly);
+  function initHeroPortraitAtlas() {
+    if (!els.heroPortraitTrigger) return;
+    const openMapFromIllustration = () => {
+      resetAllFilters();
+      switchView('mappa', { refocusMap: true });
+    };
+    els.heroPortraitTrigger.addEventListener('click', openMapFromIllustration);
+    els.heroPortraitTrigger.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openMapFromIllustration();
+      }
+    });
+  }
 
   els.brandLink.addEventListener('click', (e) => {
     e.preventDefault();
@@ -1185,6 +1198,7 @@
   // Init
   updateSavedCountUI();
   updateTopbarState();
+  initHeroPortraitAtlas();
   initTravelDiaries();
   initCategoryCarousel();
   initScrollReveal();

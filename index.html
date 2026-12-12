@@ -56,7 +56,7 @@
         <div class="hero-edition-main">
           <p class="mono-kicker reveal-stagger" style="--stagger: 1;">THE EDIT · 18 INDIRIZZI CURATI</p>
           <h1 class="hero-edition-title reveal-stagger" style="--stagger: 2;">
-            <span class="hero-title-serif">L’Arte di</span><br />Svegliarsi <em>Altrove</em>
+            <span class="hero-title-serif">L’Arte di</span><br /><em>Svegliarsi Altrove</em>
           </h1>
           <p class="hero-edition-sub reveal-stagger" style="--stagger: 3;">
             La mia mappa di hotel silenziosi, terrazze sul mare e tavole a lume di candela — da Milano a Tokyo, provati in prima persona.
@@ -69,49 +69,43 @@
           </div>
         </div>
 
-        <!-- Indice dei Capitoli + Foto Verticale -->
-        <aside class="hero-chapter-panel reveal-stagger" style="--stagger: 3;" aria-label="Indice dei capitoli">
-          <p class="mono-kicker">INDICE DELLA GUIDA</p>
-          <ul class="hero-chapter-list">
-            <li>
-              <button type="button" class="chapter-link" id="chapter-hotels-btn">
-                <span class="ch-roman">I ·</span>
-                <span class="ch-label">Solo Hotel &amp; Dimore</span>
-                <span class="ch-arrow">&rarr;</span>
-              </button>
-            </li>
-            <li>
-              <a href="#sec-schedule" class="chapter-link">
-                <span class="ch-roman">II ·</span>
-                <span class="ch-label">I miei diari di viaggio</span>
-                <span class="ch-arrow">&darr;</span>
-              </a>
-            </li>
-            <li>
-              <a href="#sec-mood" class="chapter-link">
-                <span class="ch-roman">III ·</span>
-                <span class="ch-label">Secondo il tuo umore</span>
-                <span class="ch-arrow">&darr;</span>
-              </a>
-            </li>
-            <li>
-              <a href="#sec-hearts" class="chapter-link">
-                <span class="ch-roman">IV ·</span>
-                <span class="ch-label">I miei luoghi del cuore</span>
-                <span class="ch-arrow">&darr;</span>
-              </a>
-            </li>
-            <li>
-              <a href="#sec-categories" class="chapter-link">
-                <span class="ch-roman">V ·</span>
-                <span class="ch-label">Le sei discipline</span>
-                <span class="ch-arrow">&darr;</span>
-              </a>
-            </li>
-          </ul>
+        <!-- Illustrazione Unica Lisa Corti: Corgi Fluffy con Mappamondo Vetro Avorio -->
+        <aside class="hero-atlas-panel hero-lisa-panel reveal-stagger" style="--stagger: 3;" aria-label="Mappa del mondo">
+          <div class="hero-lisa-stage" id="hero-portrait-trigger" role="button" tabindex="0" aria-label="Clicca sul mappamondo per aprire la mappa">
+            <img
+              src="public/images/corgi-lisa-corti.jpg"
+              alt="Illustrazione stile Lisa Corti di un corgi fluffy a pelo lungo con la zampa su un mappamondo in vetro avorio"
+              class="hero-lisa-artwork"
+            />
+          </div>
         </aside>
       </div>
     </section>
+
+    <!-- Ornamento botanico leggero stile Lisa Corti al posto della linea -->
+    <div class="botanical-divider" aria-hidden="true">
+      <svg class="botanical-divider-svg" viewBox="0 0 260 44" fill="none">
+        <!-- Ramo sinistro -->
+        <path d="M12,22 C44,22 72,22 102,22" stroke="#4B242B" stroke-width="0.9" stroke-opacity="0.45" />
+        <path d="M68,22 C60,14 50,13 44,18 C51,21 60,22 68,22 Z" fill="#C4D8CA" stroke="#4B242B" stroke-width="0.8" />
+        <path d="M84,22 C76,30 66,31 60,26 C67,23 76,22 84,22 Z" fill="#C4D8CA" stroke="#4B242B" stroke-width="0.8" />
+        <path d="M36,22 C28,17 20,18 16,22 C22,25 29,24 36,22 Z" fill="#F4C2C2" stroke="#4B242B" stroke-width="0.8" />
+
+        <!-- Peonia centrale delicata -->
+        <g transform="translate(130, 22)">
+          <circle cx="0" cy="0" r="10" fill="#FADADD" stroke="#4B242B" stroke-width="0.9" />
+          <path d="M-7,-3 C-3,-9 3,-9 7,-3 C4,2 -4,2 -7,-3 Z" fill="#F4C2C2" stroke="#4B242B" stroke-width="0.8" />
+          <path d="M-6,4 C-2,9 2,9 6,4 C3,0 -3,0 -6,4 Z" fill="#F4C2C2" stroke="#4B242B" stroke-width="0.8" />
+          <circle cx="0" cy="0" r="2.6" fill="#D5BC8E" stroke="#4B242B" stroke-width="0.75" />
+        </g>
+
+        <!-- Ramo destro speculare -->
+        <path d="M158,22 C188,22 216,22 248,22" stroke="#4B242B" stroke-width="0.9" stroke-opacity="0.45" />
+        <path d="M192,22 C200,14 210,13 216,18 C209,21 200,22 192,22 Z" fill="#C4D8CA" stroke="#4B242B" stroke-width="0.8" />
+        <path d="M176,22 C184,30 194,31 200,26 C193,23 184,22 176,22 Z" fill="#C4D8CA" stroke="#4B242B" stroke-width="0.8" />
+        <path d="M224,22 C232,17 240,18 244,22 C238,25 231,24 224,22 Z" fill="#F4C2C2" stroke="#4B242B" stroke-width="0.8" />
+      </svg>
+    </div>
 
     <!-- 2. SEZIONE CHIARA SU TESSUTO RIGATO: I MIEI DIARI DI VIAGGIO (SCORREVOLE) -->
     <section id="sec-schedule" class="sec-striped scroll-reveal" aria-labelledby="schedule-title">
