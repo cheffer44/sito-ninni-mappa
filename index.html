@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>LUDOVICA — Hotel, Ristoranti &amp; Dimore nel Mondo</title>
-  <meta name="description" content="La mia mappa mondiale di Hotel, Ristoranti e indirizzi scelti per voi." />
+  <title>LUDOVICA — Mappa di Hotel, Ristoranti &amp; Dimore</title>
+  <meta name="description" content="La mia mappa di Hotel, Ristoranti e indirizzi scelti per voi." />
   <meta name="theme-color" content="#FAF7F2" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="LUDOVICA" />
 
-  <!-- Google Fonts: Cormorant Garamond + Plus Jakarta Sans -->
+  <!-- Google Fonts: Cormorant Garamond (300/400/500) + JetBrains Mono + Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
 
   <!-- Leaflet CSS -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
@@ -21,129 +21,237 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Intestazione Principale -->
-  <header class="site-header">
+  <!-- Topbar Trasparente sopra Hero (diventa vetro satinato allo scroll) -->
+  <header class="site-header is-over-hero" id="main-header">
     <div class="header-inner">
       <a href="#esplora" class="brand-link" data-nav="esplora" aria-label="Ludovica - Torna alla Home">
         <span class="brand-logo">LUDOVICA</span>
-        <span class="brand-subtitle">La mia mappa mondiale di Hotel, Ristoranti e indirizzi scelti per voi</span>
+        <span class="brand-subtitle">La mia mappa di Hotel, Ristoranti e indirizzi scelti per voi</span>
       </a>
 
-      <nav class="main-nav" aria-label="Navigazione principale">
-        <button type="button" class="nav-tab active" data-nav="esplora">Esplora</button>
-        <button type="button" class="nav-tab" data-nav="mappa">Mappa Mondiale</button>
-        <button type="button" class="nav-tab" data-nav="salvati">
-          <span>I tuoi salvati</span>
-          <span id="nav-saved-count" class="count-pill">0</span>
-        </button>
-      </nav>
-
-      <div class="header-actions">
-        <button type="button" id="save-home-btn" class="btn-luxury-outline">Salva su Home</button>
+      <div class="header-right">
+        <button type="button" id="save-home-btn" class="header-mono-btn">Salva su Home</button>
       </div>
     </div>
   </header>
 
+  <!-- Floating Glass Dock in basso (Spatial UI 2026) -->
+  <nav class="floating-dock" aria-label="Navigazione principale">
+    <button type="button" class="dock-btn active" data-nav="esplora">Esplora</button>
+    <button type="button" class="dock-btn" data-nav="mappa">Mappa</button>
+    <button type="button" class="dock-btn dock-hotel-btn" id="dock-hotels-btn">Solo Hotel</button>
+    <button type="button" class="dock-btn" data-nav="salvati">
+      <span>Salvati</span>
+      <span id="nav-saved-count" class="dock-count">0</span>
+    </button>
+  </nav>
+
   <!-- =========================================================
-       VISTA 1: ESPLORA (Sogno & Lusso Editoriale)
+       VISTA 1: ESPLORA (THE WORLD EDITION — CHIAROSCURO & OLD MONEY)
        ========================================================= -->
   <main id="view-esplora" class="view-section">
-    <div class="luxury-container">
-      <!-- 1. HERO CINEMATOGRAFICO -->
-      <section class="hero-luxury-grid">
-        <div class="hero-luxury-copy reveal-stagger" style="--stagger: 1;">
-          <p class="luxury-eyebrow">ARCHIVIO PRIVATO · EDIZIONE MONDIALE</p>
-          <h1 class="hero-luxury-title">
-            Dimore silenziose,<br />
-            <em>tavole indimenticabili.</em>
+    <!-- 1. HERO SU TOVAGLIA A RIGHE -->
+    <section class="hero-edition hero-striped-table" aria-label="Ludovica — Mappa">
+      <div class="hero-edition-frame">
+        <div class="hero-edition-main">
+          <p class="mono-kicker reveal-stagger" style="--stagger: 1;">THE EDIT · 18 INDIRIZZI CURATI</p>
+          <h1 class="hero-edition-title reveal-stagger" style="--stagger: 2;">
+            <span class="hero-title-serif">L’Arte di</span><br />Svegliarsi <em>Altrove</em>
           </h1>
-          <p class="hero-luxury-lead">
-            Una selezione personale di hotel con vista, sale da pranzo a lume di candela e indirizzi rari da Milano a Tokyo — provati in prima persona, lontano dal rumore.
+          <p class="hero-edition-sub reveal-stagger" style="--stagger: 3;">
+            La mia mappa di hotel silenziosi, terrazze sul mare e tavole a lume di candela — da Milano a Tokyo, provati in prima persona.
           </p>
 
-          <form id="hero-search-form" class="luxury-search-bar" role="search">
-            <input
-              type="search"
-              id="hero-search-input"
-              class="luxury-search-input"
-              placeholder="Cerca un hotel, un ristorante o una destinazione…"
-              autocomplete="off"
-            />
-            <button type="submit" class="btn-luxury-primary" id="hero-open-map-btn">
-              Esplora la Mappa
+          <div class="hero-edition-cta reveal-stagger" style="--stagger: 4;">
+            <button type="button" class="btn-edition-primary" id="hero-open-map-btn">
+              Apri la Mappa &rarr;
             </button>
-          </form>
+          </div>
         </div>
 
-        <div class="hero-luxury-media reveal-stagger" style="--stagger: 2;">
-          <div class="hero-image-frame">
+        <!-- Indice dei Capitoli + Foto Verticale -->
+        <aside class="hero-chapter-panel reveal-stagger" style="--stagger: 3;" aria-label="Indice dei capitoli">
+          <p class="mono-kicker">INDICE DELLA GUIDA</p>
+          <ul class="hero-chapter-list">
+            <li>
+              <button type="button" class="chapter-link" id="chapter-hotels-btn">
+                <span class="ch-roman">I ·</span>
+                <span class="ch-label">Solo Hotel &amp; Dimore</span>
+                <span class="ch-arrow">&rarr;</span>
+              </button>
+            </li>
+            <li>
+              <a href="#sec-schedule" class="chapter-link">
+                <span class="ch-roman">II ·</span>
+                <span class="ch-label">I miei diari di viaggio</span>
+                <span class="ch-arrow">&darr;</span>
+              </a>
+            </li>
+            <li>
+              <a href="#sec-mood" class="chapter-link">
+                <span class="ch-roman">III ·</span>
+                <span class="ch-label">Secondo il tuo umore</span>
+                <span class="ch-arrow">&darr;</span>
+              </a>
+            </li>
+            <li>
+              <a href="#sec-hearts" class="chapter-link">
+                <span class="ch-roman">IV ·</span>
+                <span class="ch-label">I miei luoghi del cuore</span>
+                <span class="ch-arrow">&darr;</span>
+              </a>
+            </li>
+            <li>
+              <a href="#sec-categories" class="chapter-link">
+                <span class="ch-roman">V ·</span>
+                <span class="ch-label">Le sei discipline</span>
+                <span class="ch-arrow">&darr;</span>
+              </a>
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 2. SEZIONE CHIARA SU TESSUTO RIGATO: I MIEI DIARI DI VIAGGIO (SCORREVOLE) -->
+    <section id="sec-schedule" class="sec-striped scroll-reveal" aria-labelledby="schedule-title">
+      <div class="sec-inner">
+        <div class="sec-head-split">
+          <div>
+            <p class="mono-kicker">II · I MIEI DIARI DI VIAGGIO</p>
+            <h2 id="schedule-title" class="sec-title">I viaggi che voglio <em>raccontarti.</em></h2>
+          </div>
+          <button type="button" id="schedule-open-trip-btn" class="mono-link-btn">
+            VEDI QUESTO VIAGGIO SULLA MAPPA &rarr;
+          </button>
+        </div>
+
+        <!-- Titoli scorrevoli dei viaggi -->
+        <div class="trips-scroller" id="trips-scroller" role="tablist" aria-label="Scegli un diario di viaggio">
+          <!-- Popolato da app.js -->
+        </div>
+
+        <div class="schedule-reactive-grid">
+          <div class="schedule-reactive-media">
             <img
-              src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1400&q=85"
-              alt="Suite e terrazza sul mare selezionata"
+              id="schedule-reactive-img"
+              src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=1200&q=85"
+              alt="Anteprima diario di viaggio"
             />
+            <div class="schedule-media-scrim">
+              <span class="mono-gps-badge" id="schedule-reactive-gps">48.8575° N · 2.3622° E — LE MARAIS</span>
+            </div>
           </div>
-          <div class="hero-image-caption">
-            <span>COSTIERA AMALFITANA · PARIGI · ST. MORITZ · TOKYO</span>
-            <span>Hotel &amp; Ristoranti</span>
+
+          <div class="schedule-reactive-list" id="schedule-steps-list">
+            <!-- Popolato dinamicamente da app.js in base al viaggio scelto -->
           </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- 2. FASCIA ARCHITETTONICA BORDEAUX-VIOLA: I MIEI LUOGHI DEL CUORE -->
-      <section class="scroll-reveal" aria-labelledby="hearts-portal-title">
-        <button type="button" id="hearts-portal-btn" class="hearts-atelier-band">
-          <div class="atelier-copy">
-            <span class="atelier-eyebrow">SELEZIONE RISERVATA</span>
-            <h2 id="hearts-portal-title" class="atelier-title">I miei luoghi del cuore</h2>
-            <p class="atelier-lead">
+    <!-- 3. SEZIONE PIETRA CALDA: "SECONDO IL TUO UMORE" -->
+    <section id="sec-mood" class="sec-stone scroll-reveal" aria-labelledby="moods-title">
+      <div class="sec-inner">
+        <div class="sec-head-split">
+          <div>
+            <p class="mono-kicker">III · ISPIRAZIONE IMMEDIATA</p>
+            <h2 id="moods-title" class="sec-title">Secondo il <em>tuo umore.</em></h2>
+          </div>
+        </div>
+
+        <div class="moods-bento-grid">
+          <button type="button" class="bento-mood-card is-hotel-mood" data-mood-cat="Hotel" data-mood-status="Tutti">
+            <span class="mono-kicker">01 · PRIORITÀ ASSOLUTA</span>
+            <h3 class="bento-mood-title">Un albergo dove restare tutto il giorno</h3>
+            <p class="bento-mood-desc">Dimore silenziose, lenzuola impeccabili e cortili dove non avere fretta di uscire.</p>
+            <span class="bento-mood-cta">Esplora gli Hotel &rarr;</span>
+          </button>
+
+          <button type="button" class="bento-mood-card" data-mood-cat="Ristoranti" data-mood-status="approved">
+            <span class="mono-kicker">02 · A TAVOLA</span>
+            <h3 class="bento-mood-title">Una cena con la luce giusta</h3>
+            <p class="bento-mood-desc">Tavoli d'angolo, cristalli sottili e cucine schiette senza effetti speciali.</p>
+            <span class="bento-mood-cta">Esplora i Ristoranti &rarr;</span>
+          </button>
+
+          <button type="button" class="bento-mood-card" data-mood-cat="Esperienze" data-mood-status="Tutti">
+            <span class="mono-kicker">03 · FUORI ROTTA</span>
+            <h3 class="bento-mood-title">Voglio sparire per un weekend</h3>
+            <p class="bento-mood-desc">Bagni termali tra la neve, traversate in gozzo al tramonto e club di vinili.</p>
+            <span class="bento-mood-cta">Esplora le Esperienze &rarr;</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SEZIONE SCURA CHIAROSCURO BORDEAUX-VIOLA: "I MIEI LUOGHI DEL CUORE" -->
+    <section id="sec-hearts" class="sec-plum scroll-reveal" aria-labelledby="hearts-portal-title">
+      <div class="sec-inner">
+        <button type="button" id="hearts-portal-btn" class="hearts-plum-stage">
+          <div class="plum-copy">
+            <span class="mono-kicker-light">IV · SELEZIONE RISERVATA</span>
+            <h2 id="hearts-portal-title" class="plum-title">I miei luoghi <em>del cuore.</em></h2>
+            <p class="plum-lead">
               Pochi hotel, poche tavole, nessuna eccezione. Gli indirizzi intoccabili in cui torno da sempre, isolati sulla mappa solo per chi entra da qui.
             </p>
-            <span class="atelier-cta">Entra nella selezione &rarr;</span>
+            <span class="plum-cta">Isola sulla Mappa &rarr;</span>
           </div>
-          <div class="atelier-media">
+          <div class="plum-media">
             <img
-              src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=1200&q=85"
-              alt="Interno di grande albergo selezionato"
+              src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1200&q=85"
+              alt="Dimora alpina tra i miei luoghi del cuore"
               loading="lazy"
             />
           </div>
         </button>
-      </section>
+      </div>
+    </section>
 
-      <!-- 3. GALLERIA DESTINAZIONI & CATEGORIE -->
-      <section class="destinations-luxury scroll-reveal" aria-labelledby="destinations-title">
-        <div class="destinations-top">
+    <!-- 5. SEZIONE CHIARA SU TESSUTO RIGATO: LE 6 CATEGORIE (HOTEL PROTAGONISTA) -->
+    <section id="sec-categories" class="sec-striped scroll-reveal" aria-label="Tutte le categorie">
+      <div class="sec-inner">
+        <div class="sec-head-split">
           <div>
-            <p class="luxury-eyebrow">LE DESTINAZIONI</p>
-            <h2 id="destinations-title" class="section-luxury-title">Dove partiamo</h2>
-          </div>
-          <div class="carousel-controls">
-            <button type="button" id="city-prev-btn" class="luxury-arrow-btn" aria-label="Scorri indietro">&larr;</button>
-            <button type="button" id="city-next-btn" class="luxury-arrow-btn" aria-label="Scorri avanti">&rarr;</button>
+            <p class="mono-kicker">V · ARCHIVIO PER CATEGORIA</p>
+            <h2 class="sec-title">Le sei <em>discipline.</em></h2>
           </div>
         </div>
 
-        <div id="city-guide-carousel" class="luxury-city-carousel">
-          <!-- Popolato da app.js -->
+        <div class="cat-carousel-shell">
+          <button type="button" class="cat-carousel-nav cat-carousel-prev" id="cat-carousel-prev" aria-label="Categoria precedente">‹</button>
+          <div class="cat-carousel-viewport" id="cat-carousel-viewport">
+            <div class="cat-carousel-track" id="home-category-pills">
+              <button type="button" class="cat-carousel-card" data-cat="Hotel">
+                <span class="cat-carousel-name">Hotel</span>
+              </button>
+              <button type="button" class="cat-carousel-card" data-cat="Ristoranti">
+                <span class="cat-carousel-name">Ristoranti</span>
+              </button>
+              <button type="button" class="cat-carousel-card" data-cat="Cocktail Bar">
+                <span class="cat-carousel-name">Cocktail Bar</span>
+              </button>
+              <button type="button" class="cat-carousel-card" data-cat="Caffè & Pasticcerie">
+                <span class="cat-carousel-name">Caffè &amp; Pasticcerie</span>
+              </button>
+              <button type="button" class="cat-carousel-card" data-cat="Negozi di arredamento">
+                <span class="cat-carousel-name">Negozi di arredamento</span>
+              </button>
+              <button type="button" class="cat-carousel-card" data-cat="Esperienze">
+                <span class="cat-carousel-name">Esperienze</span>
+              </button>
+            </div>
+          </div>
+          <button type="button" class="cat-carousel-nav cat-carousel-next" id="cat-carousel-next" aria-label="Categoria successiva">›</button>
         </div>
-
-        <!-- Barra editoriale delle 6 Categorie (Hotel al primo posto) -->
-        <div class="luxury-categories-bar" id="home-category-pills" aria-label="Esplora per categoria">
-          <button type="button" class="luxury-cat-link is-featured" data-cat="Hotel">Hotel</button>
-          <button type="button" class="luxury-cat-link is-featured" data-cat="Ristoranti">Ristoranti</button>
-          <button type="button" class="luxury-cat-link" data-cat="Cocktail Bar">Cocktail Bar</button>
-          <button type="button" class="luxury-cat-link" data-cat="Caffè & Pasticcerie">Caffè &amp; Pasticcerie</button>
-          <button type="button" class="luxury-cat-link" data-cat="Negozi di arredamento">Negozi di arredamento</button>
-          <button type="button" class="luxury-cat-link" data-cat="Esperienze">Esperienze</button>
-        </div>
-      </section>
-    </div>
+      </div>
+    </section>
   </main>
 
   <!-- =========================================================
-       VISTA 2: MAPPA MONDIALE
+       VISTA 2: MAPPA
        ========================================================= -->
-  <section id="view-mappa" class="view-section hidden" aria-label="Mappa Mondiale">
+  <section id="view-mappa" class="view-section hidden" aria-label="Mappa">
     <!-- Banner Selezione Privata Luoghi del Cuore -->
     <div id="hearts-special-banner" class="hearts-special-banner hidden" role="status">
       <div class="hearts-special-inner">
@@ -165,10 +273,15 @@
               type="search"
               id="map-search-input"
               class="search-input"
-              placeholder="Cerca hotel, ristorante, città o dettaglio…"
+              placeholder="Cerca hotel, ristorante, città o meta…"
               autocomplete="off"
             />
           </div>
+
+          <select id="map-radius-select" class="radius-select" aria-label="Ampiezza raggio">
+            <option value="city">Solo in città / testo</option>
+            <option value="wide">Raggio ampio (180 km)</option>
+          </select>
 
           <div class="status-pills" id="status-pills" role="group" aria-label="Stato del luogo">
             <button type="button" class="status-pill active" data-status="Tutti">Tutti</button>
@@ -204,7 +317,7 @@
           </div>
         </div>
 
-        <!-- 6 Categorie + Tutte (Hotel prima di Ristoranti) -->
+        <!-- 6 Categorie + Tutte (Hotel protagonista) -->
         <div class="category-pills" id="category-pills" role="group" aria-label="Filtra per categoria">
           <button type="button" class="cat-pill active" data-category="Tutte">Tutte</button>
           <button type="button" class="cat-pill" data-category="Hotel"><span class="cat-swatch cat-hotel"></span>Hotel</button>
@@ -225,20 +338,16 @@
         </div>
 
         <div id="empty-state" class="empty-state hidden">
-          <p class="empty-eyebrow">NESSUN RISULTATO</p>
+          <p class="mono-kicker">NESSUN RISULTATO</p>
           <h2 class="empty-title">Nemmeno nel mio taccuino c'è tutto questo.</h2>
           <p class="empty-desc">Prova ad ampliare la destinazione, lo stato o la categoria per ritrovare gli indirizzi in archivio.</p>
-          <button type="button" id="empty-reset-btn" class="btn-luxury-primary">Mostra tutti i luoghi</button>
+          <button type="button" id="empty-reset-btn" class="btn-edition-primary">Mostra tutti i luoghi</button>
         </div>
       </div>
 
       <div class="map-pane" id="map-pane">
         <div id="map" class="map-container"></div>
         <div class="map-legend">
-          <div class="legend-group">
-            <span class="legend-item"><span class="legend-dot approved"></span> Approvato da me</span>
-            <span class="legend-item"><span class="legend-dot wishlist">★</span> Lista desideri</span>
-          </div>
           <div class="legend-cats">
             <span class="legend-cat"><span class="cat-swatch cat-hotel"></span>Hotel</span>
             <span class="legend-cat"><span class="cat-swatch cat-ristoranti"></span>Ristoranti</span>
@@ -270,12 +379,11 @@
        ========================================================= -->
   <section id="view-salvati" class="view-section hidden" aria-label="I tuoi salvati">
     <div class="saved-container">
-      <div class="section-header-box">
+      <div class="sec-head-split saved-head-card">
         <div>
-          <p class="luxury-eyebrow">IL TUO TACCUINO</p>
-          <h2 class="section-luxury-title">I tuoi salvati</h2>
+          <p class="mono-kicker">IL TUO TACCUINO</p>
+          <h2 class="sec-title">I tuoi <em>salvati.</em></h2>
         </div>
-        <p class="section-caption">Tutti i miei indirizzi che hai messo da parte con il cuore, pronti per il prossimo viaggio.</p>
       </div>
 
       <div id="saved-grid" class="saved-grid">
@@ -283,13 +391,43 @@
       </div>
 
       <div id="saved-empty" class="empty-state hidden">
-        <p class="empty-eyebrow">TACCUINO VUOTO</p>
+        <p class="mono-kicker">TACCUINO VUOTO</p>
         <h2 class="empty-title">Non hai ancora salvato nessun indirizzo.</h2>
-        <p class="empty-desc">Esplora la mia guida o apri la Mappa Mondiale e tocca il cuore sui posti che vuoi tenere a mente.</p>
-        <button type="button" id="saved-go-explore-btn" class="btn-luxury-primary">Torna a Esplora</button>
+        <p class="empty-desc">Esplora la mia guida o apri la Mappa e tocca il cuore sui posti che vuoi tenere a mente.</p>
+        <button type="button" id="saved-go-explore-btn" class="btn-edition-primary">Torna a Esplora</button>
       </div>
     </div>
   </section>
+
+  <!-- =========================================================
+       COMMAND PALETTE ⌘K (Ricerca 2026 con Raggio Ampio)
+       ========================================================= -->
+  <div id="cmd-backdrop" class="cmd-backdrop hidden" aria-hidden="true"></div>
+  <div id="cmd-palette" class="cmd-palette hidden" role="dialog" aria-modal="true" aria-labelledby="cmd-title">
+    <div class="cmd-header">
+      <span id="cmd-title" class="mono-kicker">RICERCA RAPIDA · RAGGIO AMPIO</span>
+      <button type="button" id="cmd-close-btn" class="cmd-close" aria-label="Chiudi ricerca">ESC</button>
+    </div>
+
+    <form id="cmd-form" class="cmd-input-row" role="search">
+      <input
+        type="search"
+        id="cmd-input"
+        class="cmd-input"
+        placeholder="Dove vuoi andare? (es. Milano, Parigi, Capri…)"
+        autocomplete="off"
+      />
+      <select id="cmd-radius-select" class="radius-select" aria-label="Ampiezza raggio">
+        <option value="wide" selected>Raggio ampio (180 km)</option>
+        <option value="city">Solo in città</option>
+      </select>
+      <button type="submit" class="btn-edition-primary">Vai alla Mappa</button>
+    </form>
+
+    <div id="cmd-results" class="cmd-results">
+      <!-- Popolato istantaneamente da app.js -->
+    </div>
+  </div>
 
   <!-- =========================================================
        SCHEDA DETTAGLIO (Drawer laterale / Bottom sheet)
@@ -323,7 +461,7 @@
       </svg>
     </button>
 
-    <p class="modal-eyebrow">POCKET EDITION</p>
+    <p class="mono-kicker">POCKET EDITION</p>
     <h2 id="pwa-modal-title" class="modal-title">Porta le mie mappe sulla schermata Home.</h2>
     <p class="modal-subtitle">Salva questo sito come app sul telefono per consultare i miei hotel e ristoranti a schermo intero durante ogni viaggio.</p>
 
@@ -348,7 +486,7 @@
     </div>
 
     <div class="modal-footer">
-      <button type="button" id="pwa-ok-btn" class="btn-luxury-primary">Perfetto</button>
+      <button type="button" id="pwa-ok-btn" class="btn-edition-primary">Perfetto</button>
     </div>
   </div>
 

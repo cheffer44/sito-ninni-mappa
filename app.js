@@ -4,7 +4,16 @@
   const STORAGE_KEY = 'ludovica_archive_saved_v1';
   const WORLD_CENTER = [36, 12];
   const WORLD_ZOOM = 2;
+  const WIDE_RADIUS_KM = 180;
   const FOOD_CATEGORIES = new Set(['Ristoranti', 'Cocktail Bar', 'Caffè & Pasticcerie']);
+  const ALL_CATEGORIES = [
+    'Hotel',
+    'Ristoranti',
+    'Cocktail Bar',
+    'Caffè & Pasticcerie',
+    'Negozi di arredamento',
+    'Esperienze'
+  ];
 
   const CATEGORY_PIN_CLASSES = {
     'Ristoranti': 'pin-cat-ristoranti',
@@ -25,25 +34,147 @@
       '</svg>'
     );
 
+  const TRAVEL_DIARIES = [
+    {
+      id: 'parigi',
+      city: 'Parigi',
+      title: '72 ore a Parigi',
+      steps: [
+        {
+          venueId: 'parigi-marais-cour',
+          time: '15:00 · CHECK-IN · HOTEL',
+          name: 'Hôtel de la Cour',
+          note: 'Suite mansardata e cortile silenzioso nel Marais',
+          gps: '48.8575° N · 2.3622° E — LE MARAIS',
+          img: 'https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=1200&q=85'
+        },
+        {
+          venueId: 'parigi-saint-germain-objet',
+          time: '11:00 · MATTINA · 14 MIN IN TAXI',
+          name: 'Galerie Saint-Sulpice',
+          note: 'Lampade francesi anni Cinquanta e vasi in gres',
+          gps: '48.8511° N · 2.3348° E — SAINT-GERMAIN',
+          img: 'https://images.unsplash.com/photo-1540518614846-7eded433c457?auto=format&fit=crop&w=1200&q=85'
+        },
+        {
+          venueId: 'parigi-saint-germain-bistrot',
+          time: '14:15 · PRANZO TARDIVO · 4 MIN A PIEDI',
+          name: 'Bistrot des Lettres',
+          note: 'Sole meunière e Chablis al tavolo vicino alla boiserie',
+          gps: '48.8542° N · 2.3326° E — SAINT-GERMAIN',
+          img: 'https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?auto=format&fit=crop&w=1200&q=85'
+        }
+      ]
+    },
+    {
+      id: 'stmoritz',
+      city: 'St. Moritz',
+      title: 'Inverno in Engadina',
+      steps: [
+        {
+          venueId: 'stmoritz-engadina-hotel',
+          time: '16:00 · CHECK-IN · HOTEL',
+          name: 'Chesa Silvaplana',
+          note: 'Camere in pino cirmolo e sala lettura sul lago ghiacciato',
+          gps: '46.4981° N · 9.8376° E — DORF',
+          img: 'https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1200&q=85'
+        },
+        {
+          venueId: 'stmoritz-muottas-esperienza',
+          time: '17:30 · TRAMONTO · SPA',
+          name: 'Bagni Termali & Rifugio Suvretta',
+          note: 'Vasche calde all’aperto tra la neve e rösti al tartufo',
+          gps: '46.4892° N · 9.8147° E — SUVRETTA',
+          img: 'https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1200&q=85'
+        }
+      ]
+    },
+    {
+      id: 'costiera',
+      city: 'Costiera Amalfitana',
+      title: 'Estate tra Positano e Capri',
+      steps: [
+        {
+          venueId: 'costiera-capri-limonaia',
+          time: '12:00 · CHECK-IN · HOTEL',
+          name: 'Casa Limonaia Capri',
+          note: 'Giardino privato di agrumi lontano dalla Piazzetta',
+          gps: '40.5507° N · 14.2427° E — CAPRI',
+          img: 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1200&q=85'
+        },
+        {
+          venueId: 'costiera-positano-gozzo',
+          time: '17:00 · MARE · ESPERIENZA',
+          name: 'Tramonto in Gozzo verso Li Galli',
+          note: 'Bagno al largo davanti agli isolotti con vino bianco ghiacciato',
+          gps: '40.6281° N · 14.4850° E — POSITANO',
+          img: 'https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=1200&q=85'
+        }
+      ]
+    },
+    {
+      id: 'newyork',
+      city: 'New York',
+      title: 'Cinque giorni a New York',
+      steps: [
+        {
+          venueId: 'ny-soho-home',
+          time: '11:30 · MATTINA · DESIGN',
+          name: 'Mercer Object Studio',
+          note: 'Ceramiche giapponesi e stampe rare nel cuore di SoHo',
+          gps: '40.7247° N · 73.9987° W — SOHO',
+          img: 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=1200&q=85'
+        },
+        {
+          venueId: 'ny-west-village-bistro',
+          time: '20:30 · CENA · RISTORANTE',
+          name: 'Bleecker & Vine',
+          note: 'Vini naturali e pasta ai ricci di mare nel West Village',
+          gps: '40.7336° N · 74.0027° W — WEST VILLAGE',
+          img: 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1200&q=85'
+        }
+      ]
+    },
+    {
+      id: 'tokyo',
+      city: 'Tokyo',
+      title: 'Una settimana a Tokyo',
+      steps: [
+        {
+          venueId: 'tokyo-aoyama-kissa',
+          time: '20:30 · SERA · LISTENING BAR',
+          name: 'Kissa & Vinyl Bar Aoyama',
+          note: 'Otto posti al bancone, vinili jazz anni Settanta e highball allo yuzu',
+          gps: '35.6646° N · 139.7125° E — AOYAMA',
+          img: 'https://images.unsplash.com/photo-1525268323446-0505b6fe7778?auto=format&fit=crop&w=1200&q=85'
+        }
+      ]
+    }
+  ];
+
   // State
   const state = {
     currentView: 'esplora',
+    activeTripIndex: 0,
     savedIds: loadSavedIds(),
     activeVenueId: null,
     mapInitialized: false,
     filters: {
       search: '',
       status: 'Tutti',
-      category: 'Tutte',
+      categories: new Set(ALL_CATEGORIES),
       city: 'Tutte',
       budget: 'Tutti',
-      onlyHearts: false
+      onlyHearts: false,
+      radiusOrigin: null
     }
   };
 
   // DOM Elements
   const els = {
-    navTabs: document.querySelectorAll('.nav-tab'),
+    mainHeader: document.getElementById('main-header'),
+    dockBtns: document.querySelectorAll('.dock-btn[data-nav]'),
+    dockHotelsBtn: document.getElementById('dock-hotels-btn'),
     brandLink: document.querySelector('.brand-link'),
     navSavedCount: document.getElementById('nav-saved-count'),
 
@@ -53,19 +184,26 @@
       salvati: document.getElementById('view-salvati')
     },
 
-    // Esplora
-    heroSearchForm: document.getElementById('hero-search-form'),
-    heroSearchInput: document.getElementById('hero-search-input'),
+    // Hero & Esplora
+    heroOpenMapBtn: document.getElementById('hero-open-map-btn'),
+    chapterHotelsBtn: document.getElementById('chapter-hotels-btn'),
+    tripsScroller: document.getElementById('trips-scroller'),
+    scheduleStepsList: document.getElementById('schedule-steps-list'),
+    scheduleReactiveImg: document.getElementById('schedule-reactive-img'),
+    scheduleReactiveGps: document.getElementById('schedule-reactive-gps'),
+    scheduleOpenTripBtn: document.getElementById('schedule-open-trip-btn'),
+    moodCards: document.querySelectorAll('.bento-mood-card'),
     heartsPortalBtn: document.getElementById('hearts-portal-btn'),
-    cityCarousel: document.getElementById('city-guide-carousel'),
-    cityPrevBtn: document.getElementById('city-prev-btn'),
-    cityNextBtn: document.getElementById('city-next-btn'),
-    homeCatLinks: document.querySelectorAll('#home-category-pills .luxury-cat-link'),
+    catCarouselViewport: document.getElementById('cat-carousel-viewport'),
+    catCarouselTrack: document.getElementById('home-category-pills'),
+    catCarouselPrev: document.getElementById('cat-carousel-prev'),
+    catCarouselNext: document.getElementById('cat-carousel-next'),
 
-    // Mappa Mondiale
+    // Mappa
     heartsSpecialBanner: document.getElementById('hearts-special-banner'),
     exitHeartsBtn: document.getElementById('exit-hearts-btn'),
     mapSearchInput: document.getElementById('map-search-input'),
+    mapRadiusSelect: document.getElementById('map-radius-select'),
     statusPills: document.querySelectorAll('#status-pills .status-pill'),
     categoryPills: document.querySelectorAll('#category-pills .cat-pill'),
     filterCity: document.getElementById('filter-city'),
@@ -134,6 +272,36 @@
     els.navSavedCount.textContent = String(state.savedIds.size);
   }
 
+  function haversineKm(lat1, lng1, lat2, lng2) {
+    const toRad = (deg) => (deg * Math.PI) / 180;
+    const R = 6371;
+    const dLat = toRad(lat2 - lat1);
+    const dLng = toRad(lng2 - lng1);
+    const a =
+      Math.sin(dLat / 2) ** 2 +
+      Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) ** 2;
+    return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  }
+
+  function findDestinationCenter(query) {
+    const q = query.trim().toLowerCase();
+    if (!q) return null;
+    const match = VENUES.find(
+      (v) => v.city.toLowerCase().includes(q) || v.neighborhood.toLowerCase().includes(q)
+    );
+    if (!match) return null;
+    return { label: match.city, lat: match.lat, lng: match.lng, km: WIDE_RADIUS_KM };
+  }
+
+  // =========================================================
+  // TOPBAR OVER HERO STATE
+  // =========================================================
+  function updateTopbarState() {
+    if (!els.mainHeader) return;
+    const isOver = state.currentView === 'esplora' && window.scrollY < 160;
+    els.mainHeader.classList.toggle('is-over-hero', isOver);
+  }
+
   // =========================================================
   // NAVIGATION WITH SMOOTH TRANSITIONS
   // =========================================================
@@ -150,8 +318,8 @@
       }
     });
 
-    els.navTabs.forEach((tab) => {
-      tab.classList.toggle('active', tab.dataset.nav === viewName);
+    els.dockBtns.forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.nav === viewName);
     });
 
     if (viewName === 'mappa') {
@@ -166,11 +334,92 @@
     }
 
     window.scrollTo({ top: 0, behavior: 'smooth' });
+    updateTopbarState();
   }
 
   // =========================================================
-  // SCROLL REVEAL
+  // MULTI-TRIP DIARIES & REACTIVE SCHEDULE
   // =========================================================
+  function renderActiveTrip(index) {
+    state.activeTripIndex = index;
+    const trip = TRAVEL_DIARIES[index];
+    if (!trip) return;
+
+    els.tripsScroller.querySelectorAll('.trip-tab').forEach((tab, i) => {
+      const active = i === index;
+      tab.classList.toggle('active', active);
+      tab.setAttribute('aria-selected', String(active));
+    });
+
+    const first = trip.steps[0];
+    if (first) {
+      els.scheduleReactiveImg.src = first.img;
+      els.scheduleReactiveGps.textContent = first.gps;
+    }
+
+    els.scheduleStepsList.innerHTML = trip.steps
+      .map(
+        (step, i) => `
+      <button
+        type="button"
+        class="reactive-step${i === 0 ? ' is-active' : ''}"
+        data-open-venue="${escapeHtml(step.venueId)}"
+        data-step-img="${escapeHtml(step.img)}"
+        data-step-gps="${escapeHtml(step.gps)}"
+      >
+        <span class="mono-step-time">${escapeHtml(step.time)}</span>
+        <span class="step-heading">${escapeHtml(step.name)}</span>
+        <span class="step-sub">${escapeHtml(step.note)}</span>
+      </button>
+    `
+      )
+      .join('');
+
+    els.scheduleStepsList.querySelectorAll('.reactive-step').forEach((stepEl) => {
+      const activateStep = () => {
+        els.scheduleStepsList.querySelectorAll('.reactive-step').forEach((s) =>
+          s.classList.toggle('is-active', s === stepEl)
+        );
+        const nextImg = stepEl.dataset.stepImg;
+        const nextGps = stepEl.dataset.stepGps;
+        if (nextImg && els.scheduleReactiveImg.src !== nextImg) {
+          els.scheduleReactiveImg.style.opacity = '0.35';
+          setTimeout(() => {
+            els.scheduleReactiveImg.src = nextImg;
+            els.scheduleReactiveImg.style.opacity = '1';
+          }, 120);
+        }
+        if (nextGps && els.scheduleReactiveGps) {
+          els.scheduleReactiveGps.textContent = nextGps;
+        }
+      };
+
+      stepEl.addEventListener('mouseenter', activateStep);
+      stepEl.addEventListener('focus', activateStep);
+    });
+  }
+
+  function initTravelDiaries() {
+    if (!els.tripsScroller || !els.scheduleStepsList) return;
+
+    els.tripsScroller.innerHTML = TRAVEL_DIARIES.map(
+      (trip, i) => `
+      <button type="button" class="trip-tab${i === 0 ? ' active' : ''}" data-trip-idx="${i}" role="tab" aria-selected="${i === 0}">
+        <span class="trip-tab-city">${escapeHtml(trip.city)}</span>
+        <span class="trip-tab-title">${escapeHtml(trip.title)}</span>
+      </button>
+    `
+    ).join('');
+
+    els.tripsScroller.addEventListener('click', (e) => {
+      const tab = e.target.closest('[data-trip-idx]');
+      if (!tab) return;
+      renderActiveTrip(Number(tab.dataset.tripIdx));
+    });
+
+    renderActiveTrip(0);
+  }
+
   function initScrollReveal() {
     const sections = document.querySelectorAll('.scroll-reveal');
     if (!sections.length) return;
@@ -189,34 +438,67 @@
           }
         });
       },
-      { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
+      { threshold: 0.1, rootMargin: '0px 0px -30px 0px' }
     );
 
     sections.forEach((s) => observer.observe(s));
   }
 
   // =========================================================
-  // CITY GALLERY RENDERING
+  // COMMAND PALETTE ⌘K
   // =========================================================
-  function renderCityCarousel() {
-    els.cityCarousel.innerHTML = CITY_GUIDES.map((g) => {
-      const count = VENUES.filter((v) => v.city === g.city).length;
-      return `
-        <button type="button" class="luxury-city-card" data-city-guide="${escapeHtml(g.city)}">
-          <div class="luxury-city-img">
-            <img src="${escapeHtml(g.image)}" alt="${escapeHtml(g.city)}" loading="lazy" onerror="this.onerror=null;this.src='${FALLBACK_IMAGE}';" />
-            <div class="luxury-city-overlay">
-              <span class="luxury-city-name">${escapeHtml(g.city)}</span>
-              <span class="luxury-city-meta">${count} ${count === 1 ? 'indirizzo' : 'indirizzi'}</span>
-            </div>
-          </div>
-        </button>
-      `;
-    }).join('');
+  function renderCmdResults(query) {
+    const q = query.trim().toLowerCase();
+    const matches = q
+      ? VENUES.filter((v) =>
+          [v.name, v.city, v.neighborhood, v.category].join(' ').toLowerCase().includes(q)
+        ).slice(0, 6)
+      : VENUES.filter((v) => v.category === 'Hotel' || v.isHeart).slice(0, 6);
+
+    els.cmdResults.innerHTML = matches
+      .map(
+        (v) => `
+      <button type="button" class="cmd-item" data-cmd-open="${escapeHtml(v.id)}">
+        <img src="${escapeHtml(v.images[0])}" alt="${escapeHtml(v.name)}" onerror="this.onerror=null;this.src='${FALLBACK_IMAGE}';" />
+        <div>
+          <div class="cmd-item-city">${escapeHtml(v.city)} · ${escapeHtml(v.category)}</div>
+          <div class="cmd-item-name">${escapeHtml(v.name)}</div>
+        </div>
+      </button>
+    `
+      )
+      .join('');
+  }
+
+  function openCmdPalette() {
+    els.cmdBackdrop.classList.remove('hidden');
+    els.cmdPalette.classList.remove('hidden');
+    els.cmdInput.value = '';
+    renderCmdResults('');
+    setTimeout(() => els.cmdInput.focus(), 40);
+  }
+
+  function closeCmdPalette() {
+    els.cmdBackdrop.classList.add('hidden');
+    els.cmdPalette.classList.add('hidden');
   }
 
   // =========================================================
-  // VIEW 2: MAPPA MONDIALE (OpenStreetMap gratuito)
+  // PIN ICONS
+  // =========================================================
+  function createVenuePinIcon(venue, isActive) {
+    const catClass = CATEGORY_PIN_CLASSES[venue.category] || 'pin-cat-hotel';
+    return L.divIcon({
+      className: 'ludovica-pin',
+      html: `<div class="pin-approved ${catClass}${isActive ? ' active' : ''}" title="${escapeHtml(venue.name)} · ${escapeHtml(venue.category)}"></div>`,
+      iconSize: [28, 28],
+      iconAnchor: [14, 28],
+      popupAnchor: [0, -28]
+    });
+  }
+
+  // =========================================================
+  // VIEW 2: MAPPA MONDIALE
   // =========================================================
   function initMapIfNeeded() {
     if (state.mapInitialized) return;
@@ -239,9 +521,10 @@
     const f = state.filters;
     return (
       f.onlyHearts ||
+      f.radiusOrigin !== null ||
       f.search.trim() !== '' ||
       f.status !== 'Tutti' ||
-      f.category !== 'Tutte' ||
+      f.categories.size < ALL_CATEGORIES.length ||
       f.city !== 'Tutte' ||
       f.budget !== 'Tutti'
     );
@@ -252,11 +535,19 @@
     return VENUES.filter((v) => {
       if (state.filters.onlyHearts && !v.isHeart) return false;
       if (state.filters.status !== 'Tutti' && v.status !== state.filters.status) return false;
-      if (state.filters.category !== 'Tutte' && v.category !== state.filters.category) return false;
+      if (!state.filters.categories.has(v.category)) return false;
       if (state.filters.city !== 'Tutte' && v.city !== state.filters.city) return false;
       if (state.filters.budget !== 'Tutti' && v.budget !== state.filters.budget) return false;
 
-      if (q) {
+      if (state.filters.radiusOrigin) {
+        const dist = haversineKm(
+          state.filters.radiusOrigin.lat,
+          state.filters.radiusOrigin.lng,
+          v.lat,
+          v.lng
+        );
+        if (dist > state.filters.radiusOrigin.km) return false;
+      } else if (q) {
         const hay = [v.name, v.city, v.neighborhood, v.category, v.story, v.highlight]
           .join(' ')
           .toLowerCase();
@@ -276,28 +567,12 @@
     els.statusPills.forEach((pill) => {
       pill.classList.toggle('active', pill.dataset.status === state.filters.status);
     });
+    const allSelected = state.filters.categories.size === ALL_CATEGORIES.length;
     els.categoryPills.forEach((pill) => {
-      pill.classList.toggle('active', pill.dataset.category === state.filters.category);
-    });
-  }
-
-  function createVenuePinIcon(venue, isActive) {
-    const catClass = CATEGORY_PIN_CLASSES[venue.category] || 'pin-cat-hotel';
-    if (venue.status === 'wishlist') {
-      return L.divIcon({
-        className: 'ludovica-pin',
-        html: `<div class="pin-wishlist ${catClass}${isActive ? ' active' : ''}" title="${escapeHtml(venue.category)} · La mia lista desideri">★</div>`,
-        iconSize: [25, 25],
-        iconAnchor: [12, 12],
-        popupAnchor: [0, -14]
-      });
-    }
-    return L.divIcon({
-      className: 'ludovica-pin',
-      html: `<div class="pin-approved ${catClass}${isActive ? ' active' : ''}" title="${escapeHtml(venue.category)} · Approvato da me"></div>`,
-      iconSize: [26, 26],
-      iconAnchor: [13, 26],
-      popupAnchor: [0, -26]
+      const cat = pill.dataset.category;
+      const isActive = cat === 'Tutte' ? allSelected : state.filters.categories.has(cat);
+      pill.classList.toggle('active', isActive);
+      pill.setAttribute('aria-pressed', String(isActive));
     });
   }
 
@@ -373,7 +648,11 @@
       els.venuesGrid.innerHTML = filtered.map(renderVenueCardHTML).join('');
     }
 
-    els.resultsCount.textContent = filtered.length === 1 ? '1 indirizzo' : `${filtered.length} indirizzi`;
+    const baseText = filtered.length === 1 ? '1 indirizzo' : `${filtered.length} indirizzi`;
+    els.resultsCount.textContent = state.filters.radiusOrigin
+      ? `${baseText} (entro ${state.filters.radiusOrigin.km} km)`
+      : baseText;
+
     els.resetFiltersBtn.classList.toggle('hidden', !hasActiveFilters());
 
     if (!map || !markersLayer) return;
@@ -408,7 +687,8 @@
       } else if (bounds.length === 1) {
         map.flyTo(bounds[0], 13, { duration: 0.9 });
       } else {
-        map.flyToBounds(bounds, { padding: [48, 48], maxZoom: 13, duration: 0.9 });
+        const maxZoom = state.filters.radiusOrigin ? 9 : 13;
+        map.flyToBounds(bounds, { padding: [48, 48], maxZoom, duration: 0.9 });
       }
     }
   }
@@ -513,7 +793,7 @@
         </div>
       `
           : `
-        <div class="story-box wishlist-box">
+        <div class="story-box">
           <p class="box-kicker">PERCHÉ È NELLA MIA LISTA DESIDERI</p>
           <p class="story-text">“${escapeHtml(v.story)}”</p>
         </div>
@@ -542,10 +822,10 @@
       </div>
 
       <div class="drawer-actions">
-        <a href="${mapsUrl}" target="_blank" rel="noopener noreferrer" class="btn-luxury-primary">
+        <a href="${mapsUrl}" target="_blank" rel="noopener noreferrer" class="btn-edition-primary">
           Apri su Google Maps
         </a>
-        <button type="button" class="btn-luxury-outline" id="drawer-fav-btn">
+        <button type="button" class="btn-edition-peony" id="drawer-fav-btn">
           ${isSaved ? 'Salvato nei preferiti' : 'Salva nei preferiti'}
         </button>
       </div>
@@ -600,99 +880,213 @@
     state.filters = {
       search: '',
       status: 'Tutti',
-      category: 'Tutte',
+      categories: new Set(ALL_CATEGORIES),
       city: 'Tutte',
       budget: 'Tutti',
-      onlyHearts: false
+      onlyHearts: false,
+      radiusOrigin: null
     };
     syncFilterControlsUI();
     renderMapView(true);
   }
 
+  function openHotelsOnly() {
+    state.filters = {
+      search: '',
+      status: 'Tutti',
+      categories: new Set(['Hotel']),
+      city: 'Tutte',
+      budget: 'Tutti',
+      onlyHearts: false,
+      radiusOrigin: null
+    };
+    switchView('mappa', { refocusMap: true });
+  }
+
   // =========================================================
   // EVENT LISTENERS
   // =========================================================
-  els.navTabs.forEach((tab) => {
-    tab.addEventListener('click', () => {
-      if (tab.dataset.nav === 'mappa') {
+  window.addEventListener('scroll', updateTopbarState, { passive: true });
+
+  els.dockBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (btn.dataset.nav === 'mappa') {
         state.filters.onlyHearts = false;
       }
-      switchView(tab.dataset.nav, { refocusMap: tab.dataset.nav === 'mappa' });
+      switchView(btn.dataset.nav, { refocusMap: btn.dataset.nav === 'mappa' });
     });
   });
+
+  els.dockHotelsBtn.addEventListener('click', openHotelsOnly);
+  els.chapterHotelsBtn.addEventListener('click', openHotelsOnly);
 
   els.brandLink.addEventListener('click', (e) => {
     e.preventDefault();
     switchView('esplora');
   });
 
-  els.heroSearchForm.addEventListener('submit', (e) => {
-    e.preventDefault();
+  els.heroOpenMapBtn.addEventListener('click', () => {
+    resetAllFilters();
+    switchView('mappa', { refocusMap: true });
+  });
+
+  els.scheduleOpenTripBtn.addEventListener('click', () => {
+    const activeTrip = TRAVEL_DIARIES[state.activeTripIndex];
     state.filters = {
-      search: els.heroSearchInput.value.trim(),
+      search: '',
       status: 'Tutti',
-      category: 'Tutte',
-      city: 'Tutte',
+      categories: new Set(ALL_CATEGORIES),
+      city: activeTrip ? activeTrip.city : 'Tutte',
       budget: 'Tutti',
-      onlyHearts: false
+      onlyHearts: false,
+      radiusOrigin: null
     };
     switchView('mappa', { refocusMap: true });
+  });
+
+  els.moodCards.forEach((card) => {
+    card.addEventListener('click', () => {
+      const cat = card.dataset.moodCat;
+      state.filters = {
+        search: '',
+        status: card.dataset.moodStatus || 'Tutti',
+        categories: cat && cat !== 'Tutte' ? new Set([cat]) : new Set(ALL_CATEGORIES),
+        city: 'Tutte',
+        budget: 'Tutti',
+        onlyHearts: false,
+        radiusOrigin: null
+      };
+      switchView('mappa', { refocusMap: true });
+    });
   });
 
   els.heartsPortalBtn.addEventListener('click', () => {
     state.filters = {
       search: '',
       status: 'Tutti',
-      category: 'Tutte',
+      categories: new Set(ALL_CATEGORIES),
       city: 'Tutte',
       budget: 'Tutti',
-      onlyHearts: true
+      onlyHearts: true,
+      radiusOrigin: null
     };
     switchView('mappa', { refocusMap: true });
   });
 
   els.exitHeartsBtn.addEventListener('click', resetAllFilters);
 
-  els.cityCarousel.addEventListener('click', (e) => {
-    const cityBtn = e.target.closest('[data-city-guide]');
-    if (!cityBtn) return;
-    state.filters = {
-      search: '',
-      status: 'Tutti',
-      category: 'Tutte',
-      city: cityBtn.dataset.cityGuide,
-      budget: 'Tutti',
-      onlyHearts: false
-    };
-    switchView('mappa', { refocusMap: true });
-  });
+  function initCategoryCarousel() {
+    const viewport = els.catCarouselViewport;
+    const track = els.catCarouselTrack;
+    if (!viewport || !track) return;
 
-  els.cityPrevBtn.addEventListener('click', () => {
-    els.cityCarousel.scrollBy({ left: -320, behavior: 'smooth' });
-  });
+    const originals = Array.from(track.querySelectorAll('.cat-carousel-card'));
+    const count = originals.length;
+    if (!count) return;
 
-  els.cityNextBtn.addEventListener('click', () => {
-    els.cityCarousel.scrollBy({ left: 320, behavior: 'smooth' });
-  });
+    // Triplica le card per ottenere uno scorrimento circolare continuo
+    const beforeFrag = document.createDocumentFragment();
+    const afterFrag = document.createDocumentFragment();
+    originals.forEach((card) => beforeFrag.appendChild(card.cloneNode(true)));
+    originals.forEach((card) => afterFrag.appendChild(card.cloneNode(true)));
+    track.insertBefore(beforeFrag, track.firstChild);
+    track.appendChild(afterFrag);
 
-  els.homeCatLinks.forEach((btn) => {
-    btn.addEventListener('click', () => {
+    const allCards = Array.from(track.querySelectorAll('.cat-carousel-card'));
+
+    function getCenteredIndex() {
+      const viewCenter = viewport.scrollLeft + viewport.clientWidth / 2;
+      let bestIdx = count;
+      let bestDist = Infinity;
+      allCards.forEach((card, idx) => {
+        const cardCenter = card.offsetLeft + card.offsetWidth / 2;
+        const dist = Math.abs(cardCenter - viewCenter);
+        if (dist < bestDist) {
+          bestDist = dist;
+          bestIdx = idx;
+        }
+      });
+      return bestIdx;
+    }
+
+    function updateCenteredHighlight() {
+      const activeIdx = getCenteredIndex();
+      allCards.forEach((card, idx) => {
+        card.classList.toggle('is-centered', idx === activeIdx);
+      });
+    }
+
+    function centerCardAtIndex(idx, smooth = true) {
+      const card = allCards[idx];
+      if (!card) return;
+      const targetLeft = card.offsetLeft - (viewport.clientWidth - card.offsetWidth) / 2;
+      viewport.scrollTo({ left: targetLeft, behavior: smooth ? 'smooth' : 'auto' });
+      updateCenteredHighlight();
+    }
+
+    let scrollTimer = null;
+    viewport.addEventListener('scroll', () => {
+      updateCenteredHighlight();
+      clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(() => {
+        const idx = getCenteredIndex();
+        if (idx < count || idx >= count * 2) {
+          const normalizedIdx = ((idx % count) + count) % count + count;
+          centerCardAtIndex(normalizedIdx, false);
+        }
+      }, 130);
+    }, { passive: true });
+
+    if (els.catCarouselPrev) {
+      els.catCarouselPrev.addEventListener('click', () => {
+        const nextIdx = Math.max(0, getCenteredIndex() - 1);
+        centerCardAtIndex(nextIdx, true);
+      });
+    }
+
+    if (els.catCarouselNext) {
+      els.catCarouselNext.addEventListener('click', () => {
+        const nextIdx = Math.min(allCards.length - 1, getCenteredIndex() + 1);
+        centerCardAtIndex(nextIdx, true);
+      });
+    }
+
+    track.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-cat]');
+      if (!btn) return;
       state.filters = {
         search: '',
         status: 'Tutti',
-        category: btn.dataset.cat,
+        categories: new Set([btn.dataset.cat]),
         city: 'Tutte',
         budget: 'Tutti',
-        onlyHearts: false
+        onlyHearts: false,
+        radiusOrigin: null
       };
       switchView('mappa', { refocusMap: true });
     });
-  });
 
-  els.mapSearchInput.addEventListener('input', (e) => {
-    state.filters.search = e.target.value;
+    window.addEventListener('resize', () => {
+      const currentNormalized = ((getCenteredIndex() % count) + count) % count + count;
+      centerCardAtIndex(currentNormalized, false);
+    });
+
+    // Centra subito "Hotel" (indice `count` nella copia centrale)
+    requestAnimationFrame(() => centerCardAtIndex(count, false));
+  }
+
+  function applyMapSearchWithRadius() {
+    const query = els.mapSearchInput.value;
+    state.filters.search = query;
+    const useWide = els.mapRadiusSelect && els.mapRadiusSelect.value === 'wide';
+    state.filters.radiusOrigin = useWide ? findDestinationCenter(query) : null;
     renderMapView(true);
-  });
+  }
+
+  els.mapSearchInput.addEventListener('input', applyMapSearchWithRadius);
+  if (els.mapRadiusSelect) {
+    els.mapRadiusSelect.addEventListener('change', applyMapSearchWithRadius);
+  }
 
   els.statusPills.forEach((pill) => {
     pill.addEventListener('click', () => {
@@ -704,13 +1098,23 @@
 
   els.categoryPills.forEach((pill) => {
     pill.addEventListener('click', () => {
-      state.filters.category = pill.dataset.category;
+      const cat = pill.dataset.category;
+      if (cat === 'Tutte') {
+        state.filters.categories = new Set(ALL_CATEGORIES);
+      } else {
+        if (state.filters.categories.has(cat)) {
+          state.filters.categories.delete(cat);
+        } else {
+          state.filters.categories.add(cat);
+        }
+      }
       syncFilterControlsUI();
       renderMapView(true);
     });
   });
 
   els.filterCity.addEventListener('change', (e) => {
+    state.filters.radiusOrigin = null;
     state.filters.city = e.target.value;
     renderMapView(true);
   });
@@ -780,6 +1184,8 @@
 
   // Init
   updateSavedCountUI();
-  renderCityCarousel();
+  updateTopbarState();
+  initTravelDiaries();
+  initCategoryCarousel();
   initScrollReveal();
 })();
