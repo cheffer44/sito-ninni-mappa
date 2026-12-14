@@ -1390,6 +1390,11 @@
     track.addEventListener('click', (e) => {
       const btn = e.target.closest('[data-cat]');
       if (!btn) return;
+      const clickedIdx = allCards.indexOf(btn);
+      if (!btn.classList.contains('is-centered') && clickedIdx !== -1) {
+        centerCardAtIndex(clickedIdx, true);
+        return;
+      }
       state.filters = {
         search: '',
         status: 'Tutti',
