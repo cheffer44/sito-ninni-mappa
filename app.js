@@ -620,8 +620,8 @@
         hasConcierge && state.filters.conciergeQuery ? `· "${state.filters.conciergeQuery}"` : '';
     }
     els.mapSearchInput.value = state.filters.search;
-    els.filterCity.value = state.filters.city;
-    els.filterBudget.value = state.filters.budget;
+    if (els.filterCity) els.filterCity.value = state.filters.city;
+    if (els.filterBudget) els.filterBudget.value = state.filters.budget;
 
     els.statusPills.forEach((pill) => {
       pill.classList.toggle('active', pill.dataset.status === state.filters.status);
@@ -1235,7 +1235,27 @@
   });
 
   els.moodCards.forEach((card) => {
-    card.addEventListener('click', () => {
+    card.addEventListener('click', (e) => {
+      const isMobile = window.matchMedia('(max-width: 860px)').matches;
+      if (isMobile) {
+        const isOpen = card.classList.contains('is-mood-open');
+        const clickedToggle = Boolean(e.target.closest('.bento-mood-toggle'));
+        if (!isOpen) {
+          els.moodCards.forEach((other) => {
+            other.classList.remove('is-mood-open');
+            other.setAttribute('aria-expanded', 'false');
+          });
+          card.classList.add('is-mood-open');
+          card.setAttribute('aria-expanded', 'true');
+          return;
+        }
+        if (clickedToggle) {
+          card.classList.remove('is-mood-open');
+          card.setAttribute('aria-expanded', 'false');
+          return;
+        }
+      }
+
       const cat = card.dataset.moodCat;
       state.filters = {
         search: '',
@@ -1409,16 +1429,20 @@
     });
   });
 
-  els.filterCity.addEventListener('change', (e) => {
-    state.filters.radiusOrigin = null;
-    state.filters.city = e.target.value;
-    renderMapView(true);
-  });
+  if (els.filterCity) {
+    els.filterCity.addEventListener('change', (e) => {
+      state.filters.radiusOrigin = null;
+      state.filters.city = e.target.value;
+      renderMapView(true);
+    });
+  }
 
-  els.filterBudget.addEventListener('change', (e) => {
-    state.filters.budget = e.target.value;
-    renderMapView(true);
-  });
+  if (els.filterBudget) {
+    els.filterBudget.addEventListener('change', (e) => {
+      state.filters.budget = e.target.value;
+      renderMapView(true);
+    });
+  }
 
   els.resetFiltersBtn.addEventListener('click', resetAllFilters);
   els.emptyResetBtn.addEventListener('click', resetAllFilters);
