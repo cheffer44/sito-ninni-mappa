@@ -1533,12 +1533,20 @@
 
       setTimeout(() => {
         overlay.classList.add('is-fading');
-      }, 540);
+        if (els.views.esplora) {
+          els.views.esplora.classList.remove('is-emerging');
+          void els.views.esplora.offsetWidth;
+          els.views.esplora.classList.add('is-emerging');
+        }
+      }, 240);
 
       setTimeout(() => {
         overlay.classList.add('hidden');
         overlay.classList.remove('is-opening', 'is-fading');
-      }, 1150);
+        if (els.views.esplora) {
+          els.views.esplora.classList.remove('is-emerging');
+        }
+      }, 960);
     };
 
     const skipInvitation = () => {

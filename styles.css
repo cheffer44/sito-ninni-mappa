@@ -199,42 +199,6 @@ textarea {
   z-index: 4;
 }
 
-.inv-letter-sheet {
-  position: absolute;
-  left: 24px;
-  right: 24px;
-  bottom: 22px;
-  height: 76%;
-  background: #FCFBF9;
-  border: 1px solid rgba(107, 29, 47, 0.24);
-  padding: 20px 24px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-  opacity: 0;
-  transform: translateY(14px);
-  transition: transform 0.8s var(--ease-velvet), opacity 0.45s ease;
-  z-index: 2;
-}
-
-.inv-letter-kicker {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.18em;
-  color: #6B1D2F;
-}
-
-.inv-letter-line {
-  width: 66%;
-  height: 1px;
-  background: rgba(107, 29, 47, 0.2);
-}
-
-.inv-letter-line.short {
-  width: 40%;
-}
-
 .inv-bottom-copy {
   position: relative;
   z-index: 4;
@@ -337,7 +301,7 @@ textarea {
   color: var(--bordeaux);
 }
 
-/* Sequenza di apertura cinematografica */
+/* Sequenza di apertura cinematografica: la Hero emerge dalla busta */
 .invitation-overlay.is-opening .inv-wax-seal {
   transform: translate(-50%, -50%) scale(1.14) rotate(-16deg);
   opacity: 0;
@@ -353,14 +317,25 @@ textarea {
   z-index: 1;
 }
 
-.invitation-overlay.is-opening .inv-letter-sheet {
-  opacity: 1;
-  transform: translateY(-76px);
-  z-index: 4;
+.invitation-overlay.is-opening .inv-envelope {
+  transform: translateY(130px) scale(0.92);
+  opacity: 0;
+  transition: transform 0.8s var(--ease-velvet) 0.16s, opacity 0.55s ease 0.24s;
 }
 
-.invitation-overlay.is-opening .inv-envelope {
-  transform: translateY(34px) scale(0.98);
+#view-esplora.is-emerging {
+  animation: heroEmergeFromEnvelope 0.85s var(--ease-velvet);
+}
+
+@keyframes heroEmergeFromEnvelope {
+  from {
+    opacity: 0.72;
+    transform: scale(0.95) translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
 }
 
 @media (max-width: 860px) {
