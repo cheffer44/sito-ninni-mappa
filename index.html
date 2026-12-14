@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="it">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -15,20 +16,26 @@
   <!-- Google Fonts: Cormorant Garamond (300/400/500) + JetBrains Mono + Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Carattere&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet" />
 
   <!-- Leaflet CSS -->
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
 
-  <link rel="stylesheet" href="styles.css?v=20261214" />
+  <link rel="stylesheet" href="styles.css?v=20261214c" />
 </head>
+
 <body>
   <!-- =========================================================
        APERTURA SCENOGRAFICA: L'INVITO SIGILLATO
        ========================================================= -->
-  <div id="invitation-overlay" class="invitation-overlay" role="dialog" aria-modal="true" aria-label="L'Invito Sigillato di Ludovica">
+  <div id="invitation-overlay" class="invitation-overlay" role="dialog" aria-modal="true"
+    aria-label="L'Invito Sigillato di Ludovica">
     <div class="inv-stage">
-      <div class="inv-envelope" id="inv-envelope-trigger" role="button" tabindex="0" aria-label="Tocca il sigillo per aprire l'invito">
+      <div class="inv-envelope" id="inv-envelope-trigger" role="button" tabindex="0"
+        aria-label="Tocca il sigillo per aprire l'invito">
         <!-- Fodera interna rosa pastello visibile -->
         <div class="inv-lining" aria-hidden="true"></div>
 
@@ -44,11 +51,7 @@
 
         <!-- Vero sigillo in ceralacca bordeaux scontornato in PNG sulla punta del lembo -->
         <div class="inv-wax-seal" id="inv-wax-seal" aria-hidden="true">
-          <img
-            src="public/images/wax-seal-real.png"
-            alt=""
-            class="inv-wax-seal-img"
-          />
+          <img src="public/images/wax-seal-real.png" alt="" class="inv-wax-seal-img" />
         </div>
 
         <!-- Firma e invito all'azione sul lembo inferiore -->
@@ -66,7 +69,7 @@
       if (sessionStorage.getItem('ludovica_invitation_seen') === '1') {
         document.getElementById('invitation-overlay').classList.add('hidden');
       }
-    } catch (e) {}
+    } catch (e) { }
   </script>
 
   <!-- Topbar Trasparente sopra Hero (diventa vetro satinato allo scroll) -->
@@ -88,7 +91,8 @@
     <button type="button" class="dock-btn active" data-nav="esplora">Esplora</button>
     <button type="button" class="dock-btn" data-nav="mappa">Mappa</button>
     <button type="button" class="dock-btn dock-concierge-btn" id="dock-concierge-btn" aria-haspopup="dialog">
-      <svg class="concierge-star-icon" viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true">
+      <svg class="concierge-star-icon" viewBox="0 0 24 24" width="13" height="13" fill="currentColor"
+        aria-hidden="true">
         <path d="M12 2l2.1 7.9L22 12l-7.9 2.1L12 22l-2.1-7.9L2 12l7.9-2.1L12 2z"></path>
       </svg>
       <span>Chiedi a me</span>
@@ -112,7 +116,7 @@
             <span class="hero-title-serif">L’Arte di</span><br /><em>Svegliarsi Altrove</em>
           </h1>
           <p class="hero-edition-sub reveal-stagger" style="--stagger: 3;">
-            La mia mappa di hotel silenziosi, terrazze sul mare e tavole a lume di candela — da Milano a Tokyo, provati in prima persona.
+            La mia mappa di hotel silenziosi, terrazze sul mare e tavole a lume di candela, provati in prima persona o nella mia lista dei desideri.
           </p>
 
           <div class="hero-edition-cta reveal-stagger" style="--stagger: 4;">
@@ -120,7 +124,8 @@
               Apri la Mappa &rarr;
             </button>
             <button type="button" class="btn-concierge-ghost" id="hero-concierge-btn" aria-haspopup="dialog">
-              <svg class="concierge-star-icon" viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true">
+              <svg class="concierge-star-icon" viewBox="0 0 24 24" width="13" height="13" fill="currentColor"
+                aria-hidden="true">
                 <path d="M12 2l2.1 7.9L22 12l-7.9 2.1L12 22l-2.1-7.9L2 12l7.9-2.1L12 2z"></path>
               </svg>
               <span>Chiedi a me</span>
@@ -129,13 +134,13 @@
         </div>
 
         <!-- Illustrazione Editoriale: Corgi Fluffy con Mappamondo Vetro Avorio -->
-        <aside class="hero-atlas-panel hero-editorial-panel reveal-stagger" style="--stagger: 3;" aria-label="Mappa del mondo">
-          <div class="hero-editorial-stage" id="hero-portrait-trigger" role="button" tabindex="0" aria-label="Clicca sul mappamondo per aprire la mappa">
-            <img
-              src="public/images/corgi-editorial-globe.jpg?v=3"
+        <aside class="hero-atlas-panel hero-editorial-panel reveal-stagger" style="--stagger: 3;"
+          aria-label="Mappa del mondo">
+          <div class="hero-editorial-stage" id="hero-portrait-trigger" role="button" tabindex="0"
+            aria-label="Clicca sul mappamondo per aprire la mappa">
+            <img src="public/images/corgi-editorial-globe.jpg?v=3"
               alt="Illustrazione editoriale di un corgi fluffy a pelo lungo con la zampa su un mappamondo in vetro avorio"
-              class="hero-editorial-artwork"
-            />
+              class="hero-editorial-artwork" />
           </div>
         </aside>
       </div>
@@ -160,9 +165,12 @@
 
         <!-- Ramo destro speculare -->
         <path d="M158,22 C188,22 216,22 248,22" stroke="#4B242B" stroke-width="0.9" stroke-opacity="0.45" />
-        <path d="M192,22 C200,14 210,13 216,18 C209,21 200,22 192,22 Z" fill="#C4D8CA" stroke="#4B242B" stroke-width="0.8" />
-        <path d="M176,22 C184,30 194,31 200,26 C193,23 184,22 176,22 Z" fill="#C4D8CA" stroke="#4B242B" stroke-width="0.8" />
-        <path d="M224,22 C232,17 240,18 244,22 C238,25 231,24 224,22 Z" fill="#F4C2C2" stroke="#4B242B" stroke-width="0.8" />
+        <path d="M192,22 C200,14 210,13 216,18 C209,21 200,22 192,22 Z" fill="#C4D8CA" stroke="#4B242B"
+          stroke-width="0.8" />
+        <path d="M176,22 C184,30 194,31 200,26 C193,23 184,22 176,22 Z" fill="#C4D8CA" stroke="#4B242B"
+          stroke-width="0.8" />
+        <path d="M224,22 C232,17 240,18 244,22 C238,25 231,24 224,22 Z" fill="#F4C2C2" stroke="#4B242B"
+          stroke-width="0.8" />
       </svg>
     </div>
 
@@ -180,7 +188,8 @@
           <button type="button" class="bento-mood-card is-hotel-mood" data-mood-cat="Hotel" data-mood-status="Tutti">
             <span class="mono-kicker">01 · PRIORITÀ ASSOLUTA</span>
             <h3 class="bento-mood-title">Un albergo dove restare tutto il giorno</h3>
-            <p class="bento-mood-desc">Dimore silenziose, lenzuola impeccabili e cortili dove non avere fretta di uscire.</p>
+            <p class="bento-mood-desc">Dimore silenziose, lenzuola impeccabili e cortili dove non avere fretta di
+              uscire.</p>
             <span class="bento-mood-cta">Esplora gli Hotel &rarr;</span>
           </button>
 
@@ -209,16 +218,14 @@
             <span class="mono-kicker-light">III · SELEZIONE RISERVATA</span>
             <h2 id="hearts-portal-title" class="plum-title">I miei luoghi <em>del cuore.</em></h2>
             <p class="plum-lead">
-              Pochi hotel, poche tavole, nessuna eccezione. Gli indirizzi intoccabili in cui torno da sempre, isolati sulla mappa solo per chi entra da qui.
+              Pochi hotel, poche tavole, nessuna eccezione. Gli indirizzi intoccabili in cui torno da sempre, isolati
+              sulla mappa solo per chi entra da qui.
             </p>
             <span class="plum-cta">Isola sulla Mappa &rarr;</span>
           </div>
           <div class="plum-media">
-            <img
-              src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1200&q=85"
-              alt="Dimora alpina tra i miei luoghi del cuore"
-              loading="lazy"
-            />
+            <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1200&q=85"
+              alt="Dimora alpina tra i miei luoghi del cuore" loading="lazy" />
           </div>
         </button>
       </div>
@@ -242,21 +249,8 @@
           <!-- Popolato da app.js -->
         </div>
 
-        <div class="schedule-reactive-grid">
-          <div class="schedule-reactive-media">
-            <img
-              id="schedule-reactive-img"
-              src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=1200&q=85"
-              alt="Anteprima diario di viaggio"
-            />
-            <div class="schedule-media-scrim">
-              <span class="mono-gps-badge" id="schedule-reactive-gps">48.8575° N · 2.3622° E — LE MARAIS</span>
-            </div>
-          </div>
-
-          <div class="schedule-reactive-list" id="schedule-steps-list">
-            <!-- Popolato dinamicamente da app.js in base al viaggio scelto -->
-          </div>
+        <div class="schedule-accordion" id="schedule-steps-list" role="region" aria-label="Tappe del viaggio a fisarmonica">
+          <!-- Popolato dinamicamente da app.js in base al viaggio scelto -->
         </div>
       </div>
     </section>
@@ -272,7 +266,8 @@
         </div>
 
         <div class="cat-carousel-shell">
-          <button type="button" class="cat-carousel-nav cat-carousel-prev" id="cat-carousel-prev" aria-label="Categoria precedente">‹</button>
+          <button type="button" class="cat-carousel-nav cat-carousel-prev" id="cat-carousel-prev"
+            aria-label="Categoria precedente">‹</button>
           <div class="cat-carousel-viewport" id="cat-carousel-viewport">
             <div class="cat-carousel-track" id="home-category-pills">
               <button type="button" class="cat-carousel-card" data-cat="Hotel">
@@ -295,7 +290,8 @@
               </button>
             </div>
           </div>
-          <button type="button" class="cat-carousel-nav cat-carousel-next" id="cat-carousel-next" aria-label="Categoria successiva">›</button>
+          <button type="button" class="cat-carousel-nav cat-carousel-next" id="cat-carousel-next"
+            aria-label="Categoria successiva">›</button>
         </div>
       </div>
     </section>
@@ -306,10 +302,12 @@
         <div class="embroidered-linen-patch" tabindex="0" aria-label="Sigillo ricamato di Ludovica">
           <div class="embroidered-flip-inner">
             <div class="embroidered-face embroidered-front">
-              <img src="public/images/corgi-ricamo.png" alt="Sigillo ricamato di Ludovica" class="embroidered-corgi-img" loading="lazy" />
+              <img src="public/images/corgi-ricamo.png" alt="Sigillo ricamato di Ludovica" class="embroidered-corgi-img"
+                loading="lazy" />
             </div>
             <div class="embroidered-face embroidered-back">
-              <img src="public/images/corgi-ricamo-retro.png" alt="Corgi ricamato di spalle" class="embroidered-corgi-img" loading="lazy" />
+              <img src="public/images/corgi-ricamo-retro.png" alt="Corgi ricamato di spalle"
+                class="embroidered-corgi-img" loading="lazy" />
             </div>
           </div>
         </div>
@@ -334,7 +332,8 @@
     <!-- Banner Selezione Concierge -->
     <div id="concierge-map-banner" class="concierge-map-banner hidden" role="status">
       <div class="hearts-special-inner">
-        <span class="concierge-banner-text">Consigliati per la tua richiesta <span id="concierge-banner-query" class="concierge-banner-query"></span></span>
+        <span class="concierge-banner-text">Consigliati per la tua richiesta <span id="concierge-banner-query"
+            class="concierge-banner-query"></span></span>
         <button type="button" id="exit-concierge-btn" class="concierge-banner-reset">Mostra tutti i luoghi</button>
       </div>
     </div>
@@ -344,17 +343,13 @@
       <div class="filters-inner">
         <div class="filters-top-row">
           <div class="search-wrap">
-            <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8">
+            <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+              stroke-width="1.8">
               <circle cx="11" cy="11" r="8"></circle>
               <path d="m21 21-4.35-4.35"></path>
             </svg>
-            <input
-              type="search"
-              id="map-search-input"
-              class="search-input"
-              placeholder="Cerca hotel, ristorante, città o meta…"
-              autocomplete="off"
-            />
+            <input type="search" id="map-search-input" class="search-input"
+              placeholder="Cerca hotel, ristorante, città o meta…" autocomplete="off" />
           </div>
 
           <select id="map-radius-select" class="radius-select" aria-label="Ampiezza raggio">
@@ -362,15 +357,10 @@
             <option value="wide">Raggio ampio (180 km)</option>
           </select>
 
-          <button
-            type="button"
-            id="near-me-btn"
-            class="near-me-pill is-inactive"
-            disabled
-            aria-disabled="true"
-            title="Localizzazione in arrivo prossimamente"
-          >
-            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+          <button type="button" id="near-me-btn" class="near-me-pill is-inactive" disabled aria-disabled="true"
+            title="Localizzazione in arrivo prossimamente">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.9"
+              aria-hidden="true">
               <path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10Z"></path>
               <circle cx="12" cy="11" r="2.2"></circle>
             </svg>
@@ -378,7 +368,8 @@
           </button>
 
           <button type="button" id="map-concierge-btn" class="map-concierge-pill" aria-haspopup="dialog">
-            <svg class="concierge-star-icon" viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true">
+            <svg class="concierge-star-icon" viewBox="0 0 24 24" width="12" height="12" fill="currentColor"
+              aria-hidden="true">
               <path d="M12 2l2.1 7.9L22 12l-7.9 2.1L12 22l-2.1-7.9L2 12l7.9-2.1L12 2z"></path>
             </svg>
             <span>Chiedi a me</span>
@@ -434,12 +425,18 @@
         <!-- 6 Categorie + Tutte (Hotel protagonista) -->
         <div class="category-pills" id="category-pills" role="group" aria-label="Filtra per categoria">
           <button type="button" class="cat-pill active" data-category="Tutte">Tutte</button>
-          <button type="button" class="cat-pill" data-category="Hotel"><span class="cat-swatch cat-hotel"></span>Hotel</button>
-          <button type="button" class="cat-pill" data-category="Ristoranti"><span class="cat-swatch cat-ristoranti"></span>Ristoranti</button>
-          <button type="button" class="cat-pill" data-category="Cocktail Bar"><span class="cat-swatch cat-cocktail"></span>Cocktail Bar</button>
-          <button type="button" class="cat-pill" data-category="Caffè & Pasticcerie"><span class="cat-swatch cat-caffe"></span>Caffè &amp; Pasticcerie</button>
-          <button type="button" class="cat-pill" data-category="Per la casa"><span class="cat-swatch cat-arredamento"></span>Per la casa</button>
-          <button type="button" class="cat-pill" data-category="Esperienze"><span class="cat-swatch cat-esperienze"></span>Esperienze</button>
+          <button type="button" class="cat-pill" data-category="Hotel"><span
+              class="cat-swatch cat-hotel"></span>Hotel</button>
+          <button type="button" class="cat-pill" data-category="Ristoranti"><span
+              class="cat-swatch cat-ristoranti"></span>Ristoranti</button>
+          <button type="button" class="cat-pill" data-category="Cocktail Bar"><span
+              class="cat-swatch cat-cocktail"></span>Cocktail Bar</button>
+          <button type="button" class="cat-pill" data-category="Caffè & Pasticcerie"><span
+              class="cat-swatch cat-caffe"></span>Caffè &amp; Pasticcerie</button>
+          <button type="button" class="cat-pill" data-category="Per la casa"><span
+              class="cat-swatch cat-arredamento"></span>Per la casa</button>
+          <button type="button" class="cat-pill" data-category="Esperienze"><span
+              class="cat-swatch cat-esperienze"></span>Esperienze</button>
         </div>
       </div>
     </div>
@@ -454,7 +451,8 @@
         <div id="empty-state" class="empty-state hidden">
           <p class="mono-kicker">NESSUN RISULTATO</p>
           <h2 class="empty-title">Nemmeno nel mio taccuino c'è tutto questo.</h2>
-          <p class="empty-desc">Prova ad ampliare la destinazione, lo stato o la categoria per ritrovare gli indirizzi in archivio.</p>
+          <p class="empty-desc">Prova ad ampliare la destinazione, lo stato o la categoria per ritrovare gli indirizzi
+            in archivio.</p>
           <button type="button" id="empty-reset-btn" class="btn-edition-primary">Mostra tutti i luoghi</button>
         </div>
       </div>
@@ -474,7 +472,9 @@
         <button type="button" id="reset-world-btn" class="map-floating-btn" title="Mostra vista mondiale">
           <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8">
             <circle cx="12" cy="12" r="10"></circle>
-            <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            <path
+              d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z">
+            </path>
           </svg>
           <span>Vista Mondo</span>
         </button>
@@ -508,7 +508,8 @@
         <img src="public/images/corgi-ricamo.png" alt="Corgi ricamato" class="embroidered-empty-img" loading="lazy" />
         <p class="mono-kicker">TACCUINO VUOTO</p>
         <h2 class="empty-title">Non hai ancora salvato nessun indirizzo.</h2>
-        <p class="empty-desc">Esplora la mia guida o apri la Mappa e tocca il cuore sui posti che vuoi tenere a mente.</p>
+        <p class="empty-desc">Esplora la mia guida o apri la Mappa e tocca il cuore sui posti che vuoi tenere a mente.
+        </p>
         <button type="button" id="saved-go-explore-btn" class="btn-edition-primary">Torna a Esplora</button>
       </div>
     </div>
@@ -525,13 +526,8 @@
     </div>
 
     <form id="cmd-form" class="cmd-input-row" role="search">
-      <input
-        type="search"
-        id="cmd-input"
-        class="cmd-input"
-        placeholder="Dove vuoi andare? (es. Milano, Parigi, Capri…)"
-        autocomplete="off"
-      />
+      <input type="search" id="cmd-input" class="cmd-input" placeholder="Dove vuoi andare? (es. Milano, Parigi, Capri…)"
+        autocomplete="off" />
       <select id="cmd-radius-select" class="radius-select" aria-label="Ampiezza raggio">
         <option value="wide" selected>Raggio ampio (180 km)</option>
         <option value="city">Solo in città</option>
@@ -583,7 +579,8 @@
 
     <p class="mono-kicker">POCKET EDITION</p>
     <h2 id="pwa-modal-title" class="modal-title">Porta le mie mappe sulla schermata Home.</h2>
-    <p class="modal-subtitle">Salva questo sito come app sul telefono per consultare i miei hotel e ristoranti a schermo intero durante ogni viaggio.</p>
+    <p class="modal-subtitle">Salva questo sito come app sul telefono per consultare i miei hotel e ristoranti a schermo
+      intero durante ogni viaggio.</p>
 
     <div class="pwa-steps">
       <div class="pwa-card">
@@ -614,7 +611,8 @@
        MODALE "IL MIO CONCIERGE" (Assistente Editoriale Client-Side)
        ========================================================= -->
   <div id="concierge-backdrop" class="backdrop hidden" aria-hidden="true"></div>
-  <div id="concierge-modal" class="concierge-modal hidden" role="dialog" aria-modal="true" aria-labelledby="concierge-modal-title">
+  <div id="concierge-modal" class="concierge-modal hidden" role="dialog" aria-modal="true"
+    aria-labelledby="concierge-modal-title">
     <button type="button" id="concierge-close-btn" class="modal-close" aria-label="Chiudi Il mio Concierge">
       <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
         <line x1="18" y1="6" x2="6" y2="18"></line>
@@ -623,7 +621,8 @@
     </button>
 
     <p class="mono-kicker concierge-kicker">
-      <svg class="concierge-star-icon" viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true">
+      <svg class="concierge-star-icon" viewBox="0 0 24 24" width="12" height="12" fill="currentColor"
+        aria-hidden="true">
         <path d="M12 2l2.1 7.9L22 12l-7.9 2.1L12 22l-2.1-7.9L2 12l7.9-2.1L12 2z"></path>
       </svg>
       <span>IL MIO CONCIERGE</span>
@@ -634,20 +633,20 @@
     </p>
 
     <div class="concierge-prompts" id="concierge-prompts" aria-label="Domande rapide">
-      <button type="button" class="concierge-prompt-pill" data-prompt="Una cena intima a Milano con la luce giusta">Una cena intima a Milano con la luce giusta</button>
-      <button type="button" class="concierge-prompt-pill" data-prompt="Un hotel silenzioso dove sparire un weekend">Un hotel silenzioso dove sparire un weekend</button>
-      <button type="button" class="concierge-prompt-pill" data-prompt="Cosa mi consigli a Parigi per colazione o shopping?">Cosa mi consigli a Parigi per colazione o shopping?</button>
-      <button type="button" class="concierge-prompt-pill" data-prompt="Mostrami qualcosa nella tua lista desideri">Mostrami qualcosa nella tua lista desideri</button>
+      <button type="button" class="concierge-prompt-pill" data-prompt="Una cena intima a Milano con la luce giusta">Una
+        cena intima a Milano con la luce giusta</button>
+      <button type="button" class="concierge-prompt-pill" data-prompt="Un hotel silenzioso dove sparire un weekend">Un
+        hotel silenzioso dove sparire un weekend</button>
+      <button type="button" class="concierge-prompt-pill"
+        data-prompt="Cosa mi consigli a Parigi per colazione o shopping?">Cosa mi consigli a Parigi per colazione o
+        shopping?</button>
+      <button type="button" class="concierge-prompt-pill"
+        data-prompt="Mostrami qualcosa nella tua lista desideri">Mostrami qualcosa nella tua lista desideri</button>
     </div>
 
     <form id="concierge-form" class="concierge-form">
-      <input
-        type="text"
-        id="concierge-input"
-        class="concierge-input"
-        placeholder="Es. Un riad silenzioso in Marocco o ostriche in Normandia…"
-        autocomplete="off"
-      />
+      <input type="text" id="concierge-input" class="concierge-input"
+        placeholder="Es. Un riad silenzioso in Marocco o ostriche in Normandia…" autocomplete="off" />
       <button type="submit" id="concierge-submit-btn" class="btn-edition-primary concierge-submit">
         Trova l’indirizzo
       </button>
@@ -665,8 +664,10 @@
   </div>
 
   <!-- Leaflet JS -->
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-  <script src="data.js?v=20261214"></script>
-  <script src="app.js?v=20261214"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="data.js?v=20261214c"></script>
+  <script src="app.js?v=20261214c"></script>
 </body>
+
 </html>

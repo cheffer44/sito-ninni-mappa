@@ -378,51 +378,70 @@
       tab.setAttribute('aria-selected', String(active));
     });
 
-    const first = trip.steps[0];
-    if (first) {
-      els.scheduleReactiveImg.src = first.img;
-      els.scheduleReactiveGps.textContent = first.gps;
-    }
-
     els.scheduleStepsList.innerHTML = trip.steps
       .map(
         (step, i) => `
-      <button
-        type="button"
-        class="reactive-step${i === 0 ? ' is-active' : ''}"
-        data-open-venue="${escapeHtml(step.venueId)}"
-        data-step-img="${escapeHtml(step.img)}"
-        data-step-gps="${escapeHtml(step.gps)}"
+      <article
+        class="accordion-panel${i === 0 ? ' is-active' : ''}"
+        data-venue-id="${escapeHtml(step.venueId)}"
+        tabindex="0"
       >
-        <span class="mono-step-time">${escapeHtml(step.time)}</span>
-        <span class="step-heading">${escapeHtml(step.name)}</span>
-        <span class="step-sub">${escapeHtml(step.note)}</span>
-      </button>
+        <img src="${escapeHtml(step.img)}" alt="${escapeHtml(step.name)}" class="accordion-panel-img" loading="lazy" />
+        <div class="accordion-panel-scrim" aria-hidden="true"></div>
+
+        <div class="accordion-panel-tab">
+          <span class="accordion-tab-time">${escapeHtml(step.time.split('·')[0].trim())}</span>
+          <span class="accordion-tab-name">${escapeHtml(step.name)}</span>
+          <span class="accordion-tab-plus" aria-hidden="true">+</span>
+        </div>
+
+        <div class="accordion-panel-body">
+          <div class="accordion-body-top">
+            <span class="mono-gps-badge">${escapeHtml(step.gps)}</span>
+          </div>
+          <div class="accordion-body-bottom">
+            <span class="mono-step-time">${escapeHtml(step.time)}</span>
+            <h3 class="accordion-step-title">${escapeHtml(step.name)}</h3>
+            <p class="accordion-step-note">${escapeHtml(step.note)}</p>
+            <button type="button" class="accordion-open-btn" data-open-venue="${escapeHtml(step.venueId)}">
+              Apri scheda &rarr;
+            </button>
+          </div>
+        </div>
+      </article>
     `
       )
       .join('');
 
-    els.scheduleStepsList.querySelectorAll('.reactive-step').forEach((stepEl) => {
-      const activateStep = () => {
-        els.scheduleStepsList.querySelectorAll('.reactive-step').forEach((s) =>
-          s.classList.toggle('is-active', s === stepEl)
-        );
-        const nextImg = stepEl.dataset.stepImg;
-        const nextGps = stepEl.dataset.stepGps;
-        if (nextImg && els.scheduleReactiveImg.src !== nextImg) {
-          els.scheduleReactiveImg.style.opacity = '0.35';
-          setTimeout(() => {
-            els.scheduleReactiveImg.src = nextImg;
-            els.scheduleReactiveImg.style.opacity = '1';
-          }, 120);
-        }
-        if (nextGps && els.scheduleReactiveGps) {
-          els.scheduleReactiveGps.textContent = nextGps;
-        }
-      };
+    const panels = Array.from(els.scheduleStepsList.querySelectorAll('.accordion-panel'));
+    const activatePanel = (target) => {
+      panels.forEach((p) => p.classList.toggle('is-active', p === target));
+    };
 
-      stepEl.addEventListener('mouseenter', activateStep);
-      stepEl.addEventListener('focus', activateStep);
+    panels.forEach((panel) => {
+      panel.addEventListener('mouseenter', () => {
+        if (window.matchMedia('(hover: hover)').matches) {
+          activatePanel(panel);
+        }
+      });
+      panel.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          if (!panel.classList.contains('is-active')) {
+            activatePanel(panel);
+          } else {
+            openDrawer(panel.dataset.venueId);
+          }
+        }
+      });
+      panel.addEventListener('click', (e) => {
+        if (e.target.closest('[data-open-venue]')) return;
+        if (!panel.classList.contains('is-active')) {
+          activatePanel(panel);
+        } else if (window.matchMedia('(hover: hover)').matches) {
+          openDrawer(panel.dataset.venueId);
+        }
+      });
     });
   }
 
