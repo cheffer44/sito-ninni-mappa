@@ -351,11 +351,17 @@
 
     if (viewName === 'mappa') {
       initMapIfNeeded();
+      if (map) map.invalidateSize({ pan: false });
       syncFilterControlsUI();
-      renderMapView(Boolean(options.refocusMap));
+      renderMapView(false);
       setTimeout(() => {
-        if (map) map.invalidateSize();
-      }, 80);
+        if (map) {
+          map.invalidateSize({ pan: false });
+          if (options.refocusMap) {
+            focusMapOnFiltered(true);
+          }
+        }
+      }, 120);
     } else if (viewName === 'salvati') {
       renderSavedView();
     }
@@ -744,15 +750,40 @@
     });
 
     if (refocusMap && bounds.length > 0) {
-      if (state.filters.city === 'Tutte' && !hasActiveFilters()) {
+      focusMapBounds(bounds, true);
+    }
+  }
+
+  function focusMapBounds(bounds, animate = true) {
+    if (!map || !bounds || bounds.length === 0) return;
+    if (state.filters.city === 'Tutte' && !hasActiveFilters()) {
+      if (animate) {
         map.flyTo(WORLD_CENTER, WORLD_ZOOM, { duration: 0.9 });
-      } else if (bounds.length === 1) {
+      } else {
+        map.setView(WORLD_CENTER, WORLD_ZOOM, { animate: false });
+      }
+    } else if (bounds.length === 1) {
+      if (animate) {
         map.flyTo(bounds[0], 13, { duration: 0.9 });
       } else {
-        const maxZoom = state.filters.radiusOrigin ? 9 : 13;
+        map.setView(bounds[0], 13, { animate: false });
+      }
+    } else {
+      const maxZoom = state.filters.radiusOrigin ? 9 : 13;
+      if (animate) {
         map.flyToBounds(bounds, { padding: [48, 48], maxZoom, duration: 0.9 });
+      } else {
+        map.fitBounds(bounds, { padding: [48, 48], maxZoom, animate: false });
       }
     }
+  }
+
+  function focusMapOnFiltered(animate = true) {
+    const bounds = [];
+    markersById.forEach(({ venue }) => {
+      bounds.push([venue.lat, venue.lng]);
+    });
+    focusMapBounds(bounds, animate);
   }
 
   // =========================================================
@@ -1255,6 +1286,8 @@
         city: 'Tutte',
         budget: 'Tutti',
         onlyHearts: false,
+        conciergeIds: null,
+        conciergeQuery: '',
         radiusOrigin: null
       };
       switchView('mappa', { refocusMap: true });
@@ -1269,6 +1302,8 @@
       city: 'Tutte',
       budget: 'Tutti',
       onlyHearts: true,
+      conciergeIds: null,
+      conciergeQuery: '',
       radiusOrigin: null
     };
     switchView('mappa', { refocusMap: true });
@@ -1362,6 +1397,8 @@
         city: 'Tutte',
         budget: 'Tutti',
         onlyHearts: false,
+        conciergeIds: null,
+        conciergeQuery: '',
         radiusOrigin: null
       };
       switchView('mappa', { refocusMap: true });
