@@ -683,10 +683,22 @@ textarea {
   );
 }
 
+.botanical-divider.botanical-divider-stone {
+  padding: 6px 0;
+  background-image: repeating-linear-gradient(
+    90deg,
+    #FAF7F2 0px,
+    #FAF7F2 46px,
+    #E8D8E0 46px,
+    #E8D8E0 92px
+  );
+}
+
 .botanical-divider-svg {
-  width: 240px;
+  width: clamp(220px, 28vw, 320px);
   height: auto;
-  opacity: 0.9;
+  display: block;
+  opacity: 0.94;
 }
 
 .hero-edition-frame {
@@ -3208,6 +3220,7 @@ body.has-drawer-open .map-legend {
   }
 
   .sec-stone,
+  .botanical-divider.botanical-divider-stone,
   #view-mappa.is-hearts-mode {
     background-attachment: scroll;
     background-image: repeating-linear-gradient(
