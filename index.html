@@ -39,26 +39,30 @@
         <!-- Fodera interna rosa pastello visibile -->
         <div class="inv-lining" aria-hidden="true"></div>
 
-        <!-- Lembo triangolare superiore che si ribalta in 3D -->
-        <div class="inv-flap" aria-hidden="true"></div>
+        <!-- Lembi laterali e inferiore reali della busta -->
+        <div class="inv-flap-left" aria-hidden="true"></div>
+        <div class="inv-flap-right" aria-hidden="true"></div>
+        <div class="inv-flap-bottom" aria-hidden="true"></div>
 
-        <!-- Intestazione calligrafica sopra/sulla busta -->
-        <div class="inv-header-copy">
+        <!-- Lembo triangolare superiore che si ribalta in 3D -->
+        <div class="inv-flap" aria-hidden="true">
           <p class="inv-serif-heading">Invito Privato — Il mio taccuino di indirizzi nel mondo</p>
-          <p class="inv-script-signature">Ludovica</p>
         </div>
 
-        <!-- Vero sigillo in ceralacca bordeaux con monogramma L + corgi -->
+        <!-- Vero sigillo in ceralacca bordeaux scontornato in PNG sulla punta del lembo -->
         <div class="inv-wax-seal" id="inv-wax-seal" aria-hidden="true">
           <img
-            src="public/images/wax-seal-real.jpg"
+            src="public/images/wax-seal-real.png"
             alt=""
             class="inv-wax-seal-img"
           />
         </div>
 
-        <!-- Invito all'azione chiaro e ben leggibile -->
-        <p class="inv-tap-hint">Tocca il sigillo per aprire</p>
+        <!-- Firma e invito all'azione sul lembo inferiore -->
+        <div class="inv-bottom-copy">
+          <p class="inv-script-signature">Ludovica</p>
+          <p class="inv-tap-hint">Tocca il sigillo per aprire</p>
+        </div>
       </div>
     </div>
 
