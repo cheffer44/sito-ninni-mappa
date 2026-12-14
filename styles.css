@@ -692,16 +692,20 @@ textarea {
 .hero-edition-frame {
   position: relative;
   z-index: 2;
-  max-width: 1360px;
+  max-width: 1260px;
   width: 100%;
-  border: none;
-  padding: 18px 0;
+  border: 1px solid rgba(88, 24, 53, 0.16);
+  border-radius: 2px;
+  padding: 46px 52px;
   display: grid;
   grid-template-columns: 0.98fr 1.02fr;
   align-items: center;
-  gap: 52px;
-  background: transparent;
-  box-shadow: none;
+  gap: 44px;
+  background: #FAF7F2;
+  box-shadow:
+    0 28px 68px rgba(22, 34, 28, 0.12),
+    inset 0 0 0 6px #FAF7F2,
+    inset 0 0 0 7px rgba(88, 24, 53, 0.08);
 }
 
 .hero-edition-main {
@@ -826,17 +830,17 @@ textarea {
   width: 100%;
   aspect-ratio: 4 / 3;
   border-radius: 2px;
-  border: 1px solid rgba(88, 24, 53, 0.14);
-  background: #FAF7F2;
-  box-shadow: 0 22px 54px rgba(22, 34, 28, 0.12);
+  border: none;
+  background: transparent;
+  box-shadow: none;
   overflow: hidden;
   cursor: pointer;
-  transition: transform 0.6s var(--ease-velvet), box-shadow 0.6s var(--ease-velvet);
+  transition: transform 0.6s var(--ease-velvet);
 }
 
 .hero-editorial-stage:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 30px 66px rgba(22, 34, 28, 0.17);
+  transform: none;
+  box-shadow: none;
 }
 
 .hero-editorial-artwork {
@@ -845,6 +849,7 @@ textarea {
   object-fit: cover;
   display: block;
   mix-blend-mode: multiply;
+  filter: brightness(1.08) contrast(1.08);
   transition: transform 0.7s var(--ease-velvet);
 }
 
@@ -3200,13 +3205,17 @@ body.has-drawer-open .map-legend {
 
   .hero-edition {
     min-height: 100dvh;
-    padding: 46px 18px 86px;
+    padding: 36px 14px 82px;
     align-items: center;
   }
 
   .hero-edition-frame {
-    padding: 0;
-    gap: 24px;
+    padding: 24px 18px 18px;
+    gap: 20px;
+    box-shadow:
+      0 18px 44px rgba(22, 34, 28, 0.1),
+      inset 0 0 0 4px #FAF7F2,
+      inset 0 0 0 5px rgba(88, 24, 53, 0.08);
   }
 
   .hero-edition-main .mono-kicker {
@@ -3215,15 +3224,15 @@ body.has-drawer-open .map-legend {
   }
 
   .hero-edition-title {
-    font-size: clamp(34px, 9.2vw, 44px);
-    margin-bottom: 14px;
+    font-size: clamp(32px, 8.8vw, 42px);
+    margin-bottom: 12px;
     line-height: 1;
   }
 
   .hero-edition-sub {
-    font-size: 13.5px;
-    line-height: 1.48;
-    margin-bottom: 24px;
+    font-size: 13px;
+    line-height: 1.46;
+    margin-bottom: 20px;
   }
 
   .hero-edition-cta {
@@ -3235,14 +3244,14 @@ body.has-drawer-open .map-legend {
   .hero-edition-cta .btn-concierge-ghost {
     flex: 1 1 0;
     justify-content: center;
-    padding: 10px 12px;
-    font-size: 12.5px;
+    padding: 10px 10px;
+    font-size: 12px;
     white-space: nowrap;
   }
 
   .hero-editorial-stage {
-    max-width: 310px;
-    max-height: 29dvh;
+    max-width: 290px;
+    max-height: 27dvh;
     margin: 0 auto;
   }
 
@@ -3252,54 +3261,62 @@ body.has-drawer-open .map-legend {
     padding: 56px 16px;
   }
 
+  .moods-bento-grid {
+    gap: 0;
+  }
+
   .bento-mood-card,
   .bento-mood-card.is-hotel-mood {
-    padding: 18px 20px;
+    position: relative;
+    padding: 16px 18px;
     gap: 0;
+    border-radius: 0;
+    margin-top: -1px;
+    border: 1px solid rgba(88, 24, 53, 0.16);
+    box-shadow: none;
+  }
+
+  .bento-mood-card:first-child {
+    margin-top: 0;
+    border-top-left-radius: 2px;
+    border-top-right-radius: 2px;
+  }
+
+  .bento-mood-card:last-child {
+    border-bottom-left-radius: 2px;
+    border-bottom-right-radius: 2px;
+  }
+
+  .bento-mood-card:hover {
+    transform: none;
+    box-shadow: none;
   }
 
   .bento-mood-card.is-mood-open,
   .bento-mood-card.is-hotel-mood.is-mood-open {
-    padding: 24px 20px;
+    z-index: 2;
+    padding: 22px 18px;
     gap: 10px;
+    border-color: rgba(88, 24, 53, 0.34);
+    box-shadow: 0 12px 30px rgba(22, 34, 28, 0.08);
   }
 
   .bento-mood-head {
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 4px;
     width: 100%;
   }
 
   .bento-mood-top {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 12px;
+    justify-content: flex-start;
     width: 100%;
   }
 
   .bento-mood-toggle {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 22px;
-    height: 22px;
-    border-radius: 2px;
-    border: 1px solid rgba(88, 24, 53, 0.2);
-    color: var(--bordeaux);
-    font-family: var(--font-mono);
-    font-size: 14px;
-    line-height: 1;
-    flex-shrink: 0;
-  }
-
-  .bento-mood-toggle::before {
-    content: '+';
-  }
-
-  .bento-mood-card.is-mood-open .bento-mood-toggle::before {
-    content: '−';
+    display: none;
   }
 
   .bento-mood-title {
@@ -3336,24 +3353,35 @@ body.has-drawer-open .map-legend {
   }
 
   .cat-carousel-shell {
-    padding: 16px 10px;
-    gap: 8px;
+    padding: 16px 0;
+    gap: 0;
   }
 
   .cat-carousel-nav {
-    flex: 0 0 34px;
-    width: 34px;
-    height: 34px;
-    font-size: 20px;
+    display: none;
+  }
+
+  .cat-carousel-viewport {
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
+  }
+
+  .cat-carousel-track {
+    gap: 12px;
   }
 
   .cat-carousel-card {
-    flex: 0 0 74%;
-    padding: 28px 16px;
+    flex: 0 0 54%;
+    padding: 24px 12px;
+    opacity: 0.72;
+  }
+
+  .cat-carousel-card.is-centered {
+    opacity: 1;
   }
 
   .cat-carousel-name {
-    font-size: 24px;
+    font-size: 22px;
   }
 
   .cmd-results,

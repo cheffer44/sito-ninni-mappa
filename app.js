@@ -1235,25 +1235,16 @@
   });
 
   els.moodCards.forEach((card) => {
-    card.addEventListener('click', (e) => {
+    card.addEventListener('click', () => {
       const isMobile = window.matchMedia('(max-width: 860px)').matches;
-      if (isMobile) {
-        const isOpen = card.classList.contains('is-mood-open');
-        const clickedToggle = Boolean(e.target.closest('.bento-mood-toggle'));
-        if (!isOpen) {
-          els.moodCards.forEach((other) => {
-            other.classList.remove('is-mood-open');
-            other.setAttribute('aria-expanded', 'false');
-          });
-          card.classList.add('is-mood-open');
-          card.setAttribute('aria-expanded', 'true');
-          return;
-        }
-        if (clickedToggle) {
-          card.classList.remove('is-mood-open');
-          card.setAttribute('aria-expanded', 'false');
-          return;
-        }
+      if (isMobile && !card.classList.contains('is-mood-open')) {
+        els.moodCards.forEach((other) => {
+          other.classList.remove('is-mood-open');
+          other.setAttribute('aria-expanded', 'false');
+        });
+        card.classList.add('is-mood-open');
+        card.setAttribute('aria-expanded', 'true');
+        return;
       }
 
       const cat = card.dataset.moodCat;
