@@ -116,20 +116,33 @@ textarea {
   width: 100%;
   aspect-ratio: 4 / 2.85;
   min-height: 330px;
-  background: #FCFBF9;
-  border: 1px solid #6B1D2F;
+  background:
+    linear-gradient(142deg, transparent 49.4%, rgba(107, 29, 47, 0.07) 49.7%, rgba(107, 29, 47, 0.07) 50.1%, transparent 50.4%),
+    linear-gradient(218deg, transparent 49.4%, rgba(107, 29, 47, 0.07) 49.7%, rgba(107, 29, 47, 0.07) 50.1%, transparent 50.4%),
+    linear-gradient(180deg, #FDFBF7 0%, #F7F1E7 100%);
+  border: 1px solid rgba(107, 29, 47, 0.55);
   box-shadow:
-    inset 0 0 0 6px #FCFBF9,
-    inset 0 0 0 7px rgba(107, 29, 47, 0.35),
-    0 28px 65px rgba(22, 34, 28, 0.22);
+    inset 0 0 0 7px #FCF9F4,
+    inset 0 0 0 8px rgba(107, 29, 47, 0.28),
+    0 24px 55px rgba(22, 34, 28, 0.2);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: flex-end;
-  padding: 28px 26px 26px;
+  padding: 28px 26px 24px;
   overflow: visible;
   transform-style: preserve-3d;
   transition: transform 0.85s var(--ease-velvet), opacity 0.65s var(--ease-velvet);
+}
+
+.inv-envelope::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.065;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23p)' opacity='0.85'/%3E%3C/svg%3E");
+  z-index: 4;
 }
 
 .inv-envelope:hover .inv-wax-seal {
@@ -231,33 +244,32 @@ textarea {
   top: 52%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: 96px;
-  height: 96px;
+  width: 112px;
+  height: 112px;
   z-index: 5;
-  filter: drop-shadow(0 10px 18px rgba(60, 11, 23, 0.34));
   transition: transform 0.45s var(--ease-velvet), opacity 0.4s ease;
 }
 
-.inv-seal-svg {
+.inv-wax-seal-img {
   width: 100%;
   height: 100%;
+  object-fit: contain;
   display: block;
+  mix-blend-mode: multiply;
+  filter: drop-shadow(0 6px 12px rgba(60, 11, 23, 0.24));
 }
 
 .inv-tap-hint {
   position: relative;
   z-index: 4;
   margin: 0;
-  padding: 6px 14px;
-  background: rgba(244, 194, 194, 0.35);
-  border: 1px solid rgba(107, 29, 47, 0.25);
-  border-radius: var(--radius-pill);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  padding: 2px 4px;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 16.5px;
+  letter-spacing: 0.02em;
   color: #6B1D2F;
-  animation: invPulse 2.4s ease-in-out infinite;
+  animation: invPulse 2.6s ease-in-out infinite;
   transition: opacity 0.3s ease;
 }
 
