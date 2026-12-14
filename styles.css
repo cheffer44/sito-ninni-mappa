@@ -1070,18 +1070,15 @@ textarea {
   align-items: stretch;
   gap: 12px;
   overflow-x: auto;
-  padding-bottom: 14px;
+  padding-bottom: 4px;
   margin-bottom: 22px;
   scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
 
 .trips-scroller::-webkit-scrollbar {
-  height: 4px;
-}
-
-.trips-scroller::-webkit-scrollbar-thumb {
-  background: rgba(88, 24, 53, 0.4);
-  border-radius: 999px;
+  display: none;
 }
 
 .trip-tab {
