@@ -16,7 +16,7 @@
 
   /* Typography */
   --font-serif: 'Cormorant Garamond', Georgia, serif;
-  --font-script: 'Carattere', 'Cormorant Garamond', cursive;
+  --font-script: 'Ephesis', 'Cormorant Garamond', cursive;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
   --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
 
@@ -27,7 +27,7 @@
   --shadow-float: 0 28px 64px -24px rgba(22, 34, 28, 0.16);
   --shadow-hover: 0 36px 76px -22px rgba(88, 24, 53, 0.22);
   --shadow-dock: 0 20px 50px -12px rgba(22, 34, 28, 0.28);
-  --radius-pill: 999px;
+  --radius-pill: 16px;
 }
 
 *, *::before, *::after {
