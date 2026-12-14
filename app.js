@@ -911,6 +911,7 @@
     els.drawerBackdrop.classList.remove('hidden');
     els.drawer.classList.add('open');
     els.drawer.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('has-drawer-open');
     document.body.style.overflow = 'hidden';
 
     if (state.currentView === 'mappa' && map) {
@@ -927,6 +928,7 @@
     els.drawer.classList.remove('open');
     els.drawer.setAttribute('aria-hidden', 'true');
     els.drawerBackdrop.classList.add('hidden');
+    document.body.classList.remove('has-drawer-open');
     document.body.style.overflow = '';
   }
 
