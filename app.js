@@ -1370,12 +1370,18 @@
       const cat = pill.dataset.category;
       if (cat === 'Tutte') {
         state.filters.categories = new Set(ALL_CATEGORIES);
-      } else {
-        if (state.filters.categories.has(cat)) {
-          state.filters.categories.delete(cat);
+      } else if (state.filters.categories.size === ALL_CATEGORIES.length) {
+        // Se tutte le categorie sono accese, cliccarne una isola solo quella
+        state.filters.categories = new Set([cat]);
+      } else if (state.filters.categories.has(cat)) {
+        if (state.filters.categories.size === 1) {
+          // Deselezionando l'ultima rimasta, riattiva tutte
+          state.filters.categories = new Set(ALL_CATEGORIES);
         } else {
-          state.filters.categories.add(cat);
+          state.filters.categories.delete(cat);
         }
+      } else {
+        state.filters.categories.add(cat);
       }
       syncFilterControlsUI();
       renderMapView(true);

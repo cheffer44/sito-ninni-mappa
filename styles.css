@@ -46,8 +46,11 @@ html, body {
   font-size: 15.5px;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
   background-color: var(--bg-linen);
+}
+
+body {
+  overflow-x: clip;
   cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Cg transform='rotate(-15 13 13)' fill='%23FADADD' stroke='%23581835' stroke-width='1.4'%3E%3Cellipse cx='7.5' cy='9.2' rx='2' ry='2.7'/%3E%3Cellipse cx='11.8' cy='6.4' rx='2' ry='2.8'/%3E%3Cellipse cx='16.4' cy='7.4' rx='2' ry='2.7'/%3E%3Cellipse cx='19.5' cy='11.2' rx='1.9' ry='2.5'/%3E%3Cpath d='M13.2 11.8c-3 0-5.4 2.4-5.4 4.8 0 1.8 1.5 2.8 3 2.5 1-.2 1.7-.5 2.4-.5s1.4.3 2.4.5c1.5.3 3-.7 3-2.5 0-2.4-2.4-4.8-5.4-4.8z'/%3E%3C/g%3E%3C/svg%3E") 8 6, auto;
 }
 
@@ -662,7 +665,6 @@ textarea {
     #D6E5DB 46px,
     #D6E5DB 92px
   );
-  background-attachment: fixed;
   padding-bottom: 52px;
 }
 
@@ -679,7 +681,6 @@ textarea {
     #D6E5DB 46px,
     #D6E5DB 92px
   );
-  background-attachment: fixed;
 }
 
 .botanical-divider-svg {
@@ -699,8 +700,7 @@ textarea {
   grid-template-columns: 0.98fr 1.02fr;
   align-items: center;
   gap: 44px;
-  background: rgba(252, 251, 249, 0.9);
-  backdrop-filter: blur(12px);
+  background: rgba(252, 251, 249, 0.94);
   box-shadow: var(--shadow-float);
 }
 
@@ -829,17 +829,11 @@ textarea {
   object-fit: cover;
   display: block;
   mix-blend-mode: multiply;
-  animation: artworkBreath 9s ease-in-out infinite;
   transition: transform 0.8s var(--ease-velvet);
 }
 
 .hero-editorial-stage:hover .hero-editorial-artwork {
   transform: scale(1.028);
-}
-
-@keyframes artworkBreath {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.014); }
 }
 
 .hero-atlas-pill {
@@ -927,7 +921,6 @@ textarea {
     #E8D8E0 46px,
     #E8D8E0 92px
   );
-  background-attachment: fixed;
   padding: 88px 36px;
 }
 
@@ -1620,7 +1613,6 @@ textarea {
     #D6E5DB 46px,
     #D6E5DB 92px
   );
-  background-attachment: fixed;
 }
 
 #view-mappa.is-hearts-mode {
