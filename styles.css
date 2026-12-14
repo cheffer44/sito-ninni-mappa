@@ -1043,6 +1043,12 @@ textarea {
   color: var(--bordeaux);
 }
 
+#moods-title em,
+#schedule-title em,
+#sec-categories .sec-title em {
+  color: #C86B82;
+}
+
 .mono-link-btn {
   background: none;
   border: none;
@@ -1415,6 +1421,7 @@ textarea {
 
 .plum-title em {
   font-style: normal;
+  color: var(--peony);
 }
 
 .plum-lead {
