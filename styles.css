@@ -695,10 +695,9 @@ textarea {
 }
 
 .botanical-divider-svg {
-  width: clamp(220px, 28vw, 320px);
+  width: 240px;
   height: auto;
-  display: block;
-  opacity: 0.94;
+  opacity: 0.9;
 }
 
 .hero-edition-frame {
