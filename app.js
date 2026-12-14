@@ -2,6 +2,7 @@
   'use strict';
 
   const STORAGE_KEY = 'ludovica_archive_saved_v1';
+  const INVITATION_STORAGE_KEY = 'ludovica_invitation_seen';
   const WORLD_CENTER = [26, 12];
   const WORLD_ZOOM = 2;
   const WIDE_RADIUS_KM = 180;
@@ -11,7 +12,7 @@
     'Ristoranti',
     'Cocktail Bar',
     'Caffè & Pasticcerie',
-    'Negozi di arredamento',
+    'Per la casa',
     'Esperienze'
   ];
 
@@ -20,7 +21,7 @@
     'Hotel': 'pin-cat-hotel',
     'Cocktail Bar': 'pin-cat-cocktail',
     'Caffè & Pasticcerie': 'pin-cat-caffe',
-    'Negozi di arredamento': 'pin-cat-arredamento',
+    'Per la casa': 'pin-cat-arredamento',
     'Esperienze': 'pin-cat-esperienze'
   };
 
@@ -82,7 +83,7 @@
         {
           venueId: 'stmoritz-muottas-esperienza',
           time: '17:30 · TRAMONTO · SPA',
-          name: 'Bagni Termali & Rifugio Suvretta',
+          name: 'Bagni Termali & Rifugio Alpino',
           note: 'Vasche calde all’aperto tra la neve e rösti al tartufo',
           gps: '46.4892° N · 9.8147° E — SUVRETTA',
           img: 'https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1200&q=85'
@@ -166,7 +167,9 @@
       city: 'Tutte',
       budget: 'Tutti',
       onlyHearts: false,
-      radiusOrigin: null
+      radiusOrigin: null,
+      conciergeIds: null,
+      conciergeQuery: ''
     }
   };
 
@@ -174,7 +177,6 @@
   const els = {
     mainHeader: document.getElementById('main-header'),
     dockBtns: document.querySelectorAll('.dock-btn[data-nav]'),
-    dockHotelsBtn: document.getElementById('dock-hotels-btn'),
     brandLink: document.querySelector('.brand-link'),
     navSavedCount: document.getElementById('nav-saved-count'),
 
@@ -226,7 +228,32 @@
     drawer: document.getElementById('detail-drawer'),
     drawerBackdrop: document.getElementById('drawer-backdrop'),
     drawerCloseBtn: document.getElementById('drawer-close-btn'),
+    drawerBackBtn: document.getElementById('drawer-back-btn'),
     drawerContent: document.getElementById('drawer-content'),
+
+    // Invito Sigillato
+    invitationOverlay: document.getElementById('invitation-overlay'),
+    invEnvelopeTrigger: document.getElementById('inv-envelope-trigger'),
+    invSkipBtn: document.getElementById('inv-skip-btn'),
+    replayInvitationBtn: document.getElementById('replay-invitation-btn'),
+
+    // Concierge
+    dockConciergeBtn: document.getElementById('dock-concierge-btn'),
+    heroConciergeBtn: document.getElementById('hero-concierge-btn'),
+    mapConciergeBtn: document.getElementById('map-concierge-btn'),
+    conciergeBackdrop: document.getElementById('concierge-backdrop'),
+    conciergeModal: document.getElementById('concierge-modal'),
+    conciergeCloseBtn: document.getElementById('concierge-close-btn'),
+    conciergePrompts: document.querySelectorAll('#concierge-prompts .concierge-prompt-pill'),
+    conciergeForm: document.getElementById('concierge-form'),
+    conciergeInput: document.getElementById('concierge-input'),
+    conciergeResponse: document.getElementById('concierge-response'),
+    conciergeReplyText: document.getElementById('concierge-reply-text'),
+    conciergeResultsGrid: document.getElementById('concierge-results-grid'),
+    conciergeShowMapBtn: document.getElementById('concierge-show-map-btn'),
+    conciergeMapBanner: document.getElementById('concierge-map-banner'),
+    conciergeBannerQuery: document.getElementById('concierge-banner-query'),
+    exitConciergeBtn: document.getElementById('exit-concierge-btn'),
 
     // PWA Modal
     saveHomeBtn: document.getElementById('save-home-btn'),
@@ -524,6 +551,7 @@
     const f = state.filters;
     return (
       f.onlyHearts ||
+      (f.conciergeIds !== null && f.conciergeIds.size > 0) ||
       f.radiusOrigin !== null ||
       f.search.trim() !== '' ||
       f.status !== 'Tutti' ||
@@ -536,6 +564,7 @@
   function getFilteredVenues() {
     const q = state.filters.search.trim().toLowerCase();
     return VENUES.filter((v) => {
+      if (state.filters.conciergeIds && !state.filters.conciergeIds.has(v.id)) return false;
       if (state.filters.onlyHearts && !v.isHeart) return false;
       if (state.filters.status !== 'Tutti' && v.status !== state.filters.status) return false;
       if (!state.filters.categories.has(v.category)) return false;
@@ -563,6 +592,14 @@
   function syncFilterControlsUI() {
     els.views.mappa.classList.toggle('is-hearts-mode', state.filters.onlyHearts);
     els.heartsSpecialBanner.classList.toggle('hidden', !state.filters.onlyHearts);
+    const hasConcierge = Boolean(state.filters.conciergeIds && state.filters.conciergeIds.size > 0);
+    if (els.conciergeMapBanner) {
+      els.conciergeMapBanner.classList.toggle('hidden', !hasConcierge);
+    }
+    if (els.conciergeBannerQuery) {
+      els.conciergeBannerQuery.textContent =
+        hasConcierge && state.filters.conciergeQuery ? `· "${state.filters.conciergeQuery}"` : '';
+    }
     els.mapSearchInput.value = state.filters.search;
     els.filterCity.value = state.filters.city;
     els.filterBudget.value = state.filters.budget;
@@ -827,6 +864,27 @@
         </div>
       </div>
 
+      ${
+        v.video
+          ? `
+        <div class="drawer-video-row">
+          <button
+            type="button"
+            class="drawer-video-pill is-inactive"
+            disabled
+            aria-disabled="true"
+            title="Link video in arrivo prossimamente"
+          >
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
+              <polygon points="6,4 20,12 6,20"></polygon>
+            </svg>
+            <span>${escapeHtml(v.video.platform)} · ${escapeHtml(v.video.label)}</span>
+          </button>
+        </div>
+      `
+          : ''
+      }
+
       <div class="drawer-actions">
         <a href="${mapsUrl}" target="_blank" rel="noopener noreferrer" class="btn-edition-primary">
           Apri su Google Maps
@@ -890,23 +948,216 @@
       city: 'Tutte',
       budget: 'Tutti',
       onlyHearts: false,
-      radiusOrigin: null
+      radiusOrigin: null,
+      conciergeIds: null,
+      conciergeQuery: ''
     };
     syncFilterControlsUI();
     renderMapView(true);
   }
 
-  function openHotelsOnly() {
-    state.filters = {
-      search: '',
-      status: 'Tutti',
-      categories: new Set(['Hotel']),
-      city: 'Tutte',
-      budget: 'Tutti',
-      onlyHearts: false,
-      radiusOrigin: null
+  // =========================================================
+  // "IL MIO CONCIERGE" — MOTORE CLIENT-SIDE IN LINGUAGGIO NATURALE
+  // =========================================================
+  let lastConciergeResults = [];
+  let lastConciergeQuery = '';
+
+  function normalizeConciergeText(str) {
+    return String(str || '')
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^a-z0-9\s]/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  function runConciergeSearch(rawQuery) {
+    const norm = normalizeConciergeText(rawQuery);
+    const stopWords = new Set([
+      'un', 'una', 'uno', 'il', 'lo', 'la', 'i', 'gli', 'le', 'di', 'a', 'da', 'in', 'con', 'su',
+      'per', 'tra', 'fra', 'che', 'mi', 'ti', 'ci', 'si', 'cosa', 'dove', 'come', 'qualcosa',
+      'vorrei', 'cerco', 'consigli', 'consigliami', 'mostrami', 'dammi', 'fare', 'stare', 'andare',
+      'nella', 'nel', 'nelle', 'nei', 'del', 'della', 'delle', 'degli', 'tua', 'tuo', 'mio', 'mia', 'o', 'e'
+    ]);
+    const tokens = norm.split(' ').filter((t) => t.length >= 2 && !stopWords.has(t));
+
+    const cityAliases = {
+      milano: ['Milano'],
+      parigi: ['Parigi'],
+      francia: ['Parigi', 'Normandia'],
+      londra: ['Londra'],
+      roma: ['Roma'],
+      moritz: ['St. Moritz'],
+      engadina: ['St. Moritz'],
+      costiera: ['Costiera Amalfitana'],
+      amalfi: ['Costiera Amalfitana'],
+      positano: ['Costiera Amalfitana'],
+      capri: ['Costiera Amalfitana'],
+      new: ['New York'],
+      york: ['New York'],
+      manhattan: ['New York'],
+      tokyo: ['Tokyo'],
+      formentera: ['Formentera'],
+      rio: ['Rio de Janeiro'],
+      brasile: ['Rio de Janeiro'],
+      giappone: ['Giappone', 'Tokyo'],
+      kyoto: ['Giappone'],
+      naoshima: ['Giappone'],
+      hakone: ['Giappone'],
+      kanazawa: ['Giappone'],
+      osaka: ['Giappone'],
+      thailandia: ['Thailandia'],
+      bangkok: ['Thailandia'],
+      samui: ['Thailandia'],
+      phuket: ['Thailandia'],
+      bali: ['Bali'],
+      ubud: ['Bali'],
+      dubai: ['Dubai'],
+      stoccolma: ['Stoccolma'],
+      svezia: ['Stoccolma'],
+      normandia: ['Normandia'],
+      deauville: ['Normandia'],
+      honfleur: ['Normandia'],
+      marocco: ['Marocco'],
+      marrakech: ['Marocco'],
+      essaouira: ['Marocco'],
+      fes: ['Marocco'],
+      canada: ['British Columbia'],
+      british: ['British Columbia'],
+      columbia: ['British Columbia'],
+      vancouver: ['British Columbia'],
+      tofino: ['British Columbia'],
+      whistler: ['British Columbia'],
+      peru: ['Perù'],
+      lima: ['Perù'],
+      tanzania: ['Tanzania'],
+      serengeti: ['Tanzania'],
+      zanzibar: ['Tanzania'],
+      sudafrica: ['Sudafrica'],
+      cape: ['Sudafrica'],
+      franschhoek: ['Sudafrica'],
+      shanghai: ['Shanghai'],
+      cina: ['Shanghai'],
+      italia: ['Milano', 'Roma', 'Costiera Amalfitana']
     };
-    switchView('mappa', { refocusMap: true });
+
+    const categorySynonyms = {
+      Hotel: ['hotel', 'albergo', 'alberghi', 'dormire', 'suite', 'camera', 'dimora', 'ryokan', 'riad', 'resort', 'lodge', 'silenzioso', 'sparire', 'weekend', 'riposo', 'fuga', 'piscina', 'spa', 'camino'],
+      Ristoranti: ['cena', 'pranzo', 'ristorante', 'ristoranti', 'osteria', 'trattoria', 'bistrot', 'tavola', 'mangiare', 'romantica', 'intima', 'luce', 'candele', 'pesce', 'ostriche', 'tartufo', 'vino', 'cucina'],
+      'Cocktail Bar': ['cocktail', 'drink', 'aperitivo', 'bar', 'sera', 'notte', 'martini', 'negroni', 'whisky', 'vinili', 'jazz', 'musica'],
+      'Caffè & Pasticcerie': ['colazione', 'caffe', 'cappuccino', 'brioche', 'croissant', 'pasticceria', 'pasticcerie', 'te', 'matcha', 'torta', 'fika', 'mattina', 'dolce'],
+      'Per la casa': ['shopping', 'arredamento', 'casa', 'design', 'negozio', 'negozi', 'oggetti', 'ceramiche', 'tappeti', 'lampade', 'candele', 'lino', 'regalo', 'galleria'],
+      Esperienze: ['esperienza', 'esperienze', 'barca', 'vela', 'museo', 'arte', 'neve', 'sci', 'falesie', 'passeggiata', 'tramonto', 'vista', 'mare', 'escursione']
+    };
+
+    const wantsWishlist =
+      norm.includes('lista desideri') || norm.includes('desideri') || norm.includes('provare') || norm.includes('wishlist');
+    const wantsApproved =
+      norm.includes('approvat') || norm.includes('provat') || norm.includes('sicur');
+    const wantsHeart = norm.includes('cuore') || norm.includes('intoccabil') || norm.includes('preferit');
+    const wantsLuxury = norm.includes('lusso') || norm.includes('luxury') || norm.includes('esclusiv');
+
+    const matchedCities = new Set();
+    tokens.forEach((t) => {
+      if (cityAliases[t]) cityAliases[t].forEach((c) => matchedCities.add(c));
+    });
+
+    const matchedCategories = new Set();
+    Object.entries(categorySynonyms).forEach(([cat, words]) => {
+      if (tokens.some((t) => words.includes(t) || normalizeConciergeText(cat).includes(t))) {
+        matchedCategories.add(cat);
+      }
+    });
+
+    const scored = VENUES.map((v) => {
+      let score = 0;
+      const vCity = normalizeConciergeText(v.city);
+      const vNeigh = normalizeConciergeText(v.neighborhood);
+      const vName = normalizeConciergeText(v.name);
+      const vText = normalizeConciergeText(`${v.story} ${v.highlight} ${v.address}`);
+
+      if (matchedCities.has(v.city)) score += 45;
+      if (matchedCategories.has(v.category)) score += 24;
+
+      if (wantsWishlist) {
+        score += v.status === 'wishlist' ? 36 : -18;
+      }
+      if (wantsApproved && v.status === 'approved') score += 16;
+      if (wantsHeart && v.isHeart) score += 22;
+      if (wantsLuxury && (v.budget === '€€€€' || v.budget === '€€€')) score += 10;
+
+      tokens.forEach((t) => {
+        if (vCity.includes(t)) score += 28;
+        if (vNeigh.includes(t)) score += 24;
+        if (vName.includes(t)) score += 20;
+        if (vText.includes(t)) score += 9;
+      });
+
+      if (v.isHeart) score += 2;
+      if (v.status === 'approved') score += 1;
+
+      return { venue: v, score };
+    });
+
+    scored.sort((a, b) => b.score - a.score);
+    let top = scored.filter((item) => item.score > 4).slice(0, 4).map((item) => item.venue);
+
+    let reply = 'Per quello che hai in mente ho selezionato questi indirizzi dal mio taccuino:';
+    if (top.length === 0) {
+      top = VENUES.filter((v) => v.isHeart).slice(0, 3);
+      reply =
+        'Non ho trovato una parola esatta nel mio taccuino, ma se dovessi portarti da qualche parte oggi inizierei da questi tre indirizzi intoccabili:';
+    } else if (wantsWishlist) {
+      reply = 'Ecco gli indirizzi dalla mia lista desideri che corrispondono a quello che cerchi:';
+    } else if (matchedCities.size === 1) {
+      const onlyCity = Array.from(matchedCities)[0];
+      reply = `A ${onlyCity} andrei dritta qui — sono esattamente gli indirizzi che mando su WhatsApp alle amiche:`;
+    } else if (matchedCategories.has('Hotel') && !matchedCategories.has('Ristoranti')) {
+      reply = 'Per staccare davvero senza rumore, ecco le dimore che sceglierei subito:';
+    } else if (matchedCategories.has('Ristoranti') && !matchedCategories.has('Hotel')) {
+      reply = 'Per una tavola con l’atmosfera giusta, ti ho isolato questi indirizzi:';
+    }
+
+    return { results: top, reply };
+  }
+
+  function openConciergeModal() {
+    els.conciergeBackdrop.classList.remove('hidden');
+    els.conciergeModal.classList.remove('hidden');
+    setTimeout(() => els.conciergeInput && els.conciergeInput.focus(), 60);
+  }
+
+  function closeConciergeModal() {
+    els.conciergeBackdrop.classList.add('hidden');
+    els.conciergeModal.classList.add('hidden');
+  }
+
+  function renderConciergeResults(query) {
+    const trimmed = query.trim();
+    if (!trimmed) return;
+
+    const { results, reply } = runConciergeSearch(trimmed);
+    lastConciergeResults = results;
+    lastConciergeQuery = trimmed;
+
+    els.conciergeReplyText.textContent = reply;
+    els.conciergeResultsGrid.innerHTML = results
+      .map(
+        (v) => `
+        <button type="button" class="concierge-result-card" data-concierge-open="${escapeHtml(v.id)}">
+          <img src="${escapeHtml(v.images[0])}" alt="${escapeHtml(v.name)}" onerror="this.onerror=null;this.src='${FALLBACK_IMAGE}';" />
+          <div class="concierge-result-meta">
+            <div class="concierge-result-city">${escapeHtml(v.city)} · ${escapeHtml(v.neighborhood)}</div>
+            <div class="concierge-result-name">${escapeHtml(v.name)}</div>
+            <div class="concierge-result-cat">${escapeHtml(v.category)} · ${escapeHtml(v.budget)}</div>
+          </div>
+        </button>
+      `
+      )
+      .join('');
+
+    els.conciergeResponse.classList.remove('hidden');
   }
 
   // =========================================================
@@ -923,7 +1174,6 @@
     });
   });
 
-  els.dockHotelsBtn.addEventListener('click', openHotelsOnly);
   function initHeroPortraitAtlas() {
     if (!els.heroPortraitTrigger) return;
     const openMapFromIllustration = () => {
@@ -1193,6 +1443,7 @@
   });
 
   els.drawerCloseBtn.addEventListener('click', closeDrawer);
+  if (els.drawerBackBtn) els.drawerBackBtn.addEventListener('click', closeDrawer);
   els.drawerBackdrop.addEventListener('click', closeDrawer);
 
   els.saveHomeBtn.addEventListener('click', openPwaModal);
@@ -1200,16 +1451,131 @@
   els.pwaOkBtn.addEventListener('click', closePwaModal);
   els.pwaBackdrop.addEventListener('click', closePwaModal);
 
+  // Concierge listeners
+  [els.dockConciergeBtn, els.heroConciergeBtn, els.mapConciergeBtn].forEach((btn) => {
+    if (btn) btn.addEventListener('click', openConciergeModal);
+  });
+  if (els.conciergeCloseBtn) els.conciergeCloseBtn.addEventListener('click', closeConciergeModal);
+  if (els.conciergeBackdrop) els.conciergeBackdrop.addEventListener('click', closeConciergeModal);
+  if (els.exitConciergeBtn) els.exitConciergeBtn.addEventListener('click', resetAllFilters);
+
+  els.conciergePrompts.forEach((pill) => {
+    pill.addEventListener('click', () => {
+      const prompt = pill.dataset.prompt || pill.textContent;
+      els.conciergeInput.value = prompt;
+      renderConciergeResults(prompt);
+    });
+  });
+
+  if (els.conciergeForm) {
+    els.conciergeForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      renderConciergeResults(els.conciergeInput.value);
+    });
+  }
+
+  if (els.conciergeResultsGrid) {
+    els.conciergeResultsGrid.addEventListener('click', (e) => {
+      const card = e.target.closest('[data-concierge-open]');
+      if (!card) return;
+      closeConciergeModal();
+      openDrawer(card.dataset.conciergeOpen);
+    });
+  }
+
+  if (els.conciergeShowMapBtn) {
+    els.conciergeShowMapBtn.addEventListener('click', () => {
+      if (!lastConciergeResults.length) return;
+      state.filters = {
+        search: '',
+        status: 'Tutti',
+        categories: new Set(ALL_CATEGORIES),
+        city: 'Tutte',
+        budget: 'Tutti',
+        onlyHearts: false,
+        radiusOrigin: null,
+        conciergeIds: new Set(lastConciergeResults.map((v) => v.id)),
+        conciergeQuery: lastConciergeQuery
+      };
+      closeConciergeModal();
+      switchView('mappa', { refocusMap: true });
+    });
+  }
+
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       closeDrawer();
       closePwaModal();
+      closeConciergeModal();
     }
   });
+
+  function initSealedInvitation() {
+    const overlay = els.invitationOverlay;
+    if (!overlay) return;
+
+    const markSeen = () => {
+      try {
+        sessionStorage.setItem(INVITATION_STORAGE_KEY, '1');
+      } catch (e) {}
+    };
+
+    try {
+      if (sessionStorage.getItem(INVITATION_STORAGE_KEY) === '1') {
+        overlay.classList.add('hidden');
+      }
+    } catch (e) {}
+
+    const openInvitation = () => {
+      if (overlay.classList.contains('is-opening')) return;
+      markSeen();
+      overlay.classList.add('is-opening');
+
+      setTimeout(() => {
+        overlay.classList.add('is-fading');
+      }, 540);
+
+      setTimeout(() => {
+        overlay.classList.add('hidden');
+        overlay.classList.remove('is-opening', 'is-fading');
+      }, 1150);
+    };
+
+    const skipInvitation = () => {
+      markSeen();
+      overlay.classList.add('is-fading');
+      setTimeout(() => {
+        overlay.classList.add('hidden');
+        overlay.classList.remove('is-opening', 'is-fading');
+      }, 420);
+    };
+
+    if (els.invEnvelopeTrigger) {
+      els.invEnvelopeTrigger.addEventListener('click', openInvitation);
+      els.invEnvelopeTrigger.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openInvitation();
+        }
+      });
+    }
+
+    if (els.invSkipBtn) {
+      els.invSkipBtn.addEventListener('click', skipInvitation);
+    }
+
+    if (els.replayInvitationBtn) {
+      els.replayInvitationBtn.addEventListener('click', () => {
+        overlay.classList.remove('hidden', 'is-opening', 'is-fading');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
+  }
 
   // Init
   updateSavedCountUI();
   updateTopbarState();
+  initSealedInvitation();
   initHeroPortraitAtlas();
   initTravelDiaries();
   initCategoryCarousel();

@@ -78,7 +78,8 @@ const VENUES = [
       "L'illuminazione è così morbida che toglie quattro anni di stanchezza da Fashion Week in un istante. Ci torno quando voglio ascoltare solo tintinnio di cristalli e conversazioni sottovoce, lontano dai tavoli rumorosi.",
     highlight: "Tagliolino al tartufo bianco (o burro e alici se vuoi restare leggera) e il Negroni affumicato al rosmarino.",
     address: "Via Solferino 24, Brera · Milano",
-    bookingOrHours: "Prenota con 10 giorni di anticipo chiedendo la saletta interna."
+    bookingOrHours: "Prenota con 10 giorni di anticipo chiedendo la saletta interna.",
+    video: { platform: "Instagram", label: "Guarda il mio Reel dalla saletta" }
   },
 
   // 2. MILANO - Negozio di arredamento (Approved, Heart)
@@ -87,7 +88,7 @@ const VENUES = [
     name: "Archivio Casa Brera",
     city: "Milano",
     neighborhood: "Cinque Vie",
-    category: "Negozi di arredamento",
+    category: "Per la casa",
     status: "approved",
     isHeart: true,
     isNew: true,
@@ -153,7 +154,8 @@ const VENUES = [
       "Il posto dove prenoto quando voglio fingere di avere un appartamento nel Marais con il parquet che scricchiola al punto giusto. Le tende in lino trasformano anche la luce grigia di Parigi in un set cinematografico.",
     highlight: "La suite mansardata all'ultimo piano e la colazione nel cortile interno con burro salato della Normandia.",
     address: "Rue de Turenne 48, Le Marais · Parigi",
-    bookingOrHours: "Prenota sul sito diretto almeno 4 settimane prima durante le settimane della moda."
+    bookingOrHours: "Prenota sul sito diretto almeno 4 settimane prima durante le settimane della moda.",
+    video: { platform: "TikTok", label: "Guarda il mio video da Le Marais" }
   },
 
   // 5. PARIGI - Negozio di arredamento (Wishlist)
@@ -162,7 +164,7 @@ const VENUES = [
     name: "Galerie Saint-Sulpice",
     city: "Parigi",
     neighborhood: "Saint-Germain-des-Prés",
-    category: "Negozi di arredamento",
+    category: "Per la casa",
     status: "wishlist",
     isHeart: false,
     isNew: true,
@@ -255,7 +257,7 @@ const VENUES = [
   // 9. ST. MORITZ - Esperienze (Approved, Heart)
   {
     id: "stmoritz-muottas-esperienza",
-    name: "Bagni Termali & Rifugio Suvretta",
+    name: "Bagni Termali & Rifugio Alpino",
     city: "St. Moritz",
     neighborhood: "Suvretta",
     category: "Esperienze",
@@ -327,7 +329,7 @@ const VENUES = [
   // 12. ROMA - Caffè & Pasticcerie (Approved)
   {
     id: "roma-centro-caffe",
-    name: "Caffè Sant'Eustachio Edit",
+    name: "Caffè del Chiostro",
     city: "Roma",
     neighborhood: "Centro Storico",
     category: "Caffè & Pasticcerie",
@@ -344,7 +346,7 @@ const VENUES = [
     story:
       "Prendere il caffè al banco alle nove del mattino è un rito che rimette in pace con il traffico romano. Nessuna complicazione inutile: solo espresso con la crema dolce della casa e la piazza che si sveglia.",
     highlight: "Gran caffè speciale al banco accompagnato dal maritozzo caldo con panna fresca.",
-    address: "Piazza di Sant'Eustachio 82 · Roma",
+    address: "Vicolo della Scrofa 19 · Roma",
     bookingOrHours: "Aperto tutti i giorni dalle 07:30 · Nessuna prenotazione."
   },
 
@@ -426,7 +428,7 @@ const VENUES = [
     name: "Mercer Object Studio",
     city: "New York",
     neighborhood: "SoHo",
-    category: "Negozi di arredamento",
+    category: "Per la casa",
     status: "wishlist",
     isHeart: false,
     isNew: false,
@@ -495,7 +497,7 @@ const VENUES = [
   // 19. NEW YORK - Hotel (Approved)
   {
     id: "ny-west-village-house",
-    name: "The Mercer & Bleeker House",
+    name: "The West Village Townhouse",
     city: "New York",
     neighborhood: "West Village",
     category: "Hotel",
@@ -513,7 +515,8 @@ const VENUES = [
       "Una townhouse in mattoni rossi dove sembra di avere le chiavi di casa di un'amica collezionista. Al mattino ti portano i giornali e il caffè filtro su un vassoio in noce.",
     highlight: "La suite al quarto piano con camino a legna e vista sui platani di Bleecker.",
     address: "214 Bleecker St, West Village · New York",
-    bookingOrHours: "Chiedi una camera sul giardino interno, zero rumore."
+    bookingOrHours: "Chiedi una camera sul giardino interno, zero rumore.",
+    video: { platform: "Instagram", label: "Guarda il mio Reel dal West Village" }
   },
 
   // 20. NEW YORK - Cocktail Bar (Approved)
@@ -570,7 +573,7 @@ const VENUES = [
     name: "Mercantile Crosby",
     city: "New York",
     neighborhood: "Nolita",
-    category: "Negozi di arredamento",
+    category: "Per la casa",
     status: "wishlist",
     isHeart: false,
     isNew: true,
@@ -609,7 +612,8 @@ const VENUES = [
       "Legno jacaranda, persiane bianche e una piscina sul tetto che guarda i Due Fratelli al tramonto. Qui l'oceano entra letteralmente in camera con la brezza.",
     highlight: "Colazione con frutto della passione e pão de queijo vista Arpoador.",
     address: "Av. Vieira Souto 112, Ipanema · Rio de Janeiro",
-    bookingOrHours: "Prenotare le camere Ocean Front ai piani alti."
+    bookingOrHours: "Prenotare le camere Ocean Front ai piani alti.",
+    video: { platform: "TikTok", label: "Guarda il mio video vista Arpoador" }
   },
 
   // 24. RIO DE JANEIRO - Ristoranti (Approved)
@@ -681,7 +685,8 @@ const VENUES = [
       "Otto stanze in legno di cedro hinoki affacciate su un giardino di muschio dove il silenzio ha un peso fisico. Dormire sui futon qui è il vero lusso contemporaneo.",
     highlight: "La vasca privata in hinoki profumata allo yuzu alle sei del mattino.",
     address: "42 Shimokawara-cho, Higashiyama · Kyoto",
-    bookingOrHours: "Prenotazione obbligatoria mesi prima."
+    bookingOrHours: "Prenotazione obbligatoria mesi prima.",
+    video: { platform: "Instagram", label: "Guarda il mio Reel da Kyoto" }
   },
 
   // 27. GIAPPONE - Esperienze (Approved)
@@ -783,7 +788,7 @@ const VENUES = [
   // 31. THAILANDIA - Hotel (Approved)
   {
     id: "th-bangkok-river",
-    name: "The Siam Pavilion",
+    name: "The Chao Phraya Pavilion",
     city: "Thailandia",
     neighborhood: "Bangkok",
     category: "Hotel",
@@ -810,7 +815,7 @@ const VENUES = [
     name: "Lanna Linen & Clay",
     city: "Thailandia",
     neighborhood: "Chiang Mai",
-    category: "Negozi di arredamento",
+    category: "Per la casa",
     status: "approved",
     isHeart: false,
     isNew: false,
@@ -1023,7 +1028,7 @@ const VENUES = [
   // 41. STOCCOLMA - Hotel (Approved)
   {
     id: "stoccolma-ostermalm-hotel",
-    name: "Ett Hem & Strand",
+    name: "Villa Lärkstaden",
     city: "Stoccolma",
     neighborhood: "Östermalm",
     category: "Hotel",
@@ -1040,7 +1045,7 @@ const VENUES = [
     story:
       "Stufe in ceramica svedese accese tutto il giorno, legno di pino chiaro e un giardino segreto dove bere il tè sotto le coperte di cashmere.",
     highlight: "La biblioteca al piano terra e la sauna privata in cortile.",
-    address: "Sköldungagatan 12, Östermalm · Stoccolma",
+    address: "Linnégatan 44, Östermalm · Stoccolma",
     bookingOrHours: "Prenotazione diretta consigliata."
   },
 
@@ -1071,10 +1076,10 @@ const VENUES = [
   // 43. STOCCOLMA - Negozi di arredamento (Wishlist)
   {
     id: "stoccolma-djurgarden-design",
-    name: "Nordiska Galleriet Studio",
+    name: "Ateljé Strandvägen",
     city: "Stoccolma",
     neighborhood: "Östermalm · Strandvägen",
-    category: "Negozi di arredamento",
+    category: "Per la casa",
     status: "wishlist",
     isHeart: false,
     isNew: false,
@@ -1088,7 +1093,7 @@ const VENUES = [
     story:
       "Affacciato sull'acqua di Strandvägen, tra tessuti di Svenskt Tenn, ottoni lucidi e lampade scandinave anni Cinquanta. Devo tornarci con la valigia mezza vuota.",
     highlight: "I paralumi stampati a motivi botanici e le caraffe in vetro soffiato.",
-    address: "Strandvägen 9 · Stoccolma",
+    address: "Strandvägen · Stoccolma",
     bookingOrHours: "Lunedì–Sabato 10:00–18:00."
   },
 
@@ -1185,7 +1190,8 @@ const VENUES = [
       "Appena chiudi il portone in legno di cedro dietro di te, il caos della Medina sparisce e restano solo aranci amari, zellige rosa antico e il canto lontano dei rondoni.",
     highlight: "Tè alla menta sulla terrazza vista Atlante innevato alle cinque del pomeriggio.",
     address: "Derb El Cadi, Medina · Marrakech",
-    bookingOrHours: "Transfer privato dall'aeroporto incluso."
+    bookingOrHours: "Transfer privato dall'aeroporto incluso.",
+    video: { platform: "TikTok", label: "Guarda il mio video dal Riad" }
   },
 
   // 48. MAROCCO - Ristoranti (Approved)
@@ -1218,7 +1224,7 @@ const VENUES = [
     name: "Atelier Sidi Moussa",
     city: "Marocco",
     neighborhood: "Fès",
-    category: "Negozi di arredamento",
+    category: "Per la casa",
     status: "approved",
     isHeart: false,
     isNew: false,
@@ -1311,7 +1317,7 @@ const VENUES = [
   // 53. PERÙ - Hotel (Approved)
   {
     id: "peru-valle-sagrado-casita",
-    name: "Hacienda Urubamba",
+    name: "Casa de los Andes",
     city: "Perù",
     neighborhood: "Valle Sagrado",
     category: "Hotel",
