@@ -3310,6 +3310,7 @@ body.has-drawer-open .map-legend {
 
 @media (max-width: 860px) {
 
+  .invitation-overlay,
   .hero-edition.hero-striped-table,
   .botanical-divider,
   .sec-striped,
