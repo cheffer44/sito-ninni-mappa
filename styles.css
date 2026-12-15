@@ -1821,7 +1821,7 @@ textarea {
    VISTA 2: MAPPA MONDIALE & BANNER LUOGHI DEL CUORE
    ========================================================= */
 #view-mappa {
-  padding-top: 74px;
+  padding-top: 88px;
   height: 100vh;
   display: flex;
   flex-direction: column;
@@ -1845,7 +1845,7 @@ textarea {
 .hearts-special-banner {
   background: var(--bordeaux);
   border-bottom: 1px solid var(--bordeaux-dark);
-  padding: 13px 32px;
+  padding: 14px 32px;
 }
 
 .hearts-special-inner {
@@ -1861,6 +1861,7 @@ textarea {
 .hearts-special-text {
   font-family: var(--font-serif);
   font-size: 22px;
+  line-height: 1.2;
   color: #FCFBF9;
 }
 
@@ -1885,7 +1886,7 @@ textarea {
 .filters-inner {
   max-width: 1440px;
   margin: 0 auto;
-  padding: 14px 32px;
+  padding: 16px 32px 14px;
   display: flex;
   flex-direction: column;
   gap: 12px;
