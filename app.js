@@ -906,7 +906,7 @@
     els.drawerContent.innerHTML = `
       <p class="drawer-gallery-kicker">LE MIE FOTO</p>
       <div class="drawer-gallery">
-        <div class="gallery-main">
+        <div class="gallery-main" data-gallery-idx="0" role="button" tabindex="0" aria-label="Ingrandisci foto principale">
           <img src="${escapeHtml(imgs[0])}" alt="${escapeHtml(v.name)}" onerror="this.onerror=null;this.src='${FALLBACK_IMAGE}';" />
         </div>
         ${
@@ -914,8 +914,8 @@
             ? `<div class="gallery-side">
                 ${sideImgs
                   .map(
-                    (src) => `
-                  <div class="gallery-thumb">
+                    (src, idx) => `
+                  <div class="gallery-thumb" data-gallery-idx="${idx + 1}" role="button" tabindex="0" aria-label="Ingrandisci foto ${idx + 2}">
                     <img src="${escapeHtml(src)}" alt="${escapeHtml(v.name)}" onerror="this.onerror=null;this.src='${FALLBACK_IMAGE}';" />
                   </div>
                 `
@@ -1013,6 +1013,118 @@
     if (favBtn) {
       favBtn.addEventListener('click', () => toggleSaved(v.id));
     }
+
+    els.drawerContent.querySelectorAll('[data-gallery-idx]').forEach((item) => {
+      const openAt = () => openPhotoLightbox(imgs, Number(item.dataset.galleryIdx) || 0, v.name);
+      item.addEventListener('click', openAt);
+      item.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openAt();
+        }
+      });
+    });
+  }
+
+  // =========================================================
+  // LIGHTBOX BORDEAUX CON PASSEPARTOUT
+  // =========================================================
+  const lightboxState = { images: [], index: 0, title: '' };
+
+  function ensurePhotoLightbox() {
+    let el = document.getElementById('photo-lightbox');
+    if (el) return el;
+
+    el = document.createElement('div');
+    el.id = 'photo-lightbox';
+    el.className = 'photo-lightbox';
+    el.setAttribute('role', 'dialog');
+    el.setAttribute('aria-modal', 'true');
+    el.setAttribute('aria-label', 'Galleria fotografica');
+    el.innerHTML = `
+      <button type="button" class="lightbox-close" aria-label="Chiudi galleria">&times;</button>
+      <button type="button" class="lightbox-nav lightbox-prev" aria-label="Foto precedente">&lsaquo;</button>
+      <div class="lightbox-stage">
+        <div class="lightbox-mat">
+          <img class="lightbox-img" src="" alt="" />
+        </div>
+      </div>
+      <button type="button" class="lightbox-nav lightbox-next" aria-label="Foto successiva">&rsaquo;</button>
+      <div class="lightbox-caption">
+        <div class="lightbox-title"></div>
+        <div class="lightbox-counter"></div>
+      </div>
+    `;
+    document.body.appendChild(el);
+
+    el.querySelector('.lightbox-close').addEventListener('click', closePhotoLightbox);
+    el.querySelector('.lightbox-prev').addEventListener('click', (e) => {
+      e.stopPropagation();
+      stepPhotoLightbox(-1);
+    });
+    el.querySelector('.lightbox-next').addEventListener('click', (e) => {
+      e.stopPropagation();
+      stepPhotoLightbox(1);
+    });
+    el.addEventListener('click', (e) => {
+      if (e.target === el) closePhotoLightbox();
+    });
+
+    let touchStartX = 0;
+    el.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].clientX;
+    }, { passive: true });
+    el.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(dx) > 42) {
+        stepPhotoLightbox(dx < 0 ? 1 : -1);
+      }
+    }, { passive: true });
+
+    document.addEventListener('keydown', (e) => {
+      if (!el.classList.contains('open')) return;
+      if (e.key === 'Escape') closePhotoLightbox();
+      if (e.key === 'ArrowLeft') stepPhotoLightbox(-1);
+      if (e.key === 'ArrowRight') stepPhotoLightbox(1);
+    });
+
+    return el;
+  }
+
+  function renderPhotoLightbox() {
+    const el = ensurePhotoLightbox();
+    const total = lightboxState.images.length;
+    const src = lightboxState.images[lightboxState.index] || FALLBACK_IMAGE;
+    const img = el.querySelector('.lightbox-img');
+    img.src = src;
+    img.alt = lightboxState.title;
+    img.onerror = () => { img.onerror = null; img.src = FALLBACK_IMAGE; };
+
+    el.querySelector('.lightbox-title').textContent = lightboxState.title;
+    el.querySelector('.lightbox-counter').textContent = total > 1 ? `${lightboxState.index + 1} / ${total}` : '';
+    el.querySelector('.lightbox-prev').style.display = total > 1 ? '' : 'none';
+    el.querySelector('.lightbox-next').style.display = total > 1 ? '' : 'none';
+  }
+
+  function stepPhotoLightbox(delta) {
+    const total = lightboxState.images.length;
+    if (total <= 1) return;
+    lightboxState.index = (lightboxState.index + delta + total) % total;
+    renderPhotoLightbox();
+  }
+
+  function openPhotoLightbox(images, startIndex, title) {
+    lightboxState.images = images && images.length ? images : [FALLBACK_IMAGE];
+    lightboxState.index = Math.max(0, Math.min(startIndex || 0, lightboxState.images.length - 1));
+    lightboxState.title = title || '';
+    const el = ensurePhotoLightbox();
+    renderPhotoLightbox();
+    el.classList.add('open');
+  }
+
+  function closePhotoLightbox() {
+    const el = document.getElementById('photo-lightbox');
+    if (el) el.classList.remove('open');
   }
 
   function openDrawer(venueId) {
