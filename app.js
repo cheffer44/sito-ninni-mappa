@@ -1504,16 +1504,9 @@
     if (slides.length <= 1) return;
 
     let activeIdx = 0;
-    let paused = false;
-
-    const card = marquee.closest('.is-hotel-mood');
-    if (card) {
-      card.addEventListener('mouseenter', () => { paused = true; });
-      card.addEventListener('mouseleave', () => { paused = false; });
-    }
 
     setInterval(() => {
-      if (paused || document.hidden) return;
+      if (document.hidden) return;
       slides[activeIdx].classList.remove('is-active');
       activeIdx = (activeIdx + 1) % slides.length;
       slides[activeIdx].classList.add('is-active');
