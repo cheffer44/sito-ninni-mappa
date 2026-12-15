@@ -3363,8 +3363,8 @@ body.has-drawer-open .map-legend {
   .hero-edition-frame {
     max-width: 420px;
     margin: 0 auto;
-    padding: 26px 18px 14px;
-    gap: 12px;
+    padding: 28px 18px 16px;
+    gap: 16px;
     box-shadow:
       0 18px 44px rgba(22, 34, 28, 0.1),
       inset 0 0 0 4px #FAF7F2,
@@ -3372,7 +3372,7 @@ body.has-drawer-open .map-legend {
   }
 
   .hero-floral-corner {
-    width: 64px;
+    width: 60px;
     opacity: 0.88;
   }
 
@@ -3397,24 +3397,24 @@ body.has-drawer-open .map-legend {
   }
 
   .hero-edition-main {
-    padding: 8px 6px 0;
+    padding: 18px 10px 0;
   }
 
   .hero-edition-main .mono-kicker {
-    margin-bottom: 5px;
+    margin-bottom: 8px;
     font-size: 9px;
   }
 
   .hero-edition-title {
-    font-size: clamp(28px, 7.8vw, 38px);
-    margin-bottom: 8px;
-    line-height: 1;
+    font-size: clamp(34px, 9.2vw, 44px);
+    margin-bottom: 12px;
+    line-height: 1.02;
   }
 
   .hero-edition-sub {
     font-size: 12.5px;
-    line-height: 1.4;
-    margin-bottom: 14px;
+    line-height: 1.46;
+    margin-bottom: 18px;
   }
 
   .hero-edition-cta {
@@ -3432,8 +3432,8 @@ body.has-drawer-open .map-legend {
   }
 
   .hero-editorial-stage {
-    max-width: 245px;
-    max-height: 22dvh;
+    max-width: 235px;
+    max-height: 20dvh;
     margin: 0 auto;
   }
 
