@@ -3315,22 +3315,18 @@ body.has-drawer-open .map-legend {
   .sec-striped,
   #view-mappa {
     background-attachment: scroll;
-    background-image: repeating-linear-gradient(90deg,
-        #D6E5DB 0px,
-        #D6E5DB 46px,
-        #FAF7F2 46px,
-        #FAF7F2 92px);
+    background-image: linear-gradient(90deg, #D6E5DB 0 50%, #FAF7F2 50% 100%);
+    background-size: 22.2222% 100%;
+    background-position: left top;
   }
 
   .sec-stone,
   .botanical-divider.botanical-divider-stone,
   #view-mappa.is-hearts-mode {
     background-attachment: scroll;
-    background-image: repeating-linear-gradient(90deg,
-        #E8D8E0 0px,
-        #E8D8E0 46px,
-        #FAF7F2 46px,
-        #FAF7F2 92px);
+    background-image: linear-gradient(90deg, #E8D8E0 0 50%, #FAF7F2 50% 100%);
+    background-size: 22.2222% 100%;
+    background-position: left top;
   }
 
   .header-inner {
@@ -3355,15 +3351,19 @@ body.has-drawer-open .map-legend {
     font-size: 12px;
   }
 
-  .hero-edition {
+  .hero-edition,
+  .hero-edition.hero-striped-table {
     min-height: 100dvh;
-    padding: 36px 14px 82px;
+    padding: 68px 14px 84px;
     align-items: center;
+    justify-content: center;
   }
 
   .hero-edition-frame {
-    padding: 36px 20px 20px 24px;
-    gap: 20px;
+    max-width: 420px;
+    margin: 0 auto;
+    padding: 26px 18px 14px;
+    gap: 12px;
     box-shadow:
       0 18px 44px rgba(22, 34, 28, 0.1),
       inset 0 0 0 4px #FAF7F2,
@@ -3371,8 +3371,8 @@ body.has-drawer-open .map-legend {
   }
 
   .hero-floral-corner {
-    width: 76px;
-    opacity: 0.85;
+    width: 64px;
+    opacity: 0.88;
   }
 
   .hero-floral-tl {
@@ -3396,24 +3396,24 @@ body.has-drawer-open .map-legend {
   }
 
   .hero-edition-main {
-    padding-top: 8px;
+    padding: 8px 6px 0;
   }
 
   .hero-edition-main .mono-kicker {
-    margin-bottom: 6px;
-    font-size: 9.5px;
+    margin-bottom: 5px;
+    font-size: 9px;
   }
 
   .hero-edition-title {
-    font-size: clamp(32px, 8.8vw, 42px);
-    margin-bottom: 12px;
+    font-size: clamp(28px, 7.8vw, 38px);
+    margin-bottom: 8px;
     line-height: 1;
   }
 
   .hero-edition-sub {
-    font-size: 13px;
-    line-height: 1.46;
-    margin-bottom: 20px;
+    font-size: 12.5px;
+    line-height: 1.4;
+    margin-bottom: 14px;
   }
 
   .hero-edition-cta {
@@ -3425,15 +3425,19 @@ body.has-drawer-open .map-legend {
   .hero-edition-cta .btn-concierge-ghost {
     flex: 1 1 0;
     justify-content: center;
-    padding: 10px 10px;
+    padding: 9px 10px;
     font-size: 12px;
     white-space: nowrap;
   }
 
   .hero-editorial-stage {
-    max-width: 290px;
-    max-height: 27dvh;
+    max-width: 245px;
+    max-height: 22dvh;
     margin: 0 auto;
+  }
+
+  .hero-editorial-artwork {
+    object-fit: contain;
   }
 
   .sec-striped,
