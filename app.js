@@ -206,6 +206,7 @@
     exitHeartsBtn: document.getElementById('exit-hearts-btn'),
     mapSearchInput: document.getElementById('map-search-input'),
     mapRadiusSelect: document.getElementById('map-radius-select'),
+    searchRadiusLabel: document.getElementById('search-radius-label'),
     statusPills: document.querySelectorAll('#status-pills .status-pill'),
     categoryPills: document.querySelectorAll('#category-pills .cat-pill'),
     filterCity: document.getElementById('filter-city'),
@@ -327,6 +328,12 @@
     if (!els.mainHeader) return;
     const isOver = state.currentView === 'esplora' && window.scrollY < 160;
     els.mainHeader.classList.toggle('is-over-hero', isOver);
+
+    if (state.currentView === 'esplora' && window.scrollY < 750) {
+      const maxShift = window.innerWidth <= 860 ? 4 : 7;
+      const shift = Math.min(maxShift, window.scrollY * 0.02);
+      document.documentElement.style.setProperty('--hero-parallax', `${shift.toFixed(1)}px`);
+    }
   }
 
   // =========================================================
@@ -626,6 +633,14 @@
         hasConcierge && state.filters.conciergeQuery ? `· "${state.filters.conciergeQuery}"` : '';
     }
     els.mapSearchInput.value = state.filters.search;
+    if (els.mapRadiusSelect && !state.filters.radiusOrigin) {
+      els.mapRadiusSelect.value = 'city';
+    }
+    if (els.searchRadiusLabel) {
+      const km = state.filters.radiusOrigin ? state.filters.radiusOrigin.km : 0;
+      els.searchRadiusLabel.textContent = km > 0 ? `${km} km` : '';
+      els.searchRadiusLabel.classList.toggle('hidden', !(km > 0));
+    }
     if (els.filterCity) els.filterCity.value = state.filters.city;
     if (els.filterBudget) els.filterBudget.value = state.filters.budget;
 
@@ -1470,8 +1485,19 @@
   function applyMapSearchWithRadius() {
     const query = els.mapSearchInput.value;
     state.filters.search = query;
-    const useWide = els.mapRadiusSelect && els.mapRadiusSelect.value === 'wide';
-    state.filters.radiusOrigin = useWide ? findDestinationCenter(query) : null;
+    const val = els.mapRadiusSelect ? els.mapRadiusSelect.value : 'city';
+    const km = val === 'wide' ? WIDE_RADIUS_KM : Number(val);
+    if (km > 0) {
+      const origin = findDestinationCenter(query);
+      if (origin) origin.km = km;
+      state.filters.radiusOrigin = origin;
+    } else {
+      state.filters.radiusOrigin = null;
+    }
+    if (els.searchRadiusLabel) {
+      els.searchRadiusLabel.textContent = km > 0 ? `${km} km` : '';
+      els.searchRadiusLabel.classList.toggle('hidden', !(km > 0));
+    }
     renderMapView(true);
   }
 
