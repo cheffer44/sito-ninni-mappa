@@ -2363,7 +2363,7 @@ textarea {
 }
 
 #view-mappa.is-hearts-mode .leaflet-tile-pane {
-  filter: grayscale(35%) hue-rotate(136deg) saturate(46%) brightness(106%) contrast(92%);
+  filter: grayscale(35%) hue-rotate(136deg) saturate(40%) brightness(109%) contrast(92%);
 }
 
 .map-legend {
