@@ -433,9 +433,7 @@
         </div>
 
         <div class="accordion-panel-body">
-          <div class="accordion-body-top">
-            <span class="mono-gps-badge">${escapeHtml(step.gps)}</span>
-          </div>
+          <div class="accordion-body-top"></div>
           <div class="accordion-body-bottom">
             <span class="mono-step-time">${escapeHtml(step.time)}</span>
             <h3 class="accordion-step-title">${escapeHtml(step.name)}</h3>
