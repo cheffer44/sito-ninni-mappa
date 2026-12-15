@@ -326,14 +326,36 @@
   // =========================================================
   // TOPBAR OVER HERO STATE
   // =========================================================
+  let lastScrollY = window.scrollY || 0;
+
   function updateTopbarState() {
     if (!els.mainHeader) return;
-    const isOver = state.currentView === 'esplora' && window.scrollY < 160;
+    const currentY = Math.max(0, window.scrollY || 0);
+    const isExplore = state.currentView === 'esplora';
+    const isOver = isExplore && currentY < 160;
     els.mainHeader.classList.toggle('is-over-hero', isOver);
 
-    if (state.currentView === 'esplora' && window.scrollY < 750) {
+    if (!isExplore) {
+      els.mainHeader.classList.remove('is-header-hidden');
+      lastScrollY = currentY;
+      return;
+    }
+
+    const heroEl = document.querySelector('.hero-edition');
+    const heroThreshold = heroEl ? Math.max(260, heroEl.offsetHeight * 0.72) : 480;
+
+    if (currentY <= heroThreshold) {
+      els.mainHeader.classList.remove('is-header-hidden');
+    } else if (currentY > lastScrollY + 6) {
+      els.mainHeader.classList.add('is-header-hidden');
+    } else if (currentY < lastScrollY - 6) {
+      els.mainHeader.classList.remove('is-header-hidden');
+    }
+    lastScrollY = currentY;
+
+    if (currentY < 750) {
       const maxShift = window.innerWidth <= 860 ? 4 : 7;
-      const shift = Math.min(maxShift, window.scrollY * 0.02);
+      const shift = Math.min(maxShift, currentY * 0.02);
       document.documentElement.style.setProperty('--hero-parallax', `${shift.toFixed(1)}px`);
     }
   }
