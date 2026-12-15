@@ -1513,7 +1513,46 @@
     }, 4000);
   }
 
+  function initHeartsPortalVideo() {
+    const video = document.getElementById('hearts-portal-video');
+    if (!video) return;
+    video.muted = true;
+    video.defaultMuted = true;
+
+    let fadingOut = false;
+    video.addEventListener('timeupdate', () => {
+      if (!video.duration || !isFinite(video.duration)) return;
+      const remaining = video.duration - video.currentTime;
+      if (remaining <= 0.55 && !fadingOut) {
+        fadingOut = true;
+        video.classList.add('is-loop-fading');
+      } else if (remaining > 0.7 && fadingOut) {
+        fadingOut = false;
+        video.classList.remove('is-loop-fading');
+      }
+    });
+
+    video.addEventListener('ended', () => {
+      video.classList.add('is-loop-fading');
+      video.currentTime = 0;
+      const playPromise = video.play();
+      if (playPromise && typeof playPromise.catch === 'function') {
+        playPromise.catch(() => {});
+      }
+      requestAnimationFrame(() => {
+        fadingOut = false;
+        video.classList.remove('is-loop-fading');
+      });
+    });
+
+    const p = video.play();
+    if (p && typeof p.catch === 'function') {
+      p.catch(() => {});
+    }
+  }
+
   initHotelMoodMarquee();
+  initHeartsPortalVideo();
 
   els.heartsPortalBtn.addEventListener('click', () => {
     state.filters = {
