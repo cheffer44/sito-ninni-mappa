@@ -1304,6 +1304,7 @@ textarea {
 .accordion-tab-name {
   writing-mode: vertical-rl;
   transform: rotate(180deg);
+  margin: auto 0;
   font-family: var(--font-serif);
   font-size: 21px;
   font-weight: 500;
@@ -1316,9 +1317,7 @@ textarea {
 }
 
 .accordion-tab-plus {
-  font-family: var(--font-mono);
-  font-size: 16px;
-  color: var(--bordeaux);
+  display: none;
 }
 
 .accordion-panel-body {
@@ -3489,6 +3488,7 @@ body.has-drawer-open .map-legend {
   .accordion-tab-name {
     writing-mode: horizontal-tb;
     transform: none;
+    margin: 0;
     font-size: 21px;
     flex: 1;
     max-height: none;
