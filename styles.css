@@ -1238,7 +1238,7 @@ textarea {
 .accordion-panel-scrim {
   position: absolute;
   inset: 0;
-  background: rgba(252, 251, 249, 0.9);
+  background: rgba(252, 251, 249, 0.965);
   transition: background 0.55s var(--ease-velvet), opacity 0.55s var(--ease-velvet);
   z-index: 1;
 }
@@ -1392,27 +1392,65 @@ textarea {
 }
 
 .bento-mood-card.is-hotel-mood {
+  position: relative;
   grid-row: 1 / 3;
   justify-content: space-between;
   padding: 40px 36px;
   min-width: 0;
   overflow: hidden;
+  border-color: rgba(88, 24, 53, 0.24);
+}
+
+.bento-mood-card.is-hotel-mood .mono-kicker,
+.bento-mood-card.is-hotel-mood .bento-mood-title,
+.bento-mood-card.is-hotel-mood .bento-mood-desc,
+.bento-mood-card.is-hotel-mood .bento-mood-cta {
+  position: relative;
+  z-index: 4;
+}
+
+.bento-mood-card.is-hotel-mood .mono-kicker {
+  color: rgba(252, 251, 249, 0.88);
+}
+
+.bento-mood-card.is-hotel-mood .bento-mood-title {
+  color: #FCFBF9;
+  text-shadow: 0 2px 16px rgba(22, 34, 28, 0.3);
 }
 
 .bento-mood-card.is-hotel-mood .bento-mood-desc {
-  flex: 0 0 auto;
+  flex: 1;
+  color: rgba(252, 251, 249, 0.9);
+  max-width: 40ch;
+}
+
+.bento-mood-card.is-hotel-mood .bento-mood-cta {
+  color: #FCFBF9;
 }
 
 .hotel-mood-marquee {
-  position: relative;
+  position: absolute;
+  inset: 0;
   width: 100%;
-  height: 214px;
-  border-radius: 3px;
+  height: 100%;
   overflow: hidden;
   pointer-events: none;
-  margin: 14px 0 8px;
-  border: 1px solid rgba(88, 24, 53, 0.14);
-  background: var(--bg-stone);
+  z-index: 1;
+  background: #232A26;
+  transition: opacity 0.35s ease;
+}
+
+.hotel-mood-marquee::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: linear-gradient(
+    180deg,
+    rgba(22, 34, 28, 0.56) 0%,
+    rgba(22, 34, 28, 0.24) 48%,
+    rgba(22, 34, 28, 0.72) 100%
+  );
 }
 
 .hotel-mood-track {
@@ -1426,7 +1464,7 @@ textarea {
   inset: 0;
   opacity: 0;
   z-index: 1;
-  transition: opacity 1.15s var(--ease-velvet);
+  transition: opacity 1.2s var(--ease-velvet);
 }
 
 .hotel-mood-slide.is-active {
@@ -1439,42 +1477,6 @@ textarea {
   height: 100%;
   object-fit: cover;
   display: block;
-  transform: scale(1);
-  transition: transform 4.5s ease-out;
-}
-
-.hotel-mood-slide.is-active img {
-  transform: scale(1.06);
-}
-
-.hotel-mood-progress {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 2px;
-  z-index: 3;
-  background: rgba(252, 251, 249, 0.25);
-}
-
-.hotel-mood-progress-bar {
-  display: block;
-  height: 100%;
-  width: 0%;
-  background: rgba(252, 251, 249, 0.88);
-}
-
-.hotel-mood-progress-bar.is-running {
-  animation: hotelProgressFill 4s linear forwards;
-}
-
-@keyframes hotelProgressFill {
-  from {
-    width: 0%;
-  }
-  to {
-    width: 100%;
-  }
 }
 
 @keyframes hotelMarqueeScroll {
@@ -3431,11 +3433,6 @@ body.has-drawer-open .map-legend {
     padding: 30px 24px;
   }
 
-  .hotel-mood-marquee {
-    height: 146px;
-    margin: 8px 0 6px;
-  }
-
   .hero-editorial-stage {
     transform: none;
   }
@@ -3630,6 +3627,19 @@ body.has-drawer-open .map-legend {
     gap: 10px;
     border-color: rgba(88, 24, 53, 0.34);
     box-shadow: 0 12px 30px rgba(22, 34, 28, 0.08);
+  }
+
+  .bento-mood-card.is-hotel-mood:not(.is-mood-open) .hotel-mood-marquee {
+    opacity: 0;
+  }
+
+  .bento-mood-card.is-hotel-mood:not(.is-mood-open) .mono-kicker {
+    color: var(--bordeaux);
+  }
+
+  .bento-mood-card.is-hotel-mood:not(.is-mood-open) .bento-mood-title {
+    color: var(--ink);
+    text-shadow: none;
   }
 
   .bento-mood-head {
