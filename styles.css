@@ -2320,7 +2320,7 @@ textarea {
 }
 
 .leaflet-tile-pane {
-  filter: hue-rotate(-54deg) saturate(44%) brightness(107%) contrast(91%);
+  filter: hue-rotate(-54deg) saturate(36%) brightness(112%) contrast(92%);
 }
 
 .leaflet-control-zoom {
