@@ -18,7 +18,7 @@
   --font-serif: 'Cormorant Garamond', Georgia, serif;
   --font-script: 'Ephesis', 'Cormorant Garamond', cursive;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
-  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
 
   /* Motion */
   --ease-velvet: cubic-bezier(0.22, 1, 0.36, 1);
@@ -1877,6 +1877,10 @@ textarea {
       #E8D8E0 92px);
 }
 
+#view-mappa.is-hearts-mode .status-select-wrap {
+  display: none;
+}
+
 .hearts-special-banner {
   background: var(--bordeaux);
   border-bottom: 1px solid var(--bordeaux-dark);
@@ -2091,11 +2095,50 @@ textarea {
   cursor: pointer;
 }
 
-.status-pills {
+.status-select-wrap {
+  position: relative;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 6px;
-  flex-wrap: wrap;
+  height: 42px;
+  padding: 0 14px 0 16px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--hairline);
+  background: var(--surface-paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 0.25s var(--ease-velvet);
+}
+
+.status-select-wrap:hover {
+  border-color: var(--bordeaux);
+  color: var(--bordeaux);
+}
+
+.status-select-wrap.is-active {
+  background: var(--bordeaux);
+  border-color: var(--bordeaux);
+  color: #FCFBF9;
+}
+
+.status-select-chevron {
+  flex-shrink: 0;
+  opacity: 0.8;
+}
+
+.status-select-native {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  border: none;
 }
 
 .status-pill,
@@ -3666,12 +3709,19 @@ body.has-drawer-open .map-legend {
     grid-template-columns: 1fr;
   }
 
-  .status-pills {
-    width: 100%;
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    scrollbar-width: none;
-    padding-bottom: 2px;
+  .status-select-wrap {
+    flex: 1 1 0;
+    min-width: 0;
+    height: 34px;
+    padding: 0 10px;
+    font-size: 11px;
+    gap: 4px;
+  }
+
+  .status-select-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .status-pills::-webkit-scrollbar,

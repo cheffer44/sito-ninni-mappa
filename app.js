@@ -207,7 +207,9 @@
     mapSearchInput: document.getElementById('map-search-input'),
     mapRadiusSelect: document.getElementById('map-radius-select'),
     searchRadiusLabel: document.getElementById('search-radius-label'),
-    statusPills: document.querySelectorAll('#status-pills .status-pill'),
+    statusSelectWrap: document.getElementById('status-select-wrap'),
+    statusSelectLabel: document.getElementById('status-select-label'),
+    filterStatusSelect: document.getElementById('filter-status-select'),
     categoryPills: document.querySelectorAll('#category-pills .cat-pill'),
     filterCity: document.getElementById('filter-city'),
     filterBudget: document.getElementById('filter-budget'),
@@ -644,9 +646,20 @@
     if (els.filterCity) els.filterCity.value = state.filters.city;
     if (els.filterBudget) els.filterBudget.value = state.filters.budget;
 
-    els.statusPills.forEach((pill) => {
-      pill.classList.toggle('active', pill.dataset.status === state.filters.status);
-    });
+    const statusLabels = {
+      Tutti: 'Tutti',
+      approved: 'Approvati da me',
+      wishlist: 'Lista desideri'
+    };
+    if (els.filterStatusSelect) {
+      els.filterStatusSelect.value = state.filters.status;
+    }
+    if (els.statusSelectLabel) {
+      els.statusSelectLabel.textContent = statusLabels[state.filters.status] || 'Tutti';
+    }
+    if (els.statusSelectWrap) {
+      els.statusSelectWrap.classList.toggle('is-active', state.filters.status !== 'Tutti');
+    }
     const allSelected = state.filters.categories.size === ALL_CATEGORIES.length;
     els.categoryPills.forEach((pill) => {
       const cat = pill.dataset.category;
@@ -1618,13 +1631,13 @@
     els.mapRadiusSelect.addEventListener('change', applyMapSearchWithRadius);
   }
 
-  els.statusPills.forEach((pill) => {
-    pill.addEventListener('click', () => {
-      state.filters.status = pill.dataset.status;
+  if (els.filterStatusSelect) {
+    els.filterStatusSelect.addEventListener('change', (e) => {
+      state.filters.status = e.target.value;
       syncFilterControlsUI();
       renderMapView(true);
     });
-  });
+  }
 
   els.categoryPills.forEach((pill) => {
     pill.addEventListener('click', () => {
