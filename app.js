@@ -802,10 +802,55 @@
   }
 
   // =========================================================
-  // FAVORITES TOGGLE
+  // FAVORITES TOGGLE + TIMBRO A INCHIOSTRO
   // =========================================================
+  function mountInkStamp(hostEl, variantClass) {
+    if (!hostEl) return;
+    hostEl.querySelectorAll('.ink-stamp-seal').forEach((el) => el.remove());
+
+    const stamp = document.createElement('span');
+    stamp.className = `ink-stamp-seal ${variantClass}`;
+    stamp.setAttribute('aria-hidden', 'true');
+    stamp.innerHTML = `
+      <span class="ink-stamp-main">Salvato</span>
+      <span class="ink-stamp-sub">Taccuino</span>
+    `;
+    hostEl.appendChild(stamp);
+    void stamp.offsetWidth;
+    stamp.classList.add('is-stamped');
+
+    setTimeout(() => {
+      stamp.classList.add('is-fading');
+    }, 1150);
+
+    setTimeout(() => {
+      stamp.remove();
+    }, 1520);
+  }
+
+  function showSaveStamp(venueId) {
+    const drawerOpen = Boolean(els.drawer && els.drawer.classList.contains('open') && state.activeVenueId === venueId);
+    if (drawerOpen) {
+      mountInkStamp(els.drawer, 'is-drawer-stamp');
+    } else {
+      const cardBody = document.querySelector(`.venue-card[data-id="${CSS.escape(venueId)}"] .card-body`);
+      if (cardBody) {
+        mountInkStamp(cardBody, 'is-card-stamp');
+      }
+    }
+
+    const savedDockBtn = document.querySelector('.dock-btn[data-nav="salvati"]');
+    if (savedDockBtn) {
+      savedDockBtn.classList.remove('is-stamping');
+      void savedDockBtn.offsetWidth;
+      savedDockBtn.classList.add('is-stamping');
+      setTimeout(() => savedDockBtn.classList.remove('is-stamping'), 480);
+    }
+  }
+
   function toggleSaved(venueId) {
-    if (state.savedIds.has(venueId)) {
+    const wasSaved = state.savedIds.has(venueId);
+    if (wasSaved) {
       state.savedIds.delete(venueId);
     } else {
       state.savedIds.add(venueId);
@@ -819,6 +864,10 @@
     if (state.activeVenueId === venueId && els.drawer.classList.contains('open')) {
       const venue = VENUES.find((v) => v.id === venueId);
       if (venue) renderDrawerContent(venue);
+    }
+
+    if (!wasSaved) {
+      showSaveStamp(venueId);
     }
   }
 
