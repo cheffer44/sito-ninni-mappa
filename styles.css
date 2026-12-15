@@ -1478,11 +1478,11 @@ textarea {
   object-fit: cover;
   display: block;
   transform: scale(1);
-  transition: transform 6.5s ease-out;
+  transition: transform 5.2s ease-out;
 }
 
 .hotel-mood-slide.is-active img {
-  transform: scale(1.022);
+  transform: scale(1.038);
 }
 
 @keyframes hotelMarqueeScroll {
