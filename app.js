@@ -1483,6 +1483,64 @@
     });
   });
 
+  function initHotelMoodMarquee() {
+    const marquee = document.getElementById('hotel-mood-marquee');
+    const track = document.getElementById('hotel-mood-track');
+    if (!marquee || !track) return;
+    const hotels = VENUES.filter((v) => v.category === 'Hotel' && v.images && v.images.length).slice(0, 8);
+    if (!hotels.length) return;
+
+    track.innerHTML =
+      hotels
+        .map(
+          (h, idx) => `
+        <div class="hotel-mood-slide${idx === 0 ? ' is-active' : ''}">
+          <img src="${escapeHtml(h.images[0])}" alt="" loading="lazy" onerror="this.onerror=null;this.src='${FALLBACK_IMAGE}';" />
+        </div>
+      `
+        )
+        .join('') +
+      `<div class="hotel-mood-progress"><span class="hotel-mood-progress-bar" id="hotel-mood-progress-bar"></span></div>`;
+
+    const slides = Array.from(track.querySelectorAll('.hotel-mood-slide'));
+    const bar = document.getElementById('hotel-mood-progress-bar');
+    if (slides.length <= 1) return;
+
+    let activeIdx = 0;
+    let paused = false;
+
+    function restartProgressBar() {
+      if (!bar) return;
+      bar.classList.remove('is-running');
+      void bar.offsetWidth;
+      bar.classList.add('is-running');
+    }
+
+    restartProgressBar();
+
+    const card = marquee.closest('.is-hotel-mood');
+    if (card) {
+      card.addEventListener('mouseenter', () => {
+        paused = true;
+        if (bar) bar.style.animationPlayState = 'paused';
+      });
+      card.addEventListener('mouseleave', () => {
+        paused = false;
+        if (bar) bar.style.animationPlayState = 'running';
+      });
+    }
+
+    setInterval(() => {
+      if (paused || document.hidden) return;
+      slides[activeIdx].classList.remove('is-active');
+      activeIdx = (activeIdx + 1) % slides.length;
+      slides[activeIdx].classList.add('is-active');
+      restartProgressBar();
+    }, 4000);
+  }
+
+  initHotelMoodMarquee();
+
   els.heartsPortalBtn.addEventListener('click', () => {
     state.filters = {
       search: '',
