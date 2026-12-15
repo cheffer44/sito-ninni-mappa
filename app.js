@@ -389,10 +389,10 @@
         if (map) {
           map.invalidateSize({ pan: false });
           if (options.refocusMap) {
-            focusMapOnFiltered(true);
+            focusMapOnFiltered(false);
           }
         }
-      }, 120);
+      }, 150);
     } else if (viewName === 'salvati') {
       renderSavedView();
     }
@@ -1464,13 +1464,18 @@
 
   els.scheduleOpenTripBtn.addEventListener('click', () => {
     const activeTrip = TRAVEL_DIARIES[state.activeTripIndex];
+    const tripIds = activeTrip && activeTrip.steps
+      ? new Set(activeTrip.steps.map((s) => s.venueId))
+      : null;
     state.filters = {
       search: '',
       status: 'Tutti',
       categories: new Set(ALL_CATEGORIES),
-      city: activeTrip ? activeTrip.city : 'Tutte',
+      city: 'Tutte',
       budget: 'Tutti',
       onlyHearts: false,
+      conciergeIds: tripIds,
+      conciergeQuery: activeTrip ? activeTrip.title : '',
       radiusOrigin: null
     };
     switchView('mappa', { refocusMap: true });

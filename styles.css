@@ -765,7 +765,7 @@ textarea {
 .hero-edition-frame {
   position: relative;
   z-index: 2;
-  max-width: 1260px;
+  max-width: 1360px;
   width: 100%;
   border: 1px solid rgba(88, 24, 53, 0.16);
   border-radius: 2px;
