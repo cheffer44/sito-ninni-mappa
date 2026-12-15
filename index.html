@@ -24,7 +24,7 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
     integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
 
-  <link rel="stylesheet" href="styles.css?v=20261215z11" />
+  <link rel="stylesheet" href="styles.css?v=20261215z12" />
 </head>
 
 <body>
@@ -289,7 +289,7 @@
     <!-- 3. SEZIONE SCURA CHIAROSCURO BORDEAUX-VIOLA: "I MIEI LUOGHI DEL CUORE" -->
     <section id="sec-hearts" class="sec-plum scroll-reveal" aria-labelledby="hearts-portal-title">
       <div class="sec-inner">
-        <button type="button" id="hearts-portal-btn" class="hearts-plum-stage">
+        <div id="hearts-portal-btn" class="hearts-plum-stage" role="button" tabindex="0">
           <div class="plum-copy">
             <span class="mono-kicker-light">III · SELEZIONE RISERVATA</span>
             <h2 id="hearts-portal-title" class="plum-title">I miei luoghi <em>del cuore.</em></h2>
@@ -300,11 +300,12 @@
             <span class="plum-cta">Isola sulla Mappa &rarr;</span>
           </div>
           <div class="plum-media">
-            <video id="hearts-portal-video" class="plum-video" autoplay muted playsinline preload="metadata" aria-hidden="true">
+            <video id="hearts-portal-video" class="plum-video" autoplay muted playsinline webkit-playsinline="true"
+              preload="auto" disableRemotePlayback aria-hidden="true">
               <source src="public/videos/luoghi-del-cuore.mp4" type="video/mp4" />
             </video>
           </div>
-        </button>
+        </div>
       </div>
     </section>
 
@@ -780,7 +781,7 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
     integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script src="data.js?v=20261214c"></script>
-  <script src="app.js?v=20261215z11"></script>
+  <script src="app.js?v=20261215z12"></script>
 </body>
 
 </html>

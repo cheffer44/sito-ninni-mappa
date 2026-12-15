@@ -1518,6 +1518,16 @@
     if (!video) return;
     video.muted = true;
     video.defaultMuted = true;
+    video.playsInline = true;
+    video.setAttribute('playsinline', '');
+    video.setAttribute('webkit-playsinline', 'true');
+
+    const tryPlay = () => {
+      if (video.paused) {
+        const p = video.play();
+        if (p && typeof p.catch === 'function') p.catch(() => {});
+      }
+    };
 
     let fadingOut = false;
     video.addEventListener('timeupdate', () => {
@@ -1535,26 +1545,42 @@
     video.addEventListener('ended', () => {
       video.classList.add('is-loop-fading');
       video.currentTime = 0;
-      const playPromise = video.play();
-      if (playPromise && typeof playPromise.catch === 'function') {
-        playPromise.catch(() => {});
-      }
+      tryPlay();
       requestAnimationFrame(() => {
         fadingOut = false;
         video.classList.remove('is-loop-fading');
       });
     });
 
-    const p = video.play();
-    if (p && typeof p.catch === 'function') {
-      p.catch(() => {});
+    video.addEventListener('loadeddata', tryPlay);
+    video.addEventListener('canplay', tryPlay);
+
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) tryPlay();
+          });
+        },
+        { threshold: 0.1 }
+      );
+      io.observe(video);
     }
+
+    // Fallback per iOS in modalità Risparmio Energetico al primo tocco
+    const unlockOnTouch = () => {
+      tryPlay();
+      document.removeEventListener('touchstart', unlockOnTouch);
+    };
+    document.addEventListener('touchstart', unlockOnTouch, { passive: true });
+
+    tryPlay();
   }
 
   initHotelMoodMarquee();
   initHeartsPortalVideo();
 
-  els.heartsPortalBtn.addEventListener('click', () => {
+  const openHeartsPortal = () => {
     state.filters = {
       search: '',
       status: 'Tutti',
@@ -1567,6 +1593,14 @@
       radiusOrigin: null
     };
     switchView('mappa', { refocusMap: true });
+  };
+
+  els.heartsPortalBtn.addEventListener('click', openHeartsPortal);
+  els.heartsPortalBtn.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      openHeartsPortal();
+    }
   });
 
   els.exitHeartsBtn.addEventListener('click', resetAllFilters);

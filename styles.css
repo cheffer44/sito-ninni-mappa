@@ -476,10 +476,13 @@ textarea {
   left: 0;
   right: 0;
   z-index: 50;
-  background: rgba(252, 251, 249, 0.88);
+  padding-top: env(safe-area-inset-top, 0px);
+  background: rgba(252, 251, 249, 0.96);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
   border-bottom: 1px solid var(--hairline);
+  -webkit-transform: translateZ(0);
+  transform: translateZ(0);
   transition: background-color 0.45s var(--ease-velvet), border-color 0.45s ease;
 }
 
@@ -1618,6 +1621,16 @@ textarea {
   display: block;
   opacity: 1;
   transition: opacity 0.55s ease;
+}
+
+.plum-video {
+  pointer-events: none;
+}
+
+.plum-video::-webkit-media-controls,
+.plum-video::-webkit-media-controls-start-playback-button {
+  display: none !important;
+  -webkit-appearance: none;
 }
 
 .plum-video.is-loop-fading {
