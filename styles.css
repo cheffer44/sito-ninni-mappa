@@ -2004,7 +2004,7 @@ textarea {
    VISTA 2: MAPPA MONDIALE & BANNER LUOGHI DEL CUORE
    ========================================================= */
 #view-mappa {
-  padding-top: 88px;
+  padding-top: 81px;
   height: 100vh;
   display: flex;
   flex-direction: column;
@@ -3810,7 +3810,7 @@ body.has-drawer-open .map-legend {
   }
 
   #view-mappa {
-    padding-top: 62px;
+    padding-top: 50px;
     height: auto;
     display: block;
     overflow: visible;
@@ -3818,7 +3818,7 @@ body.has-drawer-open .map-legend {
 
   .filters-bar {
     position: sticky;
-    top: 62px;
+    top: 50px;
     z-index: 40;
   }
 
