@@ -425,6 +425,13 @@
 
   function switchView(viewName, options = {}) {
     state.currentView = viewName;
+    try {
+      sessionStorage.setItem('ludovica_view', viewName);
+      const nextUrl = viewName === 'esplora'
+        ? `${window.location.pathname}${window.location.search}`
+        : `#${viewName}`;
+      window.history.replaceState(null, '', nextUrl);
+    } catch (_) {}
 
     Object.entries(els.views).forEach(([key, section]) => {
       const isTarget = key === viewName;
@@ -907,12 +914,14 @@
   function initMapIfNeeded() {
     if (state.mapInitialized) return;
     map = L.map('map', {
-      zoomControl: true,
+      zoomControl: false,
       scrollWheelZoom: true,
       minZoom: 2,
       maxBounds: [[-80, -180], [82, 180]],
       maxBoundsViscosity: 1.0
     }).setView(WORLD_CENTER, WORLD_ZOOM);
+
+    L.control.zoom({ position: 'bottomright' }).addTo(map);
 
     if (map.attributionControl) {
       map.attributionControl.setPrefix(false);
@@ -2398,6 +2407,9 @@
   els.mobileSwitchBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
       const view = btn.dataset.view;
+      try {
+        sessionStorage.setItem('ludovica_mobile_view', view);
+      } catch (_) {}
       els.splitLayout.setAttribute('data-mobile-view', view);
       els.mobileSwitchBtns.forEach((b) => {
         const active = b === btn;
@@ -2604,6 +2616,25 @@
 
   // Init
   updateSavedCountUI();
+  try {
+    const savedMobileView = sessionStorage.getItem('ludovica_mobile_view');
+    if ((savedMobileView === 'map' || savedMobileView === 'list') && els.splitLayout) {
+      els.splitLayout.setAttribute('data-mobile-view', savedMobileView);
+      els.mobileSwitchBtns.forEach((b) => {
+        const active = b.dataset.view === savedMobileView;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-selected', String(active));
+      });
+    }
+    const hashView = window.location.hash.replace('#', '');
+    const storedView = sessionStorage.getItem('ludovica_view');
+    const initialView = ['esplora', 'mappa', 'salvati'].includes(hashView)
+      ? hashView
+      : (['esplora', 'mappa', 'salvati'].includes(storedView) ? storedView : 'esplora');
+    if (initialView !== 'esplora') {
+      switchView(initialView, { refocusMap: initialView === 'mappa' });
+    }
+  } catch (_) {}
   updateDockIndicator(true);
   if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(() => updateDockIndicator(true));
