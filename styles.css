@@ -2221,7 +2221,7 @@ textarea {
 .filters-bar::before {
   content: '';
   position: absolute;
-  top: -12px;
+  top: 0;
   right: 0;
   width: 47.5%;
   bottom: 0;
@@ -2237,7 +2237,7 @@ textarea {
 .filters-bar::after {
   content: '';
   position: absolute;
-  top: -12px;
+  top: 0;
   left: 0;
   width: 52.5%;
   bottom: -64px;
@@ -2266,6 +2266,13 @@ textarea {
       rgba(0, 0, 0, 0.28) 82%,
       rgba(0, 0, 0, 0.08) 93%,
       transparent 100%);
+}
+
+@media (min-width: 901px) and (max-width: 1180px) {
+  .filters-bar::before,
+  .filters-bar::after {
+    top: -12px;
+  }
 }
 
 .filters-inner {
