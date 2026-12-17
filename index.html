@@ -24,7 +24,7 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
     integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
 
-  <link rel="stylesheet" href="styles.css?v=20261217z24" />
+  <link rel="stylesheet" href="styles.css?v=20261217z30" />
 </head>
 
 <body>
@@ -480,26 +480,28 @@
             </svg>
             <input type="search" id="map-search-input" class="search-input"
               placeholder="Cerca hotel, ristorante, città o meta…" autocomplete="off" />
-            <button type="button" id="near-me-inline-btn" class="search-near-me-inline"
-              title="Mostra i luoghi vicino a te" aria-label="Vicino a me">
-              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9"
-                aria-hidden="true">
-                <path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10Z"></path>
-                <circle cx="12" cy="11" r="2.2"></circle>
-              </svg>
-            </button>
-            <div class="search-radius-wrap" title="Seleziona raggio di ricerca">
-              <span id="search-radius-label" class="search-radius-label hidden"></span>
-              <svg class="search-radius-chevron" viewBox="0 0 24 24" width="14" height="14" fill="none"
-                stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path d="m6 9 6 6 6-6"></path>
-              </svg>
-              <select id="map-radius-select" class="search-radius-native" aria-label="Raggio di ricerca">
-                <option value="2">Entro 2 km</option>
-                <option value="5" selected>Entro 5 km</option>
-                <option value="20">Entro 20 km</option>
-                <option value="100">Entro 100 km</option>
-              </select>
+            <div class="search-trailing-controls">
+              <button type="button" id="near-me-inline-btn" class="search-near-me-inline"
+                title="Mostra i luoghi vicino a te" aria-label="Vicino a me">
+                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"
+                  aria-hidden="true">
+                  <path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10Z"></path>
+                  <circle cx="12" cy="11" r="2.2"></circle>
+                </svg>
+              </button>
+              <div class="search-radius-wrap" title="Seleziona raggio di ricerca">
+                <span id="search-radius-label" class="search-radius-label hidden"></span>
+                <svg class="search-radius-chevron" viewBox="0 0 24 24" width="14" height="14" fill="none"
+                  stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6"></path>
+                </svg>
+                <select id="map-radius-select" class="search-radius-native" aria-label="Raggio di ricerca">
+                  <option value="2">Entro 2 km</option>
+                  <option value="5" selected>Entro 5 km</option>
+                  <option value="20">Entro 20 km</option>
+                  <option value="100">Entro 100 km</option>
+                </select>
+              </div>
             </div>
           </div>
 
@@ -785,7 +787,7 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
     integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script src="data.js?v=20261217a"></script>
-  <script src="app.js?v=20261217y"></script>
+  <script src="app.js?v=20261217z3"></script>
 </body>
 
 </html>

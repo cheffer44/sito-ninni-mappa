@@ -271,6 +271,7 @@
 
   let map = null;
   let markersLayer = null;
+  let userLocationMarker = null;
   const markersById = new Map();
 
   // Helpers
@@ -719,10 +720,16 @@
     const catClass = CATEGORY_PIN_CLASSES[venue.category] || 'pin-cat-hotel';
     return L.divIcon({
       className: 'ludovica-pin',
-      html: `<div class="pin-approved ${catClass}${isActive ? ' active' : ''}" title="${escapeHtml(venue.name)} · ${escapeHtml(venue.category)}"></div>`,
-      iconSize: [28, 28],
-      iconAnchor: [14, 28],
-      popupAnchor: [0, -28]
+      html: `<div class="pin-approved ${catClass}${isActive ? ' active' : ''}" title="${escapeHtml(venue.name)} · ${escapeHtml(venue.category)}">
+        <svg class="pin-svg" viewBox="0 0 28 36" width="26" height="34" aria-hidden="true">
+          <path class="pin-outer-rim" d="M14 1.5C7.1 1.5 1.5 7.1 1.5 14c0 8.6 10.6 18.8 12 20.1a.75.75 0 0 0 1 0c1.4-1.3 12-11.5 12-20.1 0-6.9-5.6-12.5-12.5-12.5Z"/>
+          <path class="pin-body" d="M14 3C7.9 3 3 7.9 3 14c0 7.6 9.3 16.6 11 18.2 1.7-1.6 11-10.6 11-18.2 0-6.1-4.9-11-11-11Z"/>
+          <circle class="pin-core" cx="14" cy="13.5" r="3.4"/>
+        </svg>
+      </div>`,
+      iconSize: [26, 34],
+      iconAnchor: [13, 33],
+      popupAnchor: [0, -32]
     });
   }
 
@@ -946,12 +953,39 @@
         </div>
       `;
 
+      marker.bindTooltip(escapeHtml(v.name), {
+        direction: 'top',
+        offset: [0, -30],
+        className: 'ludovica-pin-tooltip'
+      });
       marker.bindPopup(popupHtml);
       marker.on('click', () => highlightVenueCard(v.id, false));
       marker.addTo(markersLayer);
       markersById.set(v.id, { marker, venue: v });
       bounds.push([v.lat, v.lng]);
     });
+
+    if (userLocationMarker) {
+      map.removeLayer(userLocationMarker);
+      userLocationMarker = null;
+    }
+    if (state.filters.radiusOrigin && state.filters.radiusOrigin.isNearMe) {
+      const userLatLng = [state.filters.radiusOrigin.lat, state.filters.radiusOrigin.lng];
+      userLocationMarker = L.marker(
+        userLatLng,
+        {
+          interactive: false,
+          zIndexOffset: 1000,
+          icon: L.divIcon({
+            className: 'user-location-pin-wrap',
+            html: '<div class="user-location-pin" aria-label="La tua posizione"></div>',
+            iconSize: [22, 22],
+            iconAnchor: [11, 11]
+          })
+        }
+      ).addTo(map);
+      bounds.push(userLatLng);
+    }
 
     if (refocusMap && bounds.length > 0) {
       focusMapBounds(bounds, true);
@@ -973,7 +1007,12 @@
         map.setView(bounds[0], 13, { animate: false });
       }
     } else {
-      const maxZoom = state.filters.radiusOrigin ? 9 : 13;
+      const maxZoom =
+        state.filters.radiusOrigin && state.filters.radiusOrigin.isNearMe
+          ? 14
+          : state.filters.radiusOrigin
+          ? 9
+          : 13;
       if (animate) {
         map.flyToBounds(bounds, { padding: [48, 48], maxZoom, duration: 0.9 });
       } else {
