@@ -606,19 +606,13 @@
       () => {
         if (!window.matchMedia('(max-width: 900px)').matches) return;
         updateTripsEdgeMask();
-        const bestIdx = getBestTripIdxFromScroll();
-        els.tripsScroller.querySelectorAll('.trip-tab').forEach((tab, i) => {
-          const active = i === bestIdx;
-          tab.classList.toggle('active', active);
-          tab.setAttribute('aria-selected', String(active));
-        });
         clearTimeout(tripScrollTimer);
         tripScrollTimer = setTimeout(() => {
           const settledIdx = getBestTripIdxFromScroll();
           if (settledIdx !== state.activeTripIndex) {
             renderActiveTrip(settledIdx, { fromScroll: true });
           }
-        }, 70);
+        }, 90);
       },
       { passive: true }
     );
