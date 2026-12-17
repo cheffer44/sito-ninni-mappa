@@ -532,9 +532,10 @@
       let targetHeroOp = 1;
       if (heroFrame) {
         const rect = heroFrame.getBoundingClientRect();
-        if (rect.top < 0 && rect.bottom > 0) {
-          const exitT = Math.min(1, Math.abs(rect.top) / (vh * 0.85));
-          targetHeroY = -(exitT * 58);
+        const startExit = -(vh * 0.12);
+        if (rect.top < startExit && rect.bottom > 0) {
+          const exitT = Math.min(1, Math.abs(rect.top - startExit) / (vh * 0.75));
+          targetHeroY = -(exitT * 62);
           targetHeroOp = 1 - exitT * 0.45;
         }
       }
@@ -552,16 +553,18 @@
         const r = item.sec.getBoundingClientRect();
         let targetY = 0;
         let targetOp = 1;
+        const enterStart = vh * 0.8;
+        const enterEnd = vh * 0.18;
 
-        if (r.top > vh) {
-          targetY = 110;
+        if (r.top > enterStart) {
+          targetY = 120;
           targetOp = 0;
-        } else if (r.top > vh * 0.22) {
-          const t = 1 - (r.top - vh * 0.22) / (vh * 0.78);
+        } else if (r.top > enterEnd) {
+          const t = 1 - (r.top - enterEnd) / (enterStart - enterEnd);
           const clamped = Math.max(0, Math.min(1, t));
           const eased = 1 - Math.pow(1 - clamped, 2.6);
-          targetY = (1 - eased) * 110;
-          targetOp = Math.min(1, clamped * 1.35);
+          targetY = (1 - eased) * 120;
+          targetOp = Math.min(1, clamped * 1.4);
         } else if (r.bottom < vh * 0.35 && r.bottom > 0) {
           const exitT = Math.max(0, Math.min(1, 1 - r.bottom / (vh * 0.35)));
           targetY = -(exitT * 46);
@@ -709,8 +712,12 @@
       maxBoundsViscosity: 1.0
     }).setView(WORLD_CENTER, WORLD_ZOOM);
 
+    if (map.attributionControl) {
+      map.attributionControl.setPrefix(false);
+    }
+
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      attribution: '&copy; OpenStreetMap contributors',
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>',
       maxZoom: 19,
       noWrap: true
     }).addTo(map);
@@ -774,7 +781,7 @@
     }
     els.mapSearchInput.value = state.filters.search;
     if (els.mapRadiusSelect && !state.filters.radiusOrigin) {
-      els.mapRadiusSelect.value = 'city';
+      els.mapRadiusSelect.value = '5';
     }
     if (els.searchRadiusLabel) {
       const km = state.filters.radiusOrigin ? state.filters.radiusOrigin.km : 0;
