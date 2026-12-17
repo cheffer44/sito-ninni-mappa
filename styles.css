@@ -1233,11 +1233,17 @@ textarea {
   align-items: stretch;
   gap: 12px;
   overflow-x: auto;
-  padding-bottom: 4px;
-  margin-bottom: 22px;
-  scroll-snap-type: x mandatory;
+  padding-top: 6px;
+  padding-bottom: 22px;
+  margin-bottom: 4px;
+  scroll-snap-type: none;
   scrollbar-width: none;
   -ms-overflow-style: none;
+}
+
+.trips-scroller.is-dragging {
+  cursor: grabbing;
+  user-select: none;
 }
 
 .trips-scroller::-webkit-scrollbar {
@@ -4318,9 +4324,9 @@ body.has-drawer-open .map-legend {
     width: 100vw;
     margin-left: calc(50% - 50vw);
     margin-right: calc(50% - 50vw);
-    padding: 0 16px 4px;
+    padding: 6px 16px 22px;
     scroll-padding-inline: 16px;
-    scroll-snap-type: x mandatory;
+    scroll-snap-type: x proximity;
     -webkit-overflow-scrolling: touch;
     -webkit-mask-image: linear-gradient(
       90deg,
@@ -4386,8 +4392,7 @@ body.has-drawer-open .map-legend {
 
   .trip-tab {
     scroll-snap-align: center;
-    scroll-snap-stop: always;
-    min-width: 152px;
+    min-width: 0;
     max-width: 184px;
     padding: 13px 16px;
     border-radius: 2px;

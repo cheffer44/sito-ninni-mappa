@@ -459,10 +459,19 @@
 
   function centerActiveTripTab(index, smooth = true) {
     if (!els.tripsScroller) return;
-    if (!window.matchMedia('(max-width: 900px)').matches) return;
-    const tabs = els.tripsScroller.querySelectorAll('.trip-tab');
     const activeTab = els.tripsScroller.querySelector(`.trip-tab[data-trip-idx="${index}"]`);
     if (!activeTab) return;
+    if (!window.matchMedia('(max-width: 900px)').matches) {
+      if (els.tripsScroller.scrollWidth > els.tripsScroller.clientWidth) {
+        activeTab.scrollIntoView({
+          behavior: smooth ? 'smooth' : 'auto',
+          inline: 'nearest',
+          block: 'nearest'
+        });
+      }
+      return;
+    }
+    const tabs = els.tripsScroller.querySelectorAll('.trip-tab');
     const maxScroll = Math.max(0, els.tripsScroller.scrollWidth - els.tripsScroller.clientWidth);
     let targetLeft;
     if (index === 0) {
@@ -573,7 +582,52 @@
     `
     ).join('');
 
+    let isDraggingTrips = false;
+    let dragStartX = 0;
+    let dragStartScrollLeft = 0;
+    let didDragTrips = false;
+
+    els.tripsScroller.addEventListener('mousedown', (e) => {
+      if (window.matchMedia('(max-width: 900px)').matches) return;
+      if (els.tripsScroller.scrollWidth <= els.tripsScroller.clientWidth) return;
+      isDraggingTrips = true;
+      didDragTrips = false;
+      dragStartX = e.pageX;
+      dragStartScrollLeft = els.tripsScroller.scrollLeft;
+      els.tripsScroller.classList.add('is-dragging');
+    });
+
+    window.addEventListener('mousemove', (e) => {
+      if (!isDraggingTrips) return;
+      const dx = e.pageX - dragStartX;
+      if (Math.abs(dx) > 4) didDragTrips = true;
+      els.tripsScroller.scrollLeft = dragStartScrollLeft - dx;
+    });
+
+    window.addEventListener('mouseup', () => {
+      if (!isDraggingTrips) return;
+      isDraggingTrips = false;
+      els.tripsScroller.classList.remove('is-dragging');
+      setTimeout(() => {
+        didDragTrips = false;
+      }, 0);
+    });
+
+    els.tripsScroller.addEventListener(
+      'wheel',
+      (e) => {
+        if (window.matchMedia('(max-width: 900px)').matches) return;
+        if (els.tripsScroller.scrollWidth <= els.tripsScroller.clientWidth) return;
+        if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+          e.preventDefault();
+          els.tripsScroller.scrollLeft += e.deltaY;
+        }
+      },
+      { passive: false }
+    );
+
     els.tripsScroller.addEventListener('click', (e) => {
+      if (didDragTrips) return;
       const tab = e.target.closest('[data-trip-idx]');
       if (!tab) return;
       renderActiveTrip(Number(tab.dataset.tripIdx));
