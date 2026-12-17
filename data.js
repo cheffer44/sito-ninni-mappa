@@ -254,28 +254,28 @@ const VENUES = [
     bookingOrHours: "Tutti i giorni 08:00–17:30 · Solo walk-in."
   },
 
-  // 9. ST. MORITZ - Esperienze (Approved, Heart)
+  // 9. ST. MORITZ - Caffè & Pasticcerie (Approved, Heart)
   {
-    id: "stmoritz-muottas-esperienza",
-    name: "Bagni Termali & Rifugio Alpino",
+    id: "stmoritz-dorf-pasticceria",
+    name: "Pasticceria Engadina Dorf",
     city: "St. Moritz",
-    neighborhood: "Suvretta",
-    category: "Esperienze",
+    neighborhood: "Dorf",
+    category: "Caffè & Pasticcerie",
     status: "approved",
     isHeart: true,
     isNew: false,
-    budget: "€€€€",
-    lat: 46.4892,
-    lng: 9.8147,
+    budget: "€€",
+    lat: 46.4974,
+    lng: 9.8392,
     images: [
-      "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1000&q=80",
+      "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1000&q=80",
       "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1000&q=80"
     ],
     story:
-      "Metà delle persone in terrazza non ha mai messo gli sci ai piedi, e onestamente è proprio questo il bello. Passare dalla piscina calda esterna con la neve intorno a un calice davanti al camino ti rimette al mondo.",
-    highlight: "L'ingresso pomeridiano alle vasche panoramiche al tramonto seguito da rösti croccante al tartufo.",
-    address: "Via Chasellas 14, Suvretta · St. Moritz",
-    bookingOrHours: "Day Spa e terrazza su prenotazione con almeno 2 settimane di anticipo."
+      "Alle nove del mattino, prima che aprano le piste, qui profuma già di burro e noci caramellate. I tavolini in legno chiaro vicino alla finestra sono il posto più caldo di tutta l'Engadina.",
+    highlight: "La fetta di torta alle noci ancora tiepida con una tazza di cioccolata densa.",
+    address: "Via Maistra 29, Dorf · St. Moritz",
+    bookingOrHours: "Aperto tutti i giorni 07:30 – 18:30 · Senza prenotazione."
   },
 
   // 10. ST. MORITZ - Hotel (Wishlist)
@@ -350,28 +350,28 @@ const VENUES = [
     bookingOrHours: "Aperto tutti i giorni dalle 07:30 · Nessuna prenotazione."
   },
 
-  // 13. COSTIERA AMALFITANA - Esperienze (Approved)
+  // 13. COSTIERA AMALFITANA - Caffè & Pasticcerie (Approved)
   {
-    id: "costiera-positano-gozzo",
-    name: "Tramonto in Gozzo verso Li Galli",
+    id: "costiera-positano-terrazza",
+    name: "Terrazza Limoni Positano",
     city: "Costiera Amalfitana",
     neighborhood: "Positano",
-    category: "Esperienze",
+    category: "Caffè & Pasticcerie",
     status: "approved",
     isHeart: false,
     isNew: true,
-    budget: "€€€€",
+    budget: "€€",
     lat: 40.6281,
     lng: 14.485,
     images: [
-      "https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=1000&q=80",
+      "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1000&q=80",
       "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=80"
     ],
     story:
-      "Partire dal molo di Positano alle cinque del pomeriggio quando le spiagge si svuotano è la mia definizione di lusso estivo. Silenzio totale davanti agli isolotti di Li Galli e solo il rumore dell'acqua sullo scafo in legno.",
-    highlight: "Il bagno al largo alle 18:30 con un calice di vino bianco ghiacciato e pesche gialle.",
-    address: "Spiaggia Grande, Molo Privato · Positano",
-    bookingOrHours: "Da maggio a settembre · Prenota lo skipper con qualche giorno di anticipo."
+      "Arrivare alle nove del mattino sotto il pergolato di limoni, quando il paese è ancora silenzioso e il mare è piatto come olio, è il momento più bello della giornata in Costiera.",
+    highlight: "La sfogliatella calda appena sfornata con spremuta fresca di limoni di Sorrento.",
+    address: "Via dei Mulini 18 · Positano",
+    bookingOrHours: "Aperto da aprile a ottobre · 07:30 – 13:00."
   },
 
   // 14. COSTIERA AMALFITANA - Hotel (Wishlist)

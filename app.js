@@ -12,8 +12,7 @@
     'Ristoranti',
     'Cocktail Bar',
     'Caffè & Pasticcerie',
-    'Per la casa',
-    'Esperienze'
+    'Per la casa'
   ];
 
   const CATEGORY_PIN_CLASSES = {
@@ -21,8 +20,7 @@
     'Hotel': 'pin-cat-hotel',
     'Cocktail Bar': 'pin-cat-cocktail',
     'Caffè & Pasticcerie': 'pin-cat-caffe',
-    'Per la casa': 'pin-cat-arredamento',
-    'Esperienze': 'pin-cat-esperienze'
+    'Per la casa': 'pin-cat-arredamento'
   };
 
   const FALLBACK_IMAGE =
@@ -81,12 +79,12 @@
           img: 'https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1200&q=85'
         },
         {
-          venueId: 'stmoritz-muottas-esperienza',
-          time: '17:30 · TRAMONTO · SPA',
-          name: 'Bagni Termali & Rifugio Alpino',
-          note: 'Vasche calde all’aperto tra la neve e rösti al tartufo',
-          gps: '46.4892° N · 9.8147° E — SUVRETTA',
-          img: 'https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1200&q=85'
+          venueId: 'stmoritz-dorf-pasticceria',
+          time: '09:30 · COLAZIONE · PASTICCERIA',
+          name: 'Pasticceria Engadina Dorf',
+          note: 'Torta alle noci ancora tiepida e cioccolata densa vista neve',
+          gps: '46.4974° N · 9.8392° E — DORF',
+          img: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1200&q=85'
         }
       ]
     },
@@ -104,12 +102,12 @@
           img: 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1200&q=85'
         },
         {
-          venueId: 'costiera-positano-gozzo',
-          time: '17:00 · MARE · ESPERIENZA',
-          name: 'Tramonto in Gozzo verso Li Galli',
-          note: 'Bagno al largo davanti agli isolotti con vino bianco ghiacciato',
+          venueId: 'costiera-positano-terrazza',
+          time: '09:00 · COLAZIONE · CAFFÈ',
+          name: 'Terrazza Limoni Positano',
+          note: 'Sfogliatella calda, spremuta di limoni e vista sul mare calmo',
           gps: '40.6281° N · 14.4850° E — POSITANO',
-          img: 'https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=1200&q=85'
+          img: 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1200&q=85'
         }
       ]
     },
@@ -653,6 +651,7 @@
     const q = query.trim().toLowerCase();
     const matches = q
       ? VENUES.filter((v) =>
+          v.category !== 'Esperienze' &&
           [v.name, v.city, v.neighborhood, v.category].join(' ').toLowerCase().includes(q)
         ).slice(0, 6)
       : VENUES.filter((v) => v.category === 'Hotel' || v.isHeart).slice(0, 6);
@@ -1433,8 +1432,7 @@
       Ristoranti: ['cena', 'pranzo', 'ristorante', 'ristoranti', 'osteria', 'trattoria', 'bistrot', 'tavola', 'mangiare', 'romantica', 'intima', 'luce', 'candele', 'pesce', 'ostriche', 'tartufo', 'vino', 'cucina'],
       'Cocktail Bar': ['cocktail', 'drink', 'aperitivo', 'bar', 'sera', 'notte', 'martini', 'negroni', 'whisky', 'vinili', 'jazz', 'musica'],
       'Caffè & Pasticcerie': ['colazione', 'caffe', 'cappuccino', 'brioche', 'croissant', 'pasticceria', 'pasticcerie', 'te', 'matcha', 'torta', 'fika', 'mattina', 'dolce'],
-      'Per la casa': ['shopping', 'arredamento', 'casa', 'design', 'negozio', 'negozi', 'oggetti', 'ceramiche', 'tappeti', 'lampade', 'candele', 'lino', 'regalo', 'galleria'],
-      Esperienze: ['esperienza', 'esperienze', 'barca', 'vela', 'museo', 'arte', 'neve', 'sci', 'falesie', 'passeggiata', 'tramonto', 'vista', 'mare', 'escursione']
+      'Per la casa': ['shopping', 'arredamento', 'casa', 'design', 'negozio', 'negozi', 'oggetti', 'ceramiche', 'tappeti', 'lampade', 'candele', 'lino', 'regalo', 'galleria']
     };
 
     const wantsWishlist =
@@ -1456,7 +1454,7 @@
       }
     });
 
-    const scored = VENUES.map((v) => {
+    const scored = VENUES.filter((v) => v.category !== 'Esperienze').map((v) => {
       let score = 0;
       const vCity = normalizeConciergeText(v.city);
       const vNeigh = normalizeConciergeText(v.neighborhood);
