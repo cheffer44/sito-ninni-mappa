@@ -351,7 +351,23 @@
   // =========================================================
   let lastScrollY = window.scrollY || 0;
 
+  const secHeartsEl = document.getElementById('sec-hearts');
+
+  function updateDockBackgroundTheme() {
+    if (!els.floatingDock) return;
+    if (state.currentView !== 'esplora' || !secHeartsEl) {
+      els.floatingDock.classList.remove('is-over-plum');
+      return;
+    }
+    const dockRect = els.floatingDock.getBoundingClientRect();
+    const dockMidY = dockRect.top + dockRect.height / 2;
+    const plumRect = secHeartsEl.getBoundingClientRect();
+    const isOverPlum = plumRect.top <= dockMidY && plumRect.bottom >= dockMidY;
+    els.floatingDock.classList.toggle('is-over-plum', isOverPlum);
+  }
+
   function updateTopbarState() {
+    updateDockBackgroundTheme();
     if (!els.mainHeader) return;
     const currentY = Math.max(0, window.scrollY || 0);
     const isExplore = state.currentView === 'esplora';
