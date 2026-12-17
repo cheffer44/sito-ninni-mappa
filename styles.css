@@ -2645,12 +2645,12 @@ textarea {
 .cat-pill.active {
   background: linear-gradient(
     135deg,
-    rgba(226, 138, 166, 0.58) 0%,
-    rgba(235, 162, 186, 0.42) 52%,
-    rgba(222, 132, 160, 0.52) 100%
+    rgba(244, 178, 200, 0.62) 0%,
+    rgba(249, 196, 214, 0.48) 52%,
+    rgba(244, 178, 200, 0.56) 100%
   );
-  backdrop-filter: blur(24px) saturate(145%) brightness(1.0);
-  -webkit-backdrop-filter: blur(24px) saturate(145%) brightness(1.0);
+  backdrop-filter: blur(24px) saturate(140%) brightness(1.04);
+  -webkit-backdrop-filter: blur(24px) saturate(140%) brightness(1.04);
   color: var(--bordeaux);
   box-shadow: none;
 }
@@ -4618,6 +4618,37 @@ body.has-drawer-open .map-legend {
     display: block;
     margin-bottom: -48px;
     padding: 4px 0;
+  }
+
+  .floating-categories-bar::before,
+  .floating-categories-bar::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 22px;
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  .floating-categories-bar::before {
+    left: 0;
+    background: linear-gradient(
+      90deg,
+      rgba(252, 251, 249, 0.92) 0%,
+      rgba(252, 251, 249, 0.45) 55%,
+      rgba(252, 251, 249, 0) 100%
+    );
+  }
+
+  .floating-categories-bar::after {
+    right: 0;
+    background: linear-gradient(
+      270deg,
+      rgba(252, 251, 249, 0.92) 0%,
+      rgba(252, 251, 249, 0.45) 55%,
+      rgba(252, 251, 249, 0) 100%
+    );
   }
 
   .category-pills {
