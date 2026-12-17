@@ -207,6 +207,8 @@
     mapSearchInput: document.getElementById('map-search-input'),
     mapRadiusSelect: document.getElementById('map-radius-select'),
     searchRadiusLabel: document.getElementById('search-radius-label'),
+    nearMeBtn: document.getElementById('near-me-btn'),
+    nearMeInlineBtn: document.getElementById('near-me-inline-btn'),
     statusSelectWrap: document.getElementById('status-select-wrap'),
     statusSelectLabel: document.getElementById('status-select-label'),
     filterStatusSelect: document.getElementById('filter-status-select'),
@@ -259,7 +261,8 @@
     exitConciergeBtn: document.getElementById('exit-concierge-btn'),
 
     // PWA Modal
-    saveHomeBtn: document.getElementById('save-home-btn'),
+    footerPwaBtn: document.getElementById('footer-pwa-btn'),
+    savedPwaBtn: document.getElementById('saved-pwa-btn'),
     pwaModal: document.getElementById('pwa-modal'),
     pwaBackdrop: document.getElementById('pwa-backdrop'),
     pwaCloseBtn: document.getElementById('pwa-close-btn'),
@@ -829,6 +832,10 @@
     if (els.statusSelectWrap) {
       els.statusSelectWrap.classList.toggle('is-active', state.filters.status !== 'Tutti');
     }
+    const isNearMe = Boolean(state.filters.radiusOrigin && state.filters.radiusOrigin.isNearMe);
+    [els.nearMeBtn, els.nearMeInlineBtn].forEach((btn) => {
+      if (btn) btn.classList.toggle('is-active', isNearMe);
+    });
     const allSelected = state.filters.categories.size === ALL_CATEGORIES.length;
     els.categoryPills.forEach((pill) => {
       const cat = pill.dataset.category;
@@ -1888,12 +1895,18 @@
   function applyMapSearchWithRadius() {
     const query = els.mapSearchInput.value;
     state.filters.search = query;
-    const val = els.mapRadiusSelect ? els.mapRadiusSelect.value : 'city';
+    const val = els.mapRadiusSelect ? els.mapRadiusSelect.value : '5';
     const km = val === 'wide' ? WIDE_RADIUS_KM : Number(val);
     if (km > 0) {
-      const origin = findDestinationCenter(query);
-      if (origin) origin.km = km;
-      state.filters.radiusOrigin = origin;
+      if (query.trim()) {
+        const origin = findDestinationCenter(query);
+        if (origin) origin.km = km;
+        state.filters.radiusOrigin = origin;
+      } else if (state.filters.radiusOrigin && state.filters.radiusOrigin.isNearMe) {
+        state.filters.radiusOrigin.km = km;
+      } else {
+        state.filters.radiusOrigin = null;
+      }
     } else {
       state.filters.radiusOrigin = null;
     }
@@ -1901,8 +1914,59 @@
       els.searchRadiusLabel.textContent = km > 0 ? `${km} km` : '';
       els.searchRadiusLabel.classList.toggle('hidden', !(km > 0));
     }
+    syncFilterControlsUI();
     renderMapView(true);
   }
+
+  function toggleNearMeFilter() {
+    if (state.filters.radiusOrigin && state.filters.radiusOrigin.isNearMe) {
+      state.filters.radiusOrigin = null;
+      syncFilterControlsUI();
+      renderMapView(true);
+      return;
+    }
+    if (!navigator.geolocation) {
+      window.alert('La geolocalizzazione non è supportata su questo browser.');
+      return;
+    }
+    [els.nearMeBtn, els.nearMeInlineBtn].forEach((btn) => {
+      if (btn) btn.classList.add('is-loading');
+    });
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        [els.nearMeBtn, els.nearMeInlineBtn].forEach((btn) => {
+          if (btn) btn.classList.remove('is-loading');
+        });
+        const km = Number(els.mapRadiusSelect ? els.mapRadiusSelect.value : 5) || 5;
+        state.filters.search = '';
+        state.filters.radiusOrigin = {
+          lat: pos.coords.latitude,
+          lng: pos.coords.longitude,
+          km,
+          label: 'Vicino a me',
+          isNearMe: true
+        };
+        syncFilterControlsUI();
+        renderMapView(true);
+        if (map && getFilteredVenues().length === 0) {
+          map.setView([pos.coords.latitude, pos.coords.longitude], km <= 5 ? 13 : km <= 20 ? 11 : 9, {
+            animate: true
+          });
+        }
+      },
+      () => {
+        [els.nearMeBtn, els.nearMeInlineBtn].forEach((btn) => {
+          if (btn) btn.classList.remove('is-loading');
+        });
+        window.alert('Per usare «Vicino a me», consenti l’accesso alla posizione nelle impostazioni del browser.');
+      },
+      { enableHighAccuracy: false, timeout: 10000, maximumAge: 120000 }
+    );
+  }
+
+  [els.nearMeBtn, els.nearMeInlineBtn].forEach((btn) => {
+    if (btn) btn.addEventListener('click', toggleNearMeFilter);
+  });
 
   els.mapSearchInput.addEventListener('input', applyMapSearchWithRadius);
   if (els.mapRadiusSelect) {
@@ -2008,7 +2072,9 @@
   if (els.drawerBackBtn) els.drawerBackBtn.addEventListener('click', closeDrawer);
   els.drawerBackdrop.addEventListener('click', closeDrawer);
 
-  els.saveHomeBtn.addEventListener('click', openPwaModal);
+  [els.footerPwaBtn, els.savedPwaBtn].forEach((btn) => {
+    if (btn) btn.addEventListener('click', openPwaModal);
+  });
   els.pwaCloseBtn.addEventListener('click', closePwaModal);
   els.pwaOkBtn.addEventListener('click', closePwaModal);
   els.pwaBackdrop.addEventListener('click', closePwaModal);

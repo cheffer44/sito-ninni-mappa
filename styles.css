@@ -2250,18 +2250,31 @@ textarea {
   height: 42px;
   padding: 0 14px;
   border-radius: var(--radius-pill);
-  border: 1px dashed rgba(88, 24, 53, 0.3);
-  background: var(--bg-linen);
+  border: 1px solid var(--hairline);
+  background: var(--surface-paper);
   font-family: var(--font-sans);
   font-size: 12.5px;
   font-weight: 600;
-  color: var(--ink-muted);
+  color: var(--ink);
   white-space: nowrap;
+  cursor: pointer;
+  transition: all 0.25s var(--ease-velvet);
 }
 
-.near-me-pill.is-inactive {
-  opacity: 0.65;
-  cursor: default;
+.near-me-pill:hover {
+  border-color: var(--bordeaux);
+  color: var(--bordeaux);
+}
+
+.near-me-pill.is-active {
+  background: var(--bordeaux);
+  border-color: var(--bordeaux);
+  color: #FCFBF9;
+}
+
+.near-me-pill.is-loading {
+  opacity: 0.7;
+  cursor: wait;
 }
 
 .map-concierge-pill {
@@ -4163,10 +4176,22 @@ body.has-drawer-open .map-legend {
     height: 26px;
     padding: 0;
     border: none;
+    border-radius: 50%;
     background: transparent;
-    color: var(--ink-muted);
-    opacity: 0.52;
-    cursor: default;
+    color: var(--bordeaux);
+    opacity: 0.85;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .search-near-me-inline.is-active {
+    background: var(--bordeaux);
+    color: #FCFBF9;
+    opacity: 1;
+  }
+
+  .search-near-me-inline.is-loading {
+    opacity: 0.45;
   }
 
   .search-radius-wrap {
@@ -4643,6 +4668,67 @@ body.has-drawer-open .map-legend {
 
   .lightbox-next {
     right: 10px;
+  }
+}
+
+.footer-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.footer-privacy-note {
+  margin: 12px 0 0;
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  opacity: 0.78;
+}
+
+.pwa-saved-invite {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+  padding: 16px 20px;
+  background: var(--surface-paper);
+  border: 1px solid rgba(88, 24, 53, 0.16);
+  border-radius: 12px;
+}
+
+.pwa-saved-text p {
+  margin: 4px 0 0;
+  font-size: 13.5px;
+  color: var(--ink-muted);
+}
+
+.pwa-saved-btn {
+  border: 1px solid var(--bordeaux);
+  background: var(--peony-whisper);
+  color: var(--bordeaux);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.pwa-saved-btn:hover {
+  background: var(--bordeaux);
+  color: #FCFBF9;
+}
+
+@media (display-mode: standalone) {
+  .pwa-saved-invite,
+  #footer-pwa-btn {
+    display: none;
   }
 }
 

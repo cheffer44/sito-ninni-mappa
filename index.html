@@ -24,7 +24,7 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
     integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
 
-  <link rel="stylesheet" href="styles.css?v=20261217z23" />
+  <link rel="stylesheet" href="styles.css?v=20261217z24" />
 </head>
 
 <body>
@@ -79,10 +79,6 @@
         <span class="brand-logo">LUDOVICA</span>
         <span class="brand-subtitle">La mia mappa di Hotel, Ristoranti e indirizzi scelti per voi</span>
       </a>
-
-      <div class="header-right">
-        <button type="button" id="save-home-btn" class="header-mono-btn">Salva su Home</button>
-      </div>
     </div>
   </header>
 
@@ -442,7 +438,11 @@
           </div>
         </div>
         <p class="mono-kicker">LUDOVICA · ARCHIVIO PERSONALE</p>
-        <button type="button" id="replay-invitation-btn" class="replay-invite-btn">Rivedi invito</button>
+        <div class="footer-actions">
+          <button type="button" id="replay-invitation-btn" class="replay-invite-btn">Rivedi invito</button>
+          <button type="button" id="footer-pwa-btn" class="replay-invite-btn">Salva come Web App</button>
+        </div>
+        <p class="footer-privacy-note">La posizione è usata solo localmente al clic su «Vicino a me» e non viene salvata.</p>
       </div>
     </footer>
   </main>
@@ -480,8 +480,8 @@
             </svg>
             <input type="search" id="map-search-input" class="search-input"
               placeholder="Cerca hotel, ristorante, città o meta…" autocomplete="off" />
-            <button type="button" class="search-near-me-inline" disabled aria-disabled="true"
-              title="Localizzazione in arrivo prossimamente" aria-label="Vicino a me">
+            <button type="button" id="near-me-inline-btn" class="search-near-me-inline"
+              title="Mostra i luoghi vicino a te" aria-label="Vicino a me">
               <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9"
                 aria-hidden="true">
                 <path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10Z"></path>
@@ -504,8 +504,7 @@
           </div>
 
           <div class="filters-quick-row">
-            <button type="button" id="near-me-btn" class="near-me-pill is-inactive" disabled aria-disabled="true"
-              title="Localizzazione in arrivo prossimamente">
+            <button type="button" id="near-me-btn" class="near-me-pill" title="Mostra i luoghi vicino a te">
               <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.9"
                 aria-hidden="true">
                 <path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10Z"></path>
@@ -609,6 +608,14 @@
           <p class="mono-kicker">IL TUO TACCUINO</p>
           <h2 class="sec-title">I tuoi <em>salvati.</em></h2>
         </div>
+      </div>
+
+      <div class="pwa-saved-invite">
+        <div class="pwa-saved-text">
+          <span class="mono-kicker">SEMPRE CON TE</span>
+          <p>Aggiungi Ludovica alla schermata Home per consultare i tuoi indirizzi come una web app.</p>
+        </div>
+        <button type="button" id="saved-pwa-btn" class="pwa-saved-btn">Salva su Home</button>
       </div>
 
       <div id="saved-grid" class="saved-grid">
@@ -778,7 +785,7 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
     integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script src="data.js?v=20261217a"></script>
-  <script src="app.js?v=20261217x"></script>
+  <script src="app.js?v=20261217y"></script>
 </body>
 
 </html>
