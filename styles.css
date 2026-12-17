@@ -709,9 +709,9 @@ textarea {
 }
 
 .dock-count.is-promo-dot {
-  background: var(--peony-soft);
-  border: 1px solid rgba(88, 24, 53, 0.42);
-  color: var(--bordeaux);
+  background: #DF8FA3;
+  border: none;
+  color: #FCFBF9;
   font-weight: 700;
 }
 
@@ -1190,7 +1190,8 @@ textarea {
 
 #moods-title em,
 #schedule-title em,
-#sec-categories .sec-title em {
+#sec-categories .sec-title em,
+#view-salvati .sec-title em {
   color: #C86B82;
 }
 
@@ -1865,8 +1866,14 @@ textarea {
 }
 
 .embroidered-linen-patch:hover .embroidered-flip-inner,
-.embroidered-linen-patch:focus-visible .embroidered-flip-inner {
+.embroidered-linen-patch:focus-visible .embroidered-flip-inner,
+.embroidered-linen-patch.is-flipped .embroidered-flip-inner {
   transform: rotateY(180deg);
+}
+
+.embroidered-saved-patch {
+  margin: 0 auto 14px;
+  cursor: pointer;
 }
 
 .embroidered-face {
@@ -3896,9 +3903,9 @@ body.has-drawer-open .map-legend {
   }
 
   .floating-dock {
-    width: fit-content;
-    max-width: calc(100vw - 24px);
-    justify-content: center;
+    width: calc(100vw - 32px);
+    max-width: none;
+    justify-content: space-between;
     bottom: 14px;
     padding: 4px 5px;
     gap: 2px;
@@ -4850,9 +4857,9 @@ body.has-drawer-open .map-legend {
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  background: var(--peony-soft);
-  border: 1px solid rgba(88, 24, 53, 0.42);
-  color: var(--bordeaux);
+  background: #DF8FA3;
+  border: none;
+  color: #FCFBF9;
   font-family: var(--font-mono);
   font-size: 10px;
   font-weight: 700;
@@ -4894,6 +4901,9 @@ body.has-drawer-open .map-legend {
 
 @media (max-width: 900px) and (display-mode: standalone) {
   .floating-dock {
+    width: fit-content;
+    max-width: calc(100vw - 24px);
+    justify-content: center;
     bottom: calc(30px + env(safe-area-inset-bottom, 20px));
   }
 

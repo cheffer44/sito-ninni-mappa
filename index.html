@@ -24,7 +24,7 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
     integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
 
-  <link rel="stylesheet" href="styles.css?v=20261217z32" />
+  <link rel="stylesheet" href="styles.css?v=20261217z36" />
 </head>
 
 <body>
@@ -628,7 +628,19 @@
       </div>
 
       <div id="saved-empty" class="empty-state hidden">
-        <img src="public/images/corgi-ricamo.png" alt="Corgi ricamato" class="embroidered-empty-img" loading="lazy" />
+        <div class="embroidered-linen-patch embroidered-saved-patch" tabindex="0" role="button"
+          aria-label="Corgi ricamato di Ludovica">
+          <div class="embroidered-flip-inner">
+            <div class="embroidered-face embroidered-front">
+              <img src="public/images/corgi-ricamo.png" alt="Corgi ricamato" class="embroidered-corgi-img"
+                loading="lazy" />
+            </div>
+            <div class="embroidered-face embroidered-back">
+              <img src="public/images/corgi-ricamo-retro.png" alt="Corgi ricamato di spalle"
+                class="embroidered-corgi-img" loading="lazy" />
+            </div>
+          </div>
+        </div>
         <p class="mono-kicker">TACCUINO VUOTO</p>
         <h2 class="empty-title">Non hai ancora salvato nessun indirizzo.</h2>
         <p class="empty-desc">Esplora la mia guida o apri la Mappa e tocca il cuore sui posti che vuoi tenere a mente.
@@ -790,7 +802,7 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
     integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script src="data.js?v=20261217a"></script>
-  <script src="app.js?v=20261217z4"></script>
+  <script src="app.js?v=20261217z6"></script>
 </body>
 
 </html>

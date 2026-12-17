@@ -882,7 +882,6 @@
   function renderVenueCardHTML(v) {
     const isSaved = state.savedIds.has(v.id);
     const isActive = state.activeVenueId === v.id;
-    const statusLabel = v.status === 'approved' ? 'Approvato da me' : 'La mia lista desideri';
 
     return `
       <article class="venue-card${isActive ? ' is-active' : ''}" data-id="${escapeHtml(v.id)}" tabindex="0">
@@ -893,7 +892,6 @@
             loading="lazy"
             onerror="this.onerror=null;this.src='${FALLBACK_IMAGE}';"
           />
-          <span class="card-status-pill ${v.status}">${statusLabel}</span>
           <button
             type="button"
             class="card-fav-btn${isSaved ? ' saved' : ''}"
@@ -909,7 +907,6 @@
         <div class="card-body">
           <div class="card-meta-row">
             <span class="card-location">${escapeHtml(v.city)} · ${escapeHtml(v.neighborhood)}</span>
-            <span class="card-budget">${escapeHtml(v.budget)}</span>
           </div>
           <h3 class="card-title">${escapeHtml(v.name)}</h3>
           <p class="card-excerpt">${escapeHtml(v.story)}</p>
@@ -1204,10 +1201,6 @@
         <div class="practical-row">
           <span class="practical-label">Indirizzo / Zona</span>
           <span class="practical-val">${escapeHtml(v.address)}</span>
-        </div>
-        <div class="practical-row">
-          <span class="practical-label">Fascia budget</span>
-          <span class="practical-val">${escapeHtml(v.budget)}</span>
         </div>
         <div class="practical-row">
           <span class="practical-label">Prenotazione / Orari</span>
@@ -1614,7 +1607,7 @@
           <div class="concierge-result-meta">
             <div class="concierge-result-city">${escapeHtml(v.city)} · ${escapeHtml(v.neighborhood)}</div>
             <div class="concierge-result-name">${escapeHtml(v.name)}</div>
-            <div class="concierge-result-cat">${escapeHtml(v.category)} · ${escapeHtml(v.budget)}</div>
+            <div class="concierge-result-cat">${escapeHtml(v.category)}</div>
           </div>
         </button>
       `
@@ -2255,6 +2248,12 @@
       });
     }
   }
+
+  document.querySelectorAll('.embroidered-linen-patch').forEach((patch) => {
+    patch.addEventListener('click', () => {
+      patch.classList.toggle('is-flipped');
+    });
+  });
 
   // Init
   updateSavedCountUI();
