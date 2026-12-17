@@ -38,6 +38,7 @@
 
 html {
   scroll-behavior: smooth;
+  scrollbar-gutter: stable;
 }
 
 html,
@@ -607,7 +608,25 @@ textarea {
     var(--shadow-dock);
 }
 
+.dock-active-indicator {
+  position: absolute;
+  top: 6px;
+  left: 0;
+  height: calc(100% - 12px);
+  border-radius: var(--radius-pill);
+  background: var(--bordeaux);
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition:
+    transform 0.44s var(--ease-velvet),
+    width 0.44s var(--ease-velvet),
+    opacity 0.2s ease;
+}
+
 .dock-btn {
+  position: relative;
+  z-index: 1;
   border: none;
   background: transparent;
   color: var(--ink-muted);
@@ -621,7 +640,7 @@ textarea {
   align-items: center;
   gap: 7px;
   white-space: nowrap;
-  transition: all 0.35s var(--ease-velvet);
+  transition: color 0.35s var(--ease-velvet), background-color 0.25s var(--ease-velvet);
 }
 
 .dock-btn:hover {
@@ -629,8 +648,9 @@ textarea {
   background: rgba(250, 218, 221, 0.45);
 }
 
-.dock-btn.active {
-  background: var(--bordeaux);
+.dock-btn.active,
+.dock-btn.active:hover {
+  background: transparent;
   color: #FCFBF9;
 }
 
@@ -2801,7 +2821,7 @@ textarea {
   backdrop-filter: blur(22px) saturate(185%);
   -webkit-backdrop-filter: blur(22px) saturate(185%);
   border: 1px solid rgba(255, 255, 255, 0.72);
-  border-radius: 2px;
+  border-radius: 12px;
   box-shadow:
     inset 0 1px 0 0 rgba(255, 255, 255, 0.9),
     0 14px 32px rgba(22, 34, 28, 0.14);
@@ -3727,6 +3747,11 @@ body.has-drawer-open .map-legend {
     overflow-x: auto;
   }
 
+  .dock-active-indicator {
+    top: 5px;
+    height: calc(100% - 10px);
+  }
+
   .dock-btn {
     padding: 9px 12px;
     font-size: 12px;
@@ -4033,6 +4058,16 @@ body.has-drawer-open .map-legend {
         rgba(252, 251, 249, 0) 100%);
   }
 
+  #view-mappa:has(.split-layout[data-mobile-view="list"]) .filters-bar::after {
+    height: 76px;
+    background: linear-gradient(180deg,
+        rgba(252, 251, 249, 0.96) 0%,
+        rgba(252, 251, 249, 0.88) 28%,
+        rgba(252, 251, 249, 0.54) 58%,
+        rgba(252, 251, 249, 0.18) 82%,
+        rgba(252, 251, 249, 0) 100%);
+  }
+
   .floating-categories-bar {
     position: sticky;
     top: 160px;
@@ -4211,6 +4246,10 @@ body.has-drawer-open .map-legend {
     top: 64px;
   }
 
+  .map-pane .leaflet-control-zoom {
+    display: none;
+  }
+
   .map-pane {
     position: relative;
     margin-top: 0;
@@ -4225,11 +4264,7 @@ body.has-drawer-open .map-legend {
   }
 
   .map-legend {
-    top: 64px;
-    right: 10px;
-    padding: 7px 9px;
-    font-size: 9.5px;
-    gap: 4px;
+    display: none;
   }
 
   .map-floating-btn {

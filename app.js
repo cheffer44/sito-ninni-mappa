@@ -174,6 +174,8 @@
   // DOM Elements
   const els = {
     mainHeader: document.getElementById('main-header'),
+    floatingDock: document.querySelector('.floating-dock'),
+    dockActiveIndicator: document.querySelector('.dock-active-indicator'),
     dockBtns: document.querySelectorAll('.dock-btn[data-nav]'),
     brandLink: document.querySelector('.brand-link'),
     navSavedCount: document.getElementById('nav-saved-count'),
@@ -298,6 +300,7 @@
 
   function updateSavedCountUI() {
     els.navSavedCount.textContent = String(state.savedIds.size);
+    requestAnimationFrame(() => updateDockIndicator(false));
   }
 
   function haversineKm(lat1, lng1, lat2, lng2) {
@@ -361,6 +364,27 @@
   // =========================================================
   // NAVIGATION WITH SMOOTH TRANSITIONS
   // =========================================================
+  function updateDockIndicator(immediate = false) {
+    const indicator = els.dockActiveIndicator;
+    const dock = els.floatingDock;
+    if (!indicator || !dock) return;
+    const activeBtn = dock.querySelector('.dock-btn.active');
+    if (!activeBtn) {
+      indicator.style.opacity = '0';
+      return;
+    }
+    if (immediate) {
+      indicator.style.transition = 'none';
+    }
+    indicator.style.width = `${activeBtn.offsetWidth}px`;
+    indicator.style.transform = `translate3d(${activeBtn.offsetLeft}px, 0, 0)`;
+    indicator.style.opacity = '1';
+    if (immediate) {
+      void indicator.offsetWidth;
+      indicator.style.transition = '';
+    }
+  }
+
   function switchView(viewName, options = {}) {
     state.currentView = viewName;
 
@@ -377,6 +401,7 @@
     els.dockBtns.forEach((btn) => {
       btn.classList.toggle('active', btn.dataset.nav === viewName);
     });
+    updateDockIndicator(false);
 
     if (viewName === 'mappa') {
       initMapIfNeeded();
@@ -395,7 +420,7 @@
       renderSavedView();
     }
 
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: 'instant' });
     updateTopbarState();
   }
 
@@ -2119,6 +2144,11 @@
 
   // Init
   updateSavedCountUI();
+  updateDockIndicator(true);
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => updateDockIndicator(true));
+  }
+  window.addEventListener('resize', () => updateDockIndicator(true));
   updateTopbarState();
   initSealedInvitation();
   initHeroPortraitAtlas();
