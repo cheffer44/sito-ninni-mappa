@@ -2318,20 +2318,50 @@
       if (categoryPillsTrack.scrollWidth <= categoryPillsTrack.clientWidth + 2) {
         els.categoryPills.forEach((pill) => {
           pill.style.opacity = '';
+          pill.style.webkitMaskImage = '';
+          pill.style.maskImage = '';
         });
         return;
       }
       const trackRect = categoryPillsTrack.getBoundingClientRect();
       if (!trackRect.width) return;
-      const fadeEdge = 36;
+      const fadeEdge = 34;
       els.categoryPills.forEach((pill) => {
+        pill.style.opacity = '';
         const rect = pill.getBoundingClientRect();
-        const insideLeft = rect.right - trackRect.left;
-        const insideRight = trackRect.right - rect.left;
-        const leftFactor = Math.max(0, Math.min(1, insideLeft / fadeEdge));
-        const rightFactor = Math.max(0, Math.min(1, insideRight / fadeEdge));
-        const factor = Math.min(leftFactor, rightFactor);
-        pill.style.opacity = factor >= 0.995 ? '' : (factor * factor * (3 - 2 * factor)).toFixed(3);
+        const w = rect.width;
+        const clipLeft = trackRect.left - rect.left;
+        const clipRight = rect.right - trackRect.right;
+
+        if (clipLeft <= 1 && clipRight <= 1) {
+          pill.style.webkitMaskImage = '';
+          pill.style.maskImage = '';
+          return;
+        }
+
+        const stops = [];
+        if (clipLeft > 1) {
+          const start = Math.max(0, clipLeft).toFixed(1);
+          const mid = Math.min(w, clipLeft + 14).toFixed(1);
+          const end = Math.min(w, clipLeft + fadeEdge).toFixed(1);
+          stops.push(`transparent ${start}px`, `rgba(0,0,0,0.45) ${mid}px`, `#000 ${end}px`);
+        } else {
+          stops.push('#000 0px');
+        }
+
+        if (clipRight > 1) {
+          const visEnd = Math.max(0, w - clipRight);
+          const start = Math.max(0, visEnd - fadeEdge).toFixed(1);
+          const mid = Math.max(0, visEnd - 14).toFixed(1);
+          const end = visEnd.toFixed(1);
+          stops.push(`#000 ${start}px`, `rgba(0,0,0,0.45) ${mid}px`, `transparent ${end}px`);
+        } else {
+          stops.push(`#000 ${w.toFixed(1)}px`);
+        }
+
+        const mask = `linear-gradient(90deg, ${stops.join(', ')})`;
+        pill.style.webkitMaskImage = mask;
+        pill.style.maskImage = mask;
       });
     };
     schedulePillsEdgeFade = () => {
