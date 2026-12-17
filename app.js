@@ -1081,14 +1081,10 @@
         </div>
         <div class="card-body">
           <div class="card-meta-row">
-            <span class="card-location">${escapeHtml(v.city)} · ${escapeHtml(v.neighborhood)}</span>
+            <span class="card-location">${escapeHtml(v.category)} · ${escapeHtml(v.city)}</span>
           </div>
           <h3 class="card-title">${escapeHtml(v.name)}</h3>
           <p class="card-excerpt">${escapeHtml(v.story)}</p>
-          <div class="card-link-row">
-            <span>${escapeHtml(v.category)}</span>
-            <span>Dettagli &rarr;</span>
-          </div>
         </div>
       </article>
     `;

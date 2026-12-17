@@ -2621,8 +2621,8 @@ textarea {
     rgba(255, 255, 255, 0.08) 48%,
     rgba(255, 255, 255, 0.2) 100%
   );
-  backdrop-filter: blur(24px) saturate(120%) brightness(1.05);
-  -webkit-backdrop-filter: blur(24px) saturate(120%) brightness(1.05);
+  backdrop-filter: blur(26px) saturate(120%) brightness(1.05);
+  -webkit-backdrop-filter: blur(26px) saturate(120%) brightness(1.05);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
@@ -2636,8 +2636,8 @@ textarea {
     rgba(252, 251, 249, 0.14) 52%,
     rgba(255, 255, 255, 0.22) 100%
   );
-  backdrop-filter: blur(22px) saturate(120%) brightness(1.02);
-  -webkit-backdrop-filter: blur(22px) saturate(120%) brightness(1.02);
+  backdrop-filter: blur(24px) saturate(120%) brightness(1.02);
+  -webkit-backdrop-filter: blur(24px) saturate(120%) brightness(1.02);
   color: rgba(34, 42, 36, 0.72);
   box-shadow: none;
 }
@@ -2645,12 +2645,12 @@ textarea {
 .cat-pill.active {
   background: linear-gradient(
     135deg,
-    rgba(242, 198, 210, 0.78) 0%,
-    rgba(247, 216, 225, 0.62) 52%,
-    rgba(242, 198, 210, 0.72) 100%
+    rgba(226, 138, 166, 0.58) 0%,
+    rgba(235, 162, 186, 0.42) 52%,
+    rgba(222, 132, 160, 0.52) 100%
   );
-  backdrop-filter: blur(22px) saturate(160%) brightness(1.01);
-  -webkit-backdrop-filter: blur(22px) saturate(160%) brightness(1.01);
+  backdrop-filter: blur(24px) saturate(145%) brightness(1.0);
+  -webkit-backdrop-filter: blur(24px) saturate(145%) brightness(1.0);
   color: var(--bordeaux);
   box-shadow: none;
 }
@@ -2659,8 +2659,8 @@ textarea {
   background: linear-gradient(
     135deg,
     rgba(88, 24, 53, 0.68) 0%,
-    rgba(88, 24, 53, 0.42) 50%,
-    rgba(88, 24, 53, 0.62) 100%
+    rgba(88, 24, 53, 0.34) 50%,
+    rgba(88, 24, 53, 0.58) 100%
   );
 }
 
@@ -4181,10 +4181,14 @@ body.has-drawer-open .map-legend {
 
   .hero-edition,
   .hero-edition.hero-striped-table {
-    min-height: 100dvh;
-    padding: 68px 14px 84px;
+    min-height: auto;
+    padding: 72px 14px 24px;
     align-items: center;
     justify-content: center;
+  }
+
+  .botanical-divider {
+    padding: 10px 16px;
   }
 
   .hero-edition-frame {
@@ -4272,6 +4276,10 @@ body.has-drawer-open .map-legend {
   .sec-stone,
   .sec-plum {
     padding: 56px 16px;
+  }
+
+  #sec-mood.sec-striped {
+    padding-top: 24px;
   }
 
   .moods-bento-grid {
@@ -4616,21 +4624,7 @@ body.has-drawer-open .map-legend {
     overflow-x: auto;
     justify-content: flex-start;
     gap: 8px;
-    padding: 4px 18px 8px;
-    -webkit-mask-image: linear-gradient(90deg,
-        rgba(0, 0, 0, 0) 0px,
-        rgba(0, 0, 0, 0.55) 10px,
-        #000 22px,
-        #000 calc(100% - 22px),
-        rgba(0, 0, 0, 0.55) calc(100% - 10px),
-        rgba(0, 0, 0, 0) 100%);
-    mask-image: linear-gradient(90deg,
-        rgba(0, 0, 0, 0) 0px,
-        rgba(0, 0, 0, 0.55) 10px,
-        #000 22px,
-        #000 calc(100% - 22px),
-        rgba(0, 0, 0, 0.55) calc(100% - 10px),
-        rgba(0, 0, 0, 0) 100%);
+    padding: 4px 16px 8px;
   }
 
   .cat-pill {
