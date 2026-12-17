@@ -161,10 +161,12 @@
     filters: {
       search: '',
       status: 'Tutti',
+      radiusKm: '5',
       categories: new Set(ALL_CATEGORIES),
       city: 'Tutte',
       budget: 'Tutti',
       onlyHearts: false,
+      onlySaved: false,
       radiusOrigin: null,
       conciergeIds: null,
       conciergeQuery: ''
@@ -204,14 +206,18 @@
     // Mappa
     heartsSpecialBanner: document.getElementById('hearts-special-banner'),
     exitHeartsBtn: document.getElementById('exit-hearts-btn'),
+    filtersBar: document.querySelector('.filters-bar'),
     mapSearchInput: document.getElementById('map-search-input'),
-    mapRadiusSelect: document.getElementById('map-radius-select'),
+    searchRadiusWrap: document.getElementById('search-radius-wrap'),
+    radiusTriggerBtn: document.getElementById('radius-trigger-btn'),
+    radiusMenu: document.getElementById('radius-menu'),
     searchRadiusLabel: document.getElementById('search-radius-label'),
     nearMeBtn: document.getElementById('near-me-btn'),
     nearMeInlineBtn: document.getElementById('near-me-inline-btn'),
     statusSelectWrap: document.getElementById('status-select-wrap'),
+    statusTriggerBtn: document.getElementById('status-trigger-btn'),
+    statusMenu: document.getElementById('status-menu'),
     statusSelectLabel: document.getElementById('status-select-label'),
-    filterStatusSelect: document.getElementById('filter-status-select'),
     categoryPills: document.querySelectorAll('#category-pills .cat-pill'),
     filterCity: document.getElementById('filter-city'),
     filterBudget: document.getElementById('filter-budget'),
@@ -228,6 +234,9 @@
     savedGrid: document.getElementById('saved-grid'),
     savedEmpty: document.getElementById('saved-empty'),
     savedGoExploreBtn: document.getElementById('saved-go-explore-btn'),
+    savedShowMapBtn: document.getElementById('saved-show-map-btn'),
+    savedMapBanner: document.getElementById('saved-map-banner'),
+    exitSavedMapBtn: document.getElementById('exit-saved-map-btn'),
 
     // Drawer
     drawer: document.getElementById('detail-drawer'),
@@ -727,13 +736,17 @@
   // =========================================================
   function createVenuePinIcon(venue, isActive) {
     const catClass = CATEGORY_PIN_CLASSES[venue.category] || 'pin-cat-hotel';
+    const isSaved = state.savedIds.has(venue.id);
+    const centerMark = isSaved
+      ? '<path class="pin-core-heart" d="M14 19.2l-.78-.71C10.1 15.65 8.2 13.92 8.2 11.8c0-1.66 1.3-2.96 2.96-2.96.94 0 1.84.44 2.42 1.13L14 10.48l.42-.51c.58-.69 1.48-1.13 2.42-1.13 1.66 0 2.96 1.3 2.96 2.96 0 2.12-1.9 3.85-5.02 6.69L14 19.2Z"/>'
+      : '<circle class="pin-core" cx="14" cy="13.5" r="3.4"/>';
     return L.divIcon({
       className: 'ludovica-pin',
-      html: `<div class="pin-approved ${catClass}${isActive ? ' active' : ''}" title="${escapeHtml(venue.name)} · ${escapeHtml(venue.category)}">
+      html: `<div class="pin-approved ${catClass}${isActive ? ' active' : ''}${isSaved ? ' is-saved' : ''}" title="${escapeHtml(venue.name)} · ${escapeHtml(venue.category)}">
         <svg class="pin-svg" viewBox="0 0 28 36" width="26" height="34" aria-hidden="true">
           <path class="pin-outer-rim" d="M14 1.5C7.1 1.5 1.5 7.1 1.5 14c0 8.6 10.6 18.8 12 20.1a.75.75 0 0 0 1 0c1.4-1.3 12-11.5 12-20.1 0-6.9-5.6-12.5-12.5-12.5Z"/>
           <path class="pin-body" d="M14 3C7.9 3 3 7.9 3 14c0 7.6 9.3 16.6 11 18.2 1.7-1.6 11-10.6 11-18.2 0-6.1-4.9-11-11-11Z"/>
-          <circle class="pin-core" cx="14" cy="13.5" r="3.4"/>
+          ${centerMark}
         </svg>
       </div>`,
       iconSize: [26, 34],
@@ -773,6 +786,7 @@
     const f = state.filters;
     return (
       f.onlyHearts ||
+      f.onlySaved ||
       (f.conciergeIds !== null && f.conciergeIds.size > 0) ||
       f.radiusOrigin !== null ||
       f.search.trim() !== '' ||
@@ -788,7 +802,12 @@
     return VENUES.filter((v) => {
       if (state.filters.conciergeIds && !state.filters.conciergeIds.has(v.id)) return false;
       if (state.filters.onlyHearts && !v.isHeart) return false;
-      if (state.filters.status !== 'Tutti' && v.status !== state.filters.status) return false;
+      if (state.filters.onlySaved && !state.savedIds.has(v.id)) return false;
+      if (state.filters.status === 'saved') {
+        if (!state.savedIds.has(v.id)) return false;
+      } else if (state.filters.status !== 'Tutti' && v.status !== state.filters.status) {
+        return false;
+      }
       if (!state.filters.categories.has(v.category)) return false;
       if (state.filters.city !== 'Tutte' && v.city !== state.filters.city) return false;
       if (state.filters.budget !== 'Tutti' && v.budget !== state.filters.budget) return false;
@@ -818,13 +837,21 @@
     if (els.conciergeMapBanner) {
       els.conciergeMapBanner.classList.toggle('hidden', !hasConcierge);
     }
+    if (els.savedMapBanner) {
+      els.savedMapBanner.classList.toggle('hidden', !(state.filters.onlySaved || state.filters.status === 'saved'));
+    }
     if (els.conciergeBannerQuery) {
       els.conciergeBannerQuery.textContent =
         hasConcierge && state.filters.conciergeQuery ? `· "${state.filters.conciergeQuery}"` : '';
     }
     els.mapSearchInput.value = state.filters.search;
-    if (els.mapRadiusSelect && !state.filters.radiusOrigin) {
-      els.mapRadiusSelect.value = '5';
+    if (!state.filters.radiusOrigin) {
+      state.filters.radiusKm = '5';
+    }
+    if (els.radiusMenu) {
+      els.radiusMenu.querySelectorAll('[data-radius-val]').forEach((opt) => {
+        opt.classList.toggle('is-selected', opt.dataset.radiusVal === String(state.filters.radiusKm));
+      });
     }
     if (els.searchRadiusLabel) {
       const km = state.filters.radiusOrigin ? state.filters.radiusOrigin.km : 0;
@@ -837,10 +864,13 @@
     const statusLabels = {
       Tutti: 'Tutti',
       approved: 'Approvati da me',
-      wishlist: 'Lista desideri'
+      wishlist: 'Lista desideri',
+      saved: 'I tuoi salvati'
     };
-    if (els.filterStatusSelect) {
-      els.filterStatusSelect.value = state.filters.status;
+    if (els.statusMenu) {
+      els.statusMenu.querySelectorAll('[data-status-val]').forEach((opt) => {
+        opt.classList.toggle('is-selected', opt.dataset.statusVal === state.filters.status);
+      });
     }
     if (els.statusSelectLabel) {
       els.statusSelectLabel.textContent = statusLabels[state.filters.status] || 'Tutti';
@@ -948,9 +978,23 @@
         icon: createVenuePinIcon(v, v.id === state.activeVenueId)
       });
 
+      const isSaved = state.savedIds.has(v.id);
       const popupHtml = `
         <div>
-          <div class="map-popup-city">${escapeHtml(v.city)} · ${escapeHtml(v.category)}</div>
+          <div class="map-popup-head">
+            <div class="map-popup-city">${escapeHtml(v.city)} · ${escapeHtml(v.category)}</div>
+            <button
+              type="button"
+              class="map-popup-fav${isSaved ? ' saved' : ''}"
+              data-fav-id="${escapeHtml(v.id)}"
+              aria-label="${isSaved ? 'Rimuovi dai salvati' : 'Salva nei preferiti'}"
+              aria-pressed="${isSaved}"
+            >
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.9">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+              </svg>
+            </button>
+          </div>
           <div class="map-popup-title">${escapeHtml(v.name)}</div>
           <div class="map-popup-actions">
             <button type="button" class="map-popup-btn" data-open-venue="${escapeHtml(v.id)}">Apri scheda &rarr;</button>
@@ -1040,6 +1084,9 @@
   // =========================================================
   function renderSavedView() {
     const savedVenues = VENUES.filter((v) => state.savedIds.has(v.id));
+    if (els.savedShowMapBtn) {
+      els.savedShowMapBtn.classList.toggle('hidden', savedVenues.length === 0);
+    }
     if (savedVenues.length === 0) {
       els.savedGrid.innerHTML = '';
       els.savedEmpty.classList.remove('hidden');
@@ -1107,7 +1154,13 @@
     persistSavedIds();
     updateSavedCountUI();
 
-    if (state.currentView === 'mappa') renderMapView(false);
+    if (state.currentView === 'mappa') {
+      const openPopupVenueId = Array.from(markersById.entries()).find(([, entry]) => entry.marker.isPopupOpen())?.[0];
+      renderMapView(false);
+      if (openPopupVenueId && markersById.has(openPopupVenueId)) {
+        markersById.get(openPopupVenueId).marker.openPopup();
+      }
+    }
     if (state.currentView === 'salvati') renderSavedView();
 
     if (state.activeVenueId === venueId && els.drawer.classList.contains('open')) {
@@ -1406,6 +1459,7 @@
       city: 'Tutte',
       budget: 'Tutti',
       onlyHearts: false,
+      onlySaved: false,
       radiusOrigin: null,
       conciergeIds: null,
       conciergeQuery: ''
@@ -1696,6 +1750,7 @@
         city: 'Tutte',
         budget: 'Tutti',
         onlyHearts: false,
+        onlySaved: false,
         conciergeIds: null,
         conciergeQuery: '',
         radiusOrigin: null
@@ -1928,6 +1983,7 @@
         city: 'Tutte',
         budget: 'Tutti',
         onlyHearts: false,
+        onlySaved: false,
         conciergeIds: null,
         conciergeQuery: '',
         radiusOrigin: null
@@ -1947,7 +2003,7 @@
   function applyMapSearchWithRadius() {
     const query = els.mapSearchInput.value;
     state.filters.search = query;
-    const val = els.mapRadiusSelect ? els.mapRadiusSelect.value : '5';
+    const val = state.filters.radiusKm || '5';
     const km = val === 'wide' ? WIDE_RADIUS_KM : Number(val);
     if (km > 0) {
       if (query.trim()) {
@@ -1989,7 +2045,7 @@
         [els.nearMeBtn, els.nearMeInlineBtn].forEach((btn) => {
           if (btn) btn.classList.remove('is-loading');
         });
-        const km = Number(els.mapRadiusSelect ? els.mapRadiusSelect.value : 5) || 5;
+        const km = Number(state.filters.radiusKm || 5) || 5;
         state.filters.search = '';
         state.filters.radiusOrigin = {
           lat: pos.coords.latitude,
@@ -2021,17 +2077,70 @@
   });
 
   els.mapSearchInput.addEventListener('input', applyMapSearchWithRadius);
-  if (els.mapRadiusSelect) {
-    els.mapRadiusSelect.addEventListener('change', applyMapSearchWithRadius);
+  function closeCustomSelectMenus() {
+    if (els.radiusMenu) els.radiusMenu.classList.add('hidden');
+    if (els.statusMenu) els.statusMenu.classList.add('hidden');
+    if (els.searchRadiusWrap) els.searchRadiusWrap.classList.remove('is-open');
+    if (els.statusSelectWrap) els.statusSelectWrap.classList.remove('is-open');
+    if (els.radiusTriggerBtn) els.radiusTriggerBtn.setAttribute('aria-expanded', 'false');
+    if (els.statusTriggerBtn) els.statusTriggerBtn.setAttribute('aria-expanded', 'false');
+    if (els.filtersBar) els.filtersBar.classList.remove('is-menu-open');
   }
 
-  if (els.filterStatusSelect) {
-    els.filterStatusSelect.addEventListener('change', (e) => {
-      state.filters.status = e.target.value;
+  function toggleCustomSelectMenu(wrap, menu, trigger) {
+    if (!wrap || !menu || !trigger) return;
+    const willOpen = menu.classList.contains('hidden');
+    closeCustomSelectMenus();
+    if (willOpen) {
+      menu.classList.remove('hidden');
+      wrap.classList.add('is-open');
+      trigger.setAttribute('aria-expanded', 'true');
+      if (els.filtersBar) els.filtersBar.classList.add('is-menu-open');
+    }
+  }
+
+  if (els.radiusTriggerBtn) {
+    els.radiusTriggerBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleCustomSelectMenu(els.searchRadiusWrap, els.radiusMenu, els.radiusTriggerBtn);
+    });
+  }
+
+  if (els.statusTriggerBtn) {
+    els.statusTriggerBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleCustomSelectMenu(els.statusSelectWrap, els.statusMenu, els.statusTriggerBtn);
+    });
+  }
+
+  if (els.radiusMenu) {
+    els.radiusMenu.addEventListener('click', (e) => {
+      const opt = e.target.closest('[data-radius-val]');
+      if (!opt) return;
+      e.stopPropagation();
+      state.filters.radiusKm = opt.dataset.radiusVal;
+      closeCustomSelectMenus();
+      applyMapSearchWithRadius();
+    });
+  }
+
+  if (els.statusMenu) {
+    els.statusMenu.addEventListener('click', (e) => {
+      const opt = e.target.closest('[data-status-val]');
+      if (!opt) return;
+      e.stopPropagation();
+      state.filters.status = opt.dataset.statusVal;
+      closeCustomSelectMenus();
       syncFilterControlsUI();
       renderMapView(true);
     });
   }
+
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.status-select-wrap') && !e.target.closest('.search-radius-wrap')) {
+      closeCustomSelectMenus();
+    }
+  });
 
   els.categoryPills.forEach((pill) => {
     pill.addEventListener('click', () => {
@@ -2137,6 +2246,26 @@
   });
   if (els.conciergeCloseBtn) els.conciergeCloseBtn.addEventListener('click', closeConciergeModal);
   if (els.conciergeBackdrop) els.conciergeBackdrop.addEventListener('click', closeConciergeModal);
+  if (els.savedShowMapBtn) {
+    els.savedShowMapBtn.addEventListener('click', () => {
+      if (state.savedIds.size === 0) return;
+      state.filters = {
+        search: '',
+        status: 'Tutti',
+        categories: new Set(ALL_CATEGORIES),
+        city: 'Tutte',
+        budget: 'Tutti',
+        onlyHearts: false,
+        onlySaved: true,
+        conciergeIds: null,
+        conciergeQuery: '',
+        radiusOrigin: null
+      };
+      switchView('mappa', { refocusMap: true });
+    });
+  }
+  if (els.exitSavedMapBtn) els.exitSavedMapBtn.addEventListener('click', resetAllFilters);
+
   if (els.exitConciergeBtn) els.exitConciergeBtn.addEventListener('click', resetAllFilters);
 
   els.conciergePrompts.forEach((pill) => {

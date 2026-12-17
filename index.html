@@ -3,7 +3,8 @@
 
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>LUDOVICA — Mappa di Hotel, Ristoranti &amp; Dimore</title>
   <meta name="description" content="La mia mappa di Hotel, Ristoranti e indirizzi scelti per voi." />
   <meta name="theme-color" content="#FAF7F2" />
@@ -29,7 +30,7 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
     integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
 
-  <link rel="stylesheet" href="styles.css?v=20261217z51" />
+  <link rel="stylesheet" href="styles.css?v=20261217z54" />
 </head>
 
 <body>
@@ -273,7 +274,8 @@
             </div>
             <div class="bento-mood-body">
               <div class="bento-mood-body-inner">
-                <p class="bento-mood-desc">Luci basse, vinili che girano piano, banconi in legno scuro e un martini fatto come si deve.
+                <p class="bento-mood-desc">Luci basse, vinili che girano piano, banconi in legno scuro e un martini
+                  fatto come si deve.
                 </p>
                 <span class="bento-mood-cta">Esplora i Cocktail Bar &rarr;</span>
               </div>
@@ -438,7 +440,8 @@
           <button type="button" id="replay-invitation-btn" class="replay-invite-btn">Rivedi invito</button>
           <button type="button" id="footer-pwa-btn" class="replay-invite-btn">Salva come Web App</button>
         </div>
-        <p class="footer-privacy-note">La posizione è usata solo localmente al clic su «Vicino a me» e non viene salvata.</p>
+        <p class="footer-privacy-note">La posizione è usata solo localmente al clic su «Vicino a me» e non viene
+          salvata.</p>
       </div>
     </footer>
   </main>
@@ -464,6 +467,14 @@
       </div>
     </div>
 
+    <!-- Banner Selezione Salvati -->
+    <div id="saved-map-banner" class="concierge-map-banner hidden" role="status">
+      <div class="hearts-special-inner">
+        <span class="concierge-banner-text">Stai esplorando: <strong>I tuoi luoghi salvati</strong></span>
+        <button type="button" id="exit-saved-map-btn" class="concierge-banner-reset">Mostra tutti i luoghi</button>
+      </div>
+    </div>
+
     <!-- Barra Filtri Mappa -->
     <div class="filters-bar">
       <div class="filters-inner">
@@ -485,18 +496,22 @@
                   <circle cx="12" cy="11" r="2.2"></circle>
                 </svg>
               </button>
-              <div class="search-radius-wrap" title="Seleziona raggio di ricerca">
-                <span id="search-radius-label" class="search-radius-label hidden"></span>
-                <svg class="search-radius-chevron" viewBox="0 0 24 24" width="14" height="14" fill="none"
-                  stroke="currentColor" stroke-width="2" aria-hidden="true">
-                  <path d="m6 9 6 6 6-6"></path>
-                </svg>
-                <select id="map-radius-select" class="search-radius-native" aria-label="Raggio di ricerca">
-                  <option value="2">Entro 2 km</option>
-                  <option value="5" selected>Entro 5 km</option>
-                  <option value="20">Entro 20 km</option>
-                  <option value="100">Entro 100 km</option>
-                </select>
+              <div class="search-radius-wrap" id="search-radius-wrap" title="Seleziona raggio di ricerca">
+                <button type="button" id="radius-trigger-btn" class="search-radius-trigger" aria-haspopup="listbox"
+                  aria-expanded="false" aria-label="Raggio di ricerca">
+                  <span id="search-radius-label" class="search-radius-label hidden"></span>
+                  <svg class="search-radius-chevron" viewBox="0 0 24 24" width="14" height="14" fill="none"
+                    stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="m6 9 6 6 6-6"></path>
+                  </svg>
+                </button>
+                <div id="radius-menu" class="glass-select-menu glass-select-menu-radius hidden" role="listbox"
+                  aria-label="Raggio di ricerca">
+                  <button type="button" class="glass-select-option" data-radius-val="2" role="option">Entro 2 km</button>
+                  <button type="button" class="glass-select-option is-selected" data-radius-val="5" role="option">Entro 5 km</button>
+                  <button type="button" class="glass-select-option" data-radius-val="20" role="option">Entro 20 km</button>
+                  <button type="button" class="glass-select-option" data-radius-val="100" role="option">Entro 100 km</button>
+                </div>
               </div>
             </div>
           </div>
@@ -512,16 +527,20 @@
             </button>
 
             <div class="status-select-wrap" id="status-select-wrap">
-              <span id="status-select-label" class="status-select-label">Tutti</span>
-              <svg class="status-select-chevron" viewBox="0 0 24 24" width="13" height="13" fill="none"
-                stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path d="m6 9 6 6 6-6"></path>
-              </svg>
-              <select id="filter-status-select" class="status-select-native" aria-label="Stato del luogo">
-                <option value="Tutti">Tutti</option>
-                <option value="approved">Approvati da me</option>
-                <option value="wishlist">La mia lista desideri</option>
-              </select>
+              <button type="button" id="status-trigger-btn" class="status-select-trigger" aria-haspopup="listbox"
+                aria-expanded="false" aria-label="Stato del luogo">
+                <span id="status-select-label" class="status-select-label">Tutti</span>
+                <svg class="status-select-chevron" viewBox="0 0 24 24" width="13" height="13" fill="none"
+                  stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6"></path>
+                </svg>
+              </button>
+              <div id="status-menu" class="glass-select-menu hidden" role="listbox" aria-label="Stato del luogo">
+                <button type="button" class="glass-select-option is-selected" data-status-val="Tutti" role="option">Tutti</button>
+                <button type="button" class="glass-select-option" data-status-val="approved" role="option">Approvati da me</button>
+                <button type="button" class="glass-select-option" data-status-val="wishlist" role="option">La mia lista desideri</button>
+                <button type="button" class="glass-select-option" data-status-val="saved" role="option">I tuoi salvati</button>
+              </div>
             </div>
           </div>
 
@@ -604,6 +623,9 @@
         <div>
           <h2 class="sec-title">Il tuo <em>taccuino.</em></h2>
         </div>
+        <button type="button" id="saved-show-map-btn" class="mono-link-btn hidden">
+          MOSTRA SULLA MAPPA &rarr;
+        </button>
       </div>
 
       <div class="pwa-saved-invite">
@@ -797,8 +819,8 @@
   <!-- Leaflet JS -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
     integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-  <script src="data.js?v=20261217a"></script>
-  <script src="app.js?v=20261217z7"></script>
+  <script src="data.js?v=20261217b"></script>
+  <script src="app.js?v=20261217z11"></script>
 </body>
 
 </html>

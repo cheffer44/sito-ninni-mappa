@@ -21,7 +21,7 @@ const CITY_GUIDES = [
     city: "St. Moritz",
     issue: "N° 04 · ENGADINA",
     tagline: "Chalet e dimore alpine",
-    image: "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=800&q=80"
+    image: "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=800&q=80"
   },
   {
     city: "Roma",
@@ -269,7 +269,7 @@ const VENUES = [
     lng: 9.8392,
     images: [
       "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1000&q=80",
-      "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1000&q=80"
+      "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1000&q=80"
     ],
     story:
       "Alle nove del mattino, prima che aprano le piste, qui profuma già di burro e noci caramellate. I tavolini in legno chiaro vicino alla finestra sono il posto più caldo di tutta l'Engadina.",
@@ -292,7 +292,7 @@ const VENUES = [
     lat: 46.4981,
     lng: 9.8376,
     images: [
-      "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1000&q=80",
+      "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1000&q=80",
       "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1000&q=80"
     ],
     story:
@@ -509,7 +509,7 @@ const VENUES = [
     lng: -74.0027,
     images: [
       "https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=1000&q=80",
-      "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1000&q=80"
+      "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1000&q=80"
     ],
     story:
       "Una townhouse in mattoni rossi dove sembra di avere le chiavi di casa di un'amica collezionista. Al mattino ti portano i giornali e il caffè filtro su un vassoio in noce.",
@@ -606,7 +606,7 @@ const VENUES = [
     lng: -43.1985,
     images: [
       "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1000&q=80",
-      "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1000&q=80"
+      "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1000&q=80"
     ],
     story:
       "Legno jacaranda, persiane bianche e una piscina sul tetto che guarda i Due Fratelli al tramonto. Qui l'oceano entra letteralmente in camera con la brezza.",
@@ -727,7 +727,7 @@ const VENUES = [
     lat: 35.2324,
     lng: 139.0419,
     images: [
-      "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1000&q=80",
+      "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1000&q=80",
       "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1000&q=80"
     ],
     story:
@@ -896,7 +896,7 @@ const VENUES = [
     lng: 115.2422,
     images: [
       "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1000&q=80",
-      "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1000&q=80"
+      "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1000&q=80"
     ],
     story:
       "Sospesa sopra il fiume Ayung tra felci e risaie, con padiglioni aperti in pietra vulcanica e legno riciclato. Ti svegli con il suono dell'acqua e incenso al frangipane.",
@@ -967,7 +967,7 @@ const VENUES = [
     lat: 25.2145,
     lng: 55.2491,
     images: [
-      "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1000&q=80",
+      "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1000&q=80",
       "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1000&q=80"
     ],
     story:
@@ -1112,7 +1112,7 @@ const VENUES = [
     lng: 0.0748,
     images: [
       "https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=1000&q=80",
-      "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1000&q=80"
+      "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1000&q=80"
     ],
     story:
       "Un maniero a graticcio immerso nei meleti a dieci minuti dalle spiagge di Deauville. Carta da parati floreale, camini accesi e sidro fresco all'arrivo.",
@@ -1183,7 +1183,7 @@ const VENUES = [
     lat: 31.6315,
     lng: -7.9896,
     images: [
-      "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1000&q=80",
+      "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1000&q=80",
       "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1000&q=80"
     ],
     story:
@@ -1256,7 +1256,7 @@ const VENUES = [
     lat: 49.1322,
     lng: -125.9065,
     images: [
-      "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1000&q=80",
+      "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1000&q=80",
       "https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=1000&q=80"
     ],
     story:
@@ -1304,7 +1304,7 @@ const VENUES = [
     lat: 50.1163,
     lng: -122.9574,
     images: [
-      "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1000&q=80",
+      "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1000&q=80",
       "https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=1000&q=80"
     ],
     story:
@@ -1377,7 +1377,7 @@ const VENUES = [
     lng: 34.8333,
     images: [
       "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1000&q=80",
-      "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1000&q=80"
+      "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1000&q=80"
     ],
     story:
       "Tende in tela color sabbia con tappeti kilim, doccia sotto le stelle e il ruggito lontano dei leoni prima dell'alba. È il viaggio che ti cambia la scala delle cose.",
