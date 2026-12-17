@@ -3810,7 +3810,7 @@ body.has-drawer-open .map-legend {
   }
 
   #view-mappa {
-    padding-top: 50px;
+    padding-top: 56px;
     height: auto;
     display: block;
     overflow: visible;
@@ -3818,12 +3818,12 @@ body.has-drawer-open .map-legend {
 
   .filters-bar {
     position: sticky;
-    top: 50px;
+    top: 56px;
     z-index: 40;
   }
 
   .filters-inner {
-    padding: 10px 14px;
+    padding: 14px 14px 10px;
     gap: 8px;
   }
 
