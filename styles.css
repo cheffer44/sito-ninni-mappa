@@ -708,7 +708,14 @@ textarea {
   color: var(--bordeaux);
 }
 
-.dock-btn.active .dock-count {
+.dock-count.is-promo-dot {
+  background: var(--bordeaux);
+  color: #FCFBF9;
+  font-weight: 700;
+}
+
+.dock-btn.active .dock-count,
+.dock-btn.active .dock-count.is-promo-dot {
   background: rgba(252, 251, 249, 0.25);
   color: #FCFBF9;
 }
@@ -4823,6 +4830,26 @@ body.has-drawer-open .map-legend {
   border-radius: 12px;
 }
 
+.pwa-saved-kicker-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pwa-promo-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background: var(--bordeaux);
+  color: #FCFBF9;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+}
+
 .pwa-saved-text p {
   margin: 4px 0 0;
   font-size: 13.5px;
@@ -4857,11 +4884,11 @@ body.has-drawer-open .map-legend {
 
 @media (max-width: 900px) and (display-mode: standalone) {
   .floating-dock {
-    bottom: calc(24px + env(safe-area-inset-bottom, 18px));
+    bottom: calc(32px + env(safe-area-inset-bottom, 22px));
   }
 
   .mobile-switcher {
-    bottom: calc(94px + env(safe-area-inset-bottom, 18px));
+    bottom: calc(102px + env(safe-area-inset-bottom, 22px));
   }
 }
 

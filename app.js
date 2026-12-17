@@ -263,6 +263,7 @@
     // PWA Modal
     footerPwaBtn: document.getElementById('footer-pwa-btn'),
     savedPwaBtn: document.getElementById('saved-pwa-btn'),
+    pwaPromoBadge: document.getElementById('pwa-promo-badge'),
     pwaModal: document.getElementById('pwa-modal'),
     pwaBackdrop: document.getElementById('pwa-backdrop'),
     pwaCloseBtn: document.getElementById('pwa-close-btn'),
@@ -303,7 +304,15 @@
   }
 
   function updateSavedCountUI() {
-    els.navSavedCount.textContent = String(state.savedIds.size);
+    const isStandalone =
+      (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+      Boolean(window.navigator.standalone);
+    const showPromo = state.savedIds.size === 0 && !isStandalone;
+    els.navSavedCount.textContent = showPromo ? '1' : String(state.savedIds.size);
+    els.navSavedCount.classList.toggle('is-promo-dot', showPromo);
+    if (els.pwaPromoBadge) {
+      els.pwaPromoBadge.classList.toggle('hidden', !showPromo);
+    }
     requestAnimationFrame(() => updateDockIndicator(false));
   }
 

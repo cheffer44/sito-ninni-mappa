@@ -24,7 +24,7 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
     integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
 
-  <link rel="stylesheet" href="styles.css?v=20261217z30" />
+  <link rel="stylesheet" href="styles.css?v=20261217z32" />
 </head>
 
 <body>
@@ -614,7 +614,10 @@
 
       <div class="pwa-saved-invite">
         <div class="pwa-saved-text">
-          <span class="mono-kicker">SEMPRE CON TE</span>
+          <div class="pwa-saved-kicker-row">
+            <span class="mono-kicker">SEMPRE CON TE</span>
+            <span id="pwa-promo-badge" class="pwa-promo-badge" aria-hidden="true">1</span>
+          </div>
           <p>Aggiungi Ludovica alla schermata Home per consultare i tuoi indirizzi come una web app.</p>
         </div>
         <button type="button" id="saved-pwa-btn" class="pwa-saved-btn">Salva su Home</button>
@@ -787,7 +790,7 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
     integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script src="data.js?v=20261217a"></script>
-  <script src="app.js?v=20261217z3"></script>
+  <script src="app.js?v=20261217z4"></script>
 </body>
 
 </html>
