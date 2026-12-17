@@ -554,7 +554,7 @@ textarea {
   font-weight: 600;
   line-height: 0.95;
   letter-spacing: 0.16em;
-  color: var(--ink);
+  color: var(--bordeaux-dark);
 }
 
 .brand-subtitle {
@@ -1865,8 +1865,17 @@ textarea {
   transition: transform 0.75s var(--ease-velvet);
 }
 
-.embroidered-linen-patch:hover .embroidered-flip-inner,
-.embroidered-linen-patch:focus-visible .embroidered-flip-inner,
+.embroidered-linen-patch {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .embroidered-linen-patch:hover .embroidered-flip-inner {
+    transform: rotateY(180deg);
+  }
+}
+
 .embroidered-linen-patch.is-flipped .embroidered-flip-inner {
   transform: rotateY(180deg);
 }
