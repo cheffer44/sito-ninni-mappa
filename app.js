@@ -449,7 +449,40 @@
   // =========================================================
   // MULTI-TRIP DIARIES & REACTIVE SCHEDULE
   // =========================================================
-  function renderActiveTrip(index) {
+  function updateTripsEdgeMask() {
+    if (!els.tripsScroller) return;
+    const scroller = els.tripsScroller;
+    const maxScroll = Math.max(0, scroller.scrollWidth - scroller.clientWidth);
+    scroller.classList.toggle('is-at-start', scroller.scrollLeft <= 6);
+    scroller.classList.toggle('is-at-end', maxScroll > 0 && scroller.scrollLeft >= maxScroll - 6);
+  }
+
+  function centerActiveTripTab(index, smooth = true) {
+    if (!els.tripsScroller) return;
+    if (!window.matchMedia('(max-width: 900px)').matches) return;
+    const tabs = els.tripsScroller.querySelectorAll('.trip-tab');
+    const activeTab = els.tripsScroller.querySelector(`.trip-tab[data-trip-idx="${index}"]`);
+    if (!activeTab) return;
+    const maxScroll = Math.max(0, els.tripsScroller.scrollWidth - els.tripsScroller.clientWidth);
+    let targetLeft;
+    if (index === 0) {
+      targetLeft = 0;
+    } else if (index === tabs.length - 1) {
+      targetLeft = maxScroll;
+    } else {
+      targetLeft = Math.min(
+        maxScroll,
+        Math.max(0, activeTab.offsetLeft - (els.tripsScroller.clientWidth - activeTab.offsetWidth) / 2)
+      );
+    }
+    els.tripsScroller.scrollTo({
+      left: targetLeft,
+      behavior: smooth ? 'smooth' : 'auto'
+    });
+    updateTripsEdgeMask();
+  }
+
+  function renderActiveTrip(index, options = {}) {
     state.activeTripIndex = index;
     const trip = TRAVEL_DIARIES[index];
     if (!trip) return;
@@ -459,6 +492,10 @@
       tab.classList.toggle('active', active);
       tab.setAttribute('aria-selected', String(active));
     });
+
+    if (!options.fromScroll) {
+      centerActiveTripTab(index, options.smooth !== false);
+    }
 
     els.scheduleStepsList.innerHTML = trip.steps
       .map(
@@ -531,7 +568,6 @@
     els.tripsScroller.innerHTML = TRAVEL_DIARIES.map(
       (trip, i) => `
       <button type="button" class="trip-tab${i === 0 ? ' active' : ''}" data-trip-idx="${i}" role="tab" aria-selected="${i === 0}">
-        <span class="trip-tab-city">${escapeHtml(trip.city)}</span>
         <span class="trip-tab-title">${escapeHtml(trip.title)}</span>
       </button>
     `
@@ -543,7 +579,52 @@
       renderActiveTrip(Number(tab.dataset.tripIdx));
     });
 
-    renderActiveTrip(0);
+    let tripScrollTimer = null;
+    const getBestTripIdxFromScroll = () => {
+      const tabs = Array.from(els.tripsScroller.querySelectorAll('.trip-tab'));
+      if (!tabs.length) return state.activeTripIndex;
+      const scroller = els.tripsScroller;
+      const maxScroll = Math.max(0, scroller.scrollWidth - scroller.clientWidth);
+      if (scroller.scrollLeft <= 8) return 0;
+      if (maxScroll > 0 && scroller.scrollLeft >= maxScroll - 8) return tabs.length - 1;
+      const viewCenter = scroller.scrollLeft + scroller.clientWidth / 2;
+      let bestIdx = state.activeTripIndex;
+      let bestDist = Infinity;
+      tabs.forEach((tab, i) => {
+        const tabCenter = tab.offsetLeft + tab.offsetWidth / 2;
+        const dist = Math.abs(tabCenter - viewCenter);
+        if (dist < bestDist) {
+          bestDist = dist;
+          bestIdx = i;
+        }
+      });
+      return bestIdx;
+    };
+
+    els.tripsScroller.addEventListener(
+      'scroll',
+      () => {
+        if (!window.matchMedia('(max-width: 900px)').matches) return;
+        updateTripsEdgeMask();
+        const bestIdx = getBestTripIdxFromScroll();
+        els.tripsScroller.querySelectorAll('.trip-tab').forEach((tab, i) => {
+          const active = i === bestIdx;
+          tab.classList.toggle('active', active);
+          tab.setAttribute('aria-selected', String(active));
+        });
+        clearTimeout(tripScrollTimer);
+        tripScrollTimer = setTimeout(() => {
+          const settledIdx = getBestTripIdxFromScroll();
+          if (settledIdx !== state.activeTripIndex) {
+            renderActiveTrip(settledIdx, { fromScroll: true });
+          }
+        }, 70);
+      },
+      { passive: true }
+    );
+
+    renderActiveTrip(0, { smooth: false });
+    updateTripsEdgeMask();
   }
 
   function initScrollReveal() {
@@ -1759,45 +1840,47 @@
     });
   });
 
-  function initHotelMoodMarquee() {
-    const marquee = document.getElementById('hotel-mood-marquee');
-    const track = document.getElementById('hotel-mood-track');
-    if (!marquee || !track) return;
+  function initMoodMarquees() {
     const excludedIds = ['1542314831-068cd1dbfeeb', '1551882547-ff40c63fe5fa'];
-    const seenUrls = new Set();
-    const slideUrls = [];
-    VENUES.filter((v) => v.category === 'Hotel' && v.images && v.images.length).forEach((h) => {
-      h.images.forEach((url) => {
-        if (excludedIds.some((bad) => url.includes(bad))) return;
-        if (seenUrls.has(url)) return;
-        seenUrls.add(url);
-        slideUrls.push(url);
+    const marquees = document.querySelectorAll('.hotel-mood-marquee');
+    marquees.forEach((marquee) => {
+      const track = marquee.querySelector('.hotel-mood-track');
+      if (!track) return;
+      const cat = marquee.dataset.moodMarquee || 'Hotel';
+      const seenUrls = new Set();
+      const slideUrls = [];
+      VENUES.filter((v) => v.category === cat && v.images && v.images.length).forEach((item) => {
+        item.images.forEach((url) => {
+          if (cat === 'Hotel' && excludedIds.some((bad) => url.includes(bad))) return;
+          if (seenUrls.has(url)) return;
+          seenUrls.add(url);
+          slideUrls.push(url);
+        });
       });
+      if (!slideUrls.length) return;
+
+      track.innerHTML = slideUrls
+        .slice(0, 6)
+        .map(
+          (url, idx) => `
+          <div class="hotel-mood-slide${idx === 0 ? ' is-active' : ''}">
+            <img src="${escapeHtml(url)}" alt="" loading="lazy" onerror="this.onerror=null;this.src='${FALLBACK_IMAGE}';" />
+          </div>
+        `
+        )
+        .join('');
+
+      const slides = Array.from(track.querySelectorAll('.hotel-mood-slide'));
+      if (slides.length <= 1) return;
+
+      let activeIdx = 0;
+      setInterval(() => {
+        if (document.hidden) return;
+        slides[activeIdx].classList.remove('is-active');
+        activeIdx = (activeIdx + 1) % slides.length;
+        slides[activeIdx].classList.add('is-active');
+      }, 4000);
     });
-    if (!slideUrls.length) return;
-
-    track.innerHTML = slideUrls
-      .slice(0, 6)
-      .map(
-        (url, idx) => `
-        <div class="hotel-mood-slide${idx === 0 ? ' is-active' : ''}">
-          <img src="${escapeHtml(url)}" alt="" loading="lazy" onerror="this.onerror=null;this.src='${FALLBACK_IMAGE}';" />
-        </div>
-      `
-      )
-      .join('');
-
-    const slides = Array.from(track.querySelectorAll('.hotel-mood-slide'));
-    if (slides.length <= 1) return;
-
-    let activeIdx = 0;
-
-    setInterval(() => {
-      if (document.hidden) return;
-      slides[activeIdx].classList.remove('is-active');
-      activeIdx = (activeIdx + 1) % slides.length;
-      slides[activeIdx].classList.add('is-active');
-    }, 4000);
   }
 
   function initHeartsPortalVideo() {
@@ -1864,7 +1947,7 @@
     tryPlay();
   }
 
-  initHotelMoodMarquee();
+  initMoodMarquees();
   initHeartsPortalVideo();
 
   const openHeartsPortal = () => {
