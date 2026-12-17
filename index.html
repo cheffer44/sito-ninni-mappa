@@ -3,7 +3,7 @@
 
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>LUDOVICA — Mappa di Hotel, Ristoranti &amp; Dimore</title>
   <meta name="description" content="La mia mappa di Hotel, Ristoranti e indirizzi scelti per voi." />
   <meta name="theme-color" content="#FAF7F2" />
@@ -29,7 +29,7 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
     integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
 
-  <link rel="stylesheet" href="styles.css?v=20261217z44" />
+  <link rel="stylesheet" href="styles.css?v=20261217z46" />
 </head>
 
 <body>
@@ -633,6 +633,14 @@
       </div>
 
       <div id="saved-empty" class="empty-state hidden">
+        <p class="mono-kicker">TACCUINO VUOTO</p>
+        <h2 class="empty-title">Non hai ancora salvato nessun indirizzo.</h2>
+        <p class="empty-desc">Esplora la mia guida o apri la Mappa e tocca il cuore sui posti che vuoi tenere a mente.
+        </p>
+        <button type="button" id="saved-go-explore-btn" class="btn-edition-primary">Torna a Esplora</button>
+      </div>
+
+      <div class="embroidered-saved-signoff">
         <div class="embroidered-linen-patch embroidered-saved-patch" tabindex="0" role="button"
           aria-label="Corgi ricamato di Ludovica">
           <div class="embroidered-flip-inner">
@@ -646,11 +654,6 @@
             </div>
           </div>
         </div>
-        <p class="mono-kicker">TACCUINO VUOTO</p>
-        <h2 class="empty-title">Non hai ancora salvato nessun indirizzo.</h2>
-        <p class="empty-desc">Esplora la mia guida o apri la Mappa e tocca il cuore sui posti che vuoi tenere a mente.
-        </p>
-        <button type="button" id="saved-go-explore-btn" class="btn-edition-primary">Torna a Esplora</button>
       </div>
     </div>
   </section>
