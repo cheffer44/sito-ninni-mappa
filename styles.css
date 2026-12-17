@@ -2230,12 +2230,13 @@ textarea {
   left: 0;
   width: 52.5%;
   top: 100%;
-  height: 36px;
+  height: 40px;
   pointer-events: none;
   background: linear-gradient(180deg,
-      rgba(252, 251, 249, 0.88) 0%,
-      rgba(252, 251, 249, 0.56) 35%,
-      rgba(252, 251, 249, 0.2) 70%,
+      rgba(252, 251, 249, 0.86) 0%,
+      rgba(252, 251, 249, 0.52) 34%,
+      rgba(252, 251, 249, 0.22) 64%,
+      rgba(252, 251, 249, 0.06) 86%,
       rgba(252, 251, 249, 0) 100%);
 }
 
@@ -2456,7 +2457,7 @@ textarea {
   height: 42px;
   border-radius: var(--radius-pill);
   border: 1px solid var(--hairline);
-  background: var(--surface-paper);
+  background: var(--bg-linen);
   color: var(--ink);
   font-family: var(--font-sans);
   font-size: 13px;
@@ -2645,12 +2646,12 @@ textarea {
 .cat-pill.active {
   background: linear-gradient(
     135deg,
-    rgba(244, 178, 200, 0.62) 0%,
-    rgba(249, 196, 214, 0.48) 52%,
-    rgba(244, 178, 200, 0.56) 100%
+    rgba(250, 218, 221, 0.84) 0%,
+    rgba(252, 228, 230, 0.68) 52%,
+    rgba(250, 218, 221, 0.78) 100%
   );
-  backdrop-filter: blur(24px) saturate(140%) brightness(1.04);
-  -webkit-backdrop-filter: blur(24px) saturate(140%) brightness(1.04);
+  backdrop-filter: blur(24px) saturate(155%) brightness(1.03);
+  -webkit-backdrop-filter: blur(24px) saturate(155%) brightness(1.03);
   color: var(--bordeaux);
   box-shadow: none;
 }
@@ -2658,9 +2659,9 @@ textarea {
 .cat-pill.active::before {
   background: linear-gradient(
     135deg,
-    rgba(88, 24, 53, 0.68) 0%,
-    rgba(88, 24, 53, 0.34) 50%,
-    rgba(88, 24, 53, 0.58) 100%
+    rgba(196, 108, 128, 0.78) 0%,
+    rgba(214, 134, 152, 0.5) 50%,
+    rgba(196, 108, 128, 0.7) 100%
   );
 }
 
@@ -4182,13 +4183,13 @@ body.has-drawer-open .map-legend {
   .hero-edition,
   .hero-edition.hero-striped-table {
     min-height: auto;
-    padding: 72px 14px 24px;
+    padding: 108px 14px 18px;
     align-items: center;
     justify-content: center;
   }
 
   .botanical-divider {
-    padding: 10px 16px;
+    padding: 18px 16px 24px;
   }
 
   .hero-edition-frame {
@@ -4592,22 +4593,23 @@ body.has-drawer-open .map-legend {
     right: 0;
     width: auto;
     top: 100%;
-    height: 34px;
+    height: 36px;
     pointer-events: none;
     background: linear-gradient(180deg,
-        rgba(252, 251, 249, 0.88) 0%,
-        rgba(252, 251, 249, 0.56) 35%,
-        rgba(252, 251, 249, 0.2) 70%,
+        rgba(252, 251, 249, 0.86) 0%,
+        rgba(252, 251, 249, 0.52) 34%,
+        rgba(252, 251, 249, 0.22) 64%,
+        rgba(252, 251, 249, 0.06) 86%,
         rgba(252, 251, 249, 0) 100%);
   }
 
   #view-mappa:has(.split-layout[data-mobile-view="list"]) .filters-bar::after {
-    height: 76px;
+    height: 48px;
     background: linear-gradient(180deg,
-        rgba(252, 251, 249, 0.96) 0%,
-        rgba(252, 251, 249, 0.88) 28%,
-        rgba(252, 251, 249, 0.54) 58%,
-        rgba(252, 251, 249, 0.18) 82%,
+        rgba(252, 251, 249, 0.88) 0%,
+        rgba(252, 251, 249, 0.58) 32%,
+        rgba(252, 251, 249, 0.26) 62%,
+        rgba(252, 251, 249, 0.08) 84%,
         rgba(252, 251, 249, 0) 100%);
   }
 
@@ -4618,37 +4620,6 @@ body.has-drawer-open .map-legend {
     display: block;
     margin-bottom: -48px;
     padding: 4px 0;
-  }
-
-  .floating-categories-bar::before,
-  .floating-categories-bar::after {
-    content: '';
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    width: 22px;
-    z-index: 2;
-    pointer-events: none;
-  }
-
-  .floating-categories-bar::before {
-    left: 0;
-    background: linear-gradient(
-      90deg,
-      rgba(252, 251, 249, 0.92) 0%,
-      rgba(252, 251, 249, 0.45) 55%,
-      rgba(252, 251, 249, 0) 100%
-    );
-  }
-
-  .floating-categories-bar::after {
-    right: 0;
-    background: linear-gradient(
-      270deg,
-      rgba(252, 251, 249, 0.92) 0%,
-      rgba(252, 251, 249, 0.45) 55%,
-      rgba(252, 251, 249, 0) 100%
-    );
   }
 
   .category-pills {

@@ -446,6 +446,7 @@
       if (map) map.invalidateSize({ pan: false });
       syncFilterControlsUI();
       renderMapView(false);
+      if (typeof schedulePillsEdgeFade === 'function') schedulePillsEdgeFade();
       setTimeout(() => {
         if (map) {
           map.invalidateSize({ pan: false });
@@ -2307,6 +2308,39 @@
       renderMapView(true);
     });
   });
+
+  let schedulePillsEdgeFade = null;
+  const categoryPillsTrack = document.getElementById('category-pills');
+  if (categoryPillsTrack) {
+    let pillsFadeRaf = 0;
+    const updateCategoryPillsEdgeFade = () => {
+      pillsFadeRaf = 0;
+      if (categoryPillsTrack.scrollWidth <= categoryPillsTrack.clientWidth + 2) {
+        els.categoryPills.forEach((pill) => {
+          pill.style.opacity = '';
+        });
+        return;
+      }
+      const trackRect = categoryPillsTrack.getBoundingClientRect();
+      if (!trackRect.width) return;
+      const fadeEdge = 36;
+      els.categoryPills.forEach((pill) => {
+        const rect = pill.getBoundingClientRect();
+        const insideLeft = rect.right - trackRect.left;
+        const insideRight = trackRect.right - rect.left;
+        const leftFactor = Math.max(0, Math.min(1, insideLeft / fadeEdge));
+        const rightFactor = Math.max(0, Math.min(1, insideRight / fadeEdge));
+        const factor = Math.min(leftFactor, rightFactor);
+        pill.style.opacity = factor >= 0.995 ? '' : (factor * factor * (3 - 2 * factor)).toFixed(3);
+      });
+    };
+    schedulePillsEdgeFade = () => {
+      if (!pillsFadeRaf) pillsFadeRaf = requestAnimationFrame(updateCategoryPillsEdgeFade);
+    };
+    categoryPillsTrack.addEventListener('scroll', schedulePillsEdgeFade, { passive: true });
+    window.addEventListener('resize', schedulePillsEdgeFade, { passive: true });
+    schedulePillsEdgeFade();
+  }
 
   if (els.filterCity) {
     els.filterCity.addEventListener('change', (e) => {
