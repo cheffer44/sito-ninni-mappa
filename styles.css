@@ -1852,20 +1852,20 @@ textarea {
   }
 }
 
-.scroll-reveal {
-  opacity: 1;
-  transform: none;
-  filter: blur(0);
-  transition: opacity 0.9s var(--ease-velvet), transform 0.9s var(--ease-velvet), filter 0.9s var(--ease-velvet);
-}
-
-.scroll-reveal:not(.is-visible) {
-  filter: blur(3px);
-}
-
+.scroll-reveal,
+.scroll-reveal:not(.is-visible),
 .scroll-reveal.is-visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: none;
+  filter: none;
+}
+
+.hero-edition-frame {
+  will-change: transform, opacity;
+}
+
+.scroll-reveal .sec-inner {
+  will-change: transform, opacity;
 }
 
 /* =========================================================

@@ -502,27 +502,145 @@
   }
 
   function initScrollReveal() {
-    const sections = document.querySelectorAll('.scroll-reveal');
+    const sections = Array.from(document.querySelectorAll('.scroll-reveal'));
     if (!sections.length) return;
+    sections.forEach((s) => s.classList.add('is-visible'));
 
-    if (!('IntersectionObserver' in window)) {
-      sections.forEach((s) => s.classList.add('is-visible'));
-      return;
-    }
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.1, rootMargin: '0px 0px -30px 0px' }
-    );
+    const heroFrame = document.querySelector('.hero-edition-frame');
+    const plumVideo = document.getElementById('hearts-portal-video');
 
-    sections.forEach((s) => observer.observe(s));
+    const items = sections
+      .map((sec) => ({
+        sec,
+        inner: sec.querySelector('.sec-inner'),
+        y: 0,
+        op: 1
+      }))
+      .filter((item) => item.inner);
+
+    let heroY = 0;
+    let heroOp = 1;
+    let videoY = 0;
+    let rafId = null;
+
+    const computeTargets = () => {
+      const vh = window.innerHeight || 800;
+
+      let targetHeroY = 0;
+      let targetHeroOp = 1;
+      if (heroFrame) {
+        const rect = heroFrame.getBoundingClientRect();
+        if (rect.top < 0 && rect.bottom > 0) {
+          const exitT = Math.min(1, Math.abs(rect.top) / (vh * 0.85));
+          targetHeroY = -(exitT * 58);
+          targetHeroOp = 1 - exitT * 0.45;
+        }
+      }
+
+      let targetVideoY = 0;
+      if (plumVideo) {
+        const r = plumVideo.getBoundingClientRect();
+        if (r.bottom > 0 && r.top < vh) {
+          const progress = (r.top + r.height * 0.5 - vh * 0.5) / vh;
+          targetVideoY = Math.max(-22, Math.min(22, progress * -32));
+        }
+      }
+
+      items.forEach((item) => {
+        const r = item.sec.getBoundingClientRect();
+        let targetY = 0;
+        let targetOp = 1;
+
+        if (r.top > vh) {
+          targetY = 110;
+          targetOp = 0;
+        } else if (r.top > vh * 0.22) {
+          const t = 1 - (r.top - vh * 0.22) / (vh * 0.78);
+          const clamped = Math.max(0, Math.min(1, t));
+          const eased = 1 - Math.pow(1 - clamped, 2.6);
+          targetY = (1 - eased) * 110;
+          targetOp = Math.min(1, clamped * 1.35);
+        } else if (r.bottom < vh * 0.35 && r.bottom > 0) {
+          const exitT = Math.max(0, Math.min(1, 1 - r.bottom / (vh * 0.35)));
+          targetY = -(exitT * 46);
+          targetOp = 1 - exitT * 0.4;
+        }
+
+        item.targetY = targetY;
+        item.targetOp = targetOp;
+      });
+
+      return { targetHeroY, targetHeroOp, targetVideoY };
+    };
+
+    const tick = () => {
+      rafId = null;
+      if (state.currentView !== 'esplora') return;
+
+      const { targetHeroY, targetHeroOp, targetVideoY } = computeTargets();
+      const ease = 0.1;
+      let moving = false;
+
+      if (heroFrame) {
+        heroY += (targetHeroY - heroY) * ease;
+        heroOp += (targetHeroOp - heroOp) * ease;
+        if (Math.abs(targetHeroY - heroY) > 0.15 || Math.abs(targetHeroOp - heroOp) > 0.004) {
+          moving = true;
+        } else {
+          heroY = targetHeroY;
+          heroOp = targetHeroOp;
+        }
+        heroFrame.style.transform = `translate3d(0, ${heroY.toFixed(2)}px, 0)`;
+        heroFrame.style.opacity = heroOp.toFixed(3);
+      }
+
+      if (plumVideo) {
+        videoY += (targetVideoY - videoY) * ease;
+        if (Math.abs(targetVideoY - videoY) > 0.15) moving = true;
+        else videoY = targetVideoY;
+        plumVideo.style.transform = `translate3d(0, ${videoY.toFixed(2)}px, 0) scale(1.08)`;
+      }
+
+      items.forEach((item) => {
+        item.y += (item.targetY - item.y) * ease;
+        item.op += (item.targetOp - item.op) * ease;
+        if (Math.abs(item.targetY - item.y) > 0.15 || Math.abs(item.targetOp - item.op) > 0.004) {
+          moving = true;
+        } else {
+          item.y = item.targetY;
+          item.op = item.targetOp;
+        }
+        item.inner.style.transform = `translate3d(0, ${item.y.toFixed(2)}px, 0)`;
+        item.inner.style.opacity = item.op.toFixed(3);
+      });
+
+      if (moving) {
+        rafId = requestAnimationFrame(tick);
+      }
+    };
+
+    const kick = () => {
+      if (!rafId) {
+        rafId = requestAnimationFrame(tick);
+      }
+    };
+
+    // Inizializza subito senza salto iniziale
+    const initTargets = computeTargets();
+    heroY = initTargets.targetHeroY;
+    heroOp = initTargets.targetHeroOp;
+    videoY = initTargets.targetVideoY;
+    items.forEach((item) => {
+      item.y = item.targetY;
+      item.op = item.targetOp;
+      item.inner.style.transform = `translate3d(0, ${item.y.toFixed(2)}px, 0)`;
+      item.inner.style.opacity = item.op.toFixed(3);
+    });
+
+    window.addEventListener('scroll', kick, { passive: true });
+    window.addEventListener('resize', kick, { passive: true });
   }
 
   // =========================================================
