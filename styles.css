@@ -704,20 +704,14 @@ textarea {
   border-radius: var(--radius-pill);
   font-family: var(--font-mono);
   font-size: 10.5px;
-  background: rgba(88, 24, 53, 0.12);
-  color: var(--bordeaux);
-}
-
-.dock-count.is-promo-dot {
-  background: #DF8FA3;
-  border: none;
-  color: #FCFBF9;
   font-weight: 700;
+  background: #DF8FA3;
+  color: #FCFBF9;
 }
 
 .dock-btn.active .dock-count,
 .dock-btn.active .dock-count.is-promo-dot {
-  background: rgba(252, 251, 249, 0.25);
+  background: #DF8FA3;
   color: #FCFBF9;
 }
 
