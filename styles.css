@@ -2812,6 +2812,31 @@ textarea {
   height: calc(100% + 76px);
   overflow-y: auto;
   padding: 144px 32px 110px;
+  scrollbar-width: thin;
+  scrollbar-color: #EDB5C0 transparent;
+}
+
+.list-pane::-webkit-scrollbar {
+  width: 11px;
+}
+
+.list-pane::-webkit-scrollbar-track {
+  background: transparent;
+  margin: 76px 0 18px;
+}
+
+.list-pane::-webkit-scrollbar-thumb {
+  background: rgba(237, 181, 192, 0.9);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+.list-pane::-webkit-scrollbar-thumb:hover,
+.list-pane::-webkit-scrollbar-thumb:active {
+  background: rgba(223, 143, 163, 0.98);
+  border: 2px solid transparent;
+  background-clip: content-box;
 }
 
 .map-pane .leaflet-top {
