@@ -1708,14 +1708,25 @@
     const marquee = document.getElementById('hotel-mood-marquee');
     const track = document.getElementById('hotel-mood-track');
     if (!marquee || !track) return;
-    const hotels = VENUES.filter((v) => v.category === 'Hotel' && v.images && v.images.length).slice(0, 8);
-    if (!hotels.length) return;
+    const excludedIds = ['1542314831-068cd1dbfeeb', '1551882547-ff40c63fe5fa'];
+    const seenUrls = new Set();
+    const slideUrls = [];
+    VENUES.filter((v) => v.category === 'Hotel' && v.images && v.images.length).forEach((h) => {
+      h.images.forEach((url) => {
+        if (excludedIds.some((bad) => url.includes(bad))) return;
+        if (seenUrls.has(url)) return;
+        seenUrls.add(url);
+        slideUrls.push(url);
+      });
+    });
+    if (!slideUrls.length) return;
 
-    track.innerHTML = hotels
+    track.innerHTML = slideUrls
+      .slice(0, 6)
       .map(
-        (h, idx) => `
+        (url, idx) => `
         <div class="hotel-mood-slide${idx === 0 ? ' is-active' : ''}">
-          <img src="${escapeHtml(h.images[0])}" alt="" loading="lazy" onerror="this.onerror=null;this.src='${FALLBACK_IMAGE}';" />
+          <img src="${escapeHtml(url)}" alt="" loading="lazy" onerror="this.onerror=null;this.src='${FALLBACK_IMAGE}';" />
         </div>
       `
       )
