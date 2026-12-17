@@ -1183,7 +1183,10 @@ textarea {
   color: var(--bordeaux);
 }
 
-#moods-title em,
+#moods-title em {
+  color: #6B947A;
+}
+
 #schedule-title em,
 #sec-categories .sec-title em,
 #view-salvati .sec-title em {
@@ -4919,11 +4922,11 @@ html.is-standalone #footer-pwa-btn {
     width: fit-content;
     max-width: calc(100vw - 24px);
     justify-content: center;
-    bottom: calc(32px + env(safe-area-inset-bottom, 0px));
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
   }
 
   html.is-standalone .mobile-switcher {
-    bottom: calc(106px + env(safe-area-inset-bottom, 0px));
+    bottom: calc(68px + env(safe-area-inset-bottom, 0px));
   }
 }
 
