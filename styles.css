@@ -554,7 +554,7 @@ textarea {
   font-weight: 600;
   line-height: 0.95;
   letter-spacing: 0.16em;
-  color: var(--bordeaux-dark);
+  color: #4A0D1C;
 }
 
 .brand-subtitle {
@@ -4901,6 +4901,11 @@ body.has-drawer-open .map-legend {
   color: #FCFBF9;
 }
 
+html.is-standalone .pwa-saved-invite,
+html.is-standalone #footer-pwa-btn {
+  display: none;
+}
+
 @media (display-mode: standalone) {
   .pwa-saved-invite,
   #footer-pwa-btn {
@@ -4908,16 +4913,16 @@ body.has-drawer-open .map-legend {
   }
 }
 
-@media (max-width: 900px) and (display-mode: standalone) {
-  .floating-dock {
+@media (max-width: 900px) {
+  html.is-standalone .floating-dock {
     width: fit-content;
     max-width: calc(100vw - 24px);
     justify-content: center;
-    bottom: calc(30px + env(safe-area-inset-bottom, 20px));
+    bottom: calc(32px + env(safe-area-inset-bottom, 0px));
   }
 
-  .mobile-switcher {
-    bottom: calc(100px + env(safe-area-inset-bottom, 20px));
+  html.is-standalone .mobile-switcher {
+    bottom: calc(106px + env(safe-area-inset-bottom, 0px));
   }
 }
 
