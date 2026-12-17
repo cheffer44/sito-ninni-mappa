@@ -24,7 +24,7 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
     integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
 
-  <link rel="stylesheet" href="styles.css?v=20261217z20" />
+  <link rel="stylesheet" href="styles.css?v=20261217z23" />
 </head>
 
 <body>
@@ -480,6 +480,14 @@
             </svg>
             <input type="search" id="map-search-input" class="search-input"
               placeholder="Cerca hotel, ristorante, città o meta…" autocomplete="off" />
+            <button type="button" class="search-near-me-inline" disabled aria-disabled="true"
+              title="Localizzazione in arrivo prossimamente" aria-label="Vicino a me">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9"
+                aria-hidden="true">
+                <path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10Z"></path>
+                <circle cx="12" cy="11" r="2.2"></circle>
+              </svg>
+            </button>
             <div class="search-radius-wrap" title="Seleziona raggio di ricerca">
               <span id="search-radius-label" class="search-radius-label hidden"></span>
               <svg class="search-radius-chevron" viewBox="0 0 24 24" width="14" height="14" fill="none"
@@ -504,14 +512,6 @@
                 <circle cx="12" cy="11" r="2.2"></circle>
               </svg>
               <span>Vicino a me</span>
-            </button>
-
-            <button type="button" id="map-concierge-btn" class="map-concierge-pill" aria-haspopup="dialog">
-              <svg class="concierge-star-icon" viewBox="0 0 24 24" width="12" height="12" fill="currentColor"
-                aria-hidden="true">
-                <path d="M12 2l2.1 7.9L22 12l-7.9 2.1L12 22l-2.1-7.9L2 12l7.9-2.1L12 2z"></path>
-              </svg>
-              <span>Chiedi a me</span>
             </button>
 
             <div class="status-select-wrap" id="status-select-wrap">
