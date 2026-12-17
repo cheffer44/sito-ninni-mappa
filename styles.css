@@ -4856,6 +4856,10 @@ body.has-drawer-open .map-legend {
     margin-top: 0;
   }
 
+  .split-layout::after {
+    display: none;
+  }
+
   .split-layout[data-mobile-view="list"] .map-pane {
     display: none;
   }
