@@ -2214,10 +2214,20 @@ textarea {
 .filters-bar {
   position: relative;
   z-index: 24;
-  background: rgba(252, 251, 249, 0.88);
-  backdrop-filter: blur(20px) saturate(165%);
-  -webkit-backdrop-filter: blur(20px) saturate(165%);
+  background: transparent;
   border-bottom: none;
+}
+
+.filters-bar::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 47.5%;
+  bottom: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: rgba(252, 251, 249, 0.96);
 }
 
 .filters-bar.is-menu-open {
@@ -2227,17 +2237,35 @@ textarea {
 .filters-bar::after {
   content: '';
   position: absolute;
+  top: 0;
   left: 0;
   width: 52.5%;
-  top: 100%;
-  height: 48px;
+  bottom: -64px;
+  z-index: -1;
   pointer-events: none;
   background: linear-gradient(180deg,
-      rgba(252, 251, 249, 0.88) 0%,
-      rgba(252, 251, 249, 0.58) 32%,
-      rgba(252, 251, 249, 0.26) 62%,
-      rgba(252, 251, 249, 0.08) 84%,
+      rgba(252, 251, 249, 0.98) 0%,
+      rgba(252, 251, 249, 0.92) 44%,
+      rgba(252, 251, 249, 0.64) 64%,
+      rgba(252, 251, 249, 0.3) 80%,
+      rgba(252, 251, 249, 0.09) 92%,
       rgba(252, 251, 249, 0) 100%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-mask-image: linear-gradient(180deg,
+      #000 0%,
+      #000 46%,
+      rgba(0, 0, 0, 0.68) 66%,
+      rgba(0, 0, 0, 0.28) 82%,
+      rgba(0, 0, 0, 0.08) 93%,
+      transparent 100%);
+  mask-image: linear-gradient(180deg,
+      #000 0%,
+      #000 46%,
+      rgba(0, 0, 0, 0.68) 66%,
+      rgba(0, 0, 0, 0.28) 82%,
+      rgba(0, 0, 0, 0.08) 93%,
+      transparent 100%);
 }
 
 .filters-inner {
@@ -2732,7 +2760,7 @@ textarea {
   align-items: center;
   justify-content: space-between;
   gap: 6px;
-  padding: 0 32px 8px;
+  padding: 0 47px 8px 32px;
   pointer-events: auto;
 }
 
@@ -2759,7 +2787,7 @@ textarea {
   content: '';
   position: absolute;
   left: 0;
-  right: 0;
+  width: 52.5%;
   bottom: 0;
   height: 48px;
   z-index: 15;
@@ -2773,37 +2801,10 @@ textarea {
 }
 
 .list-pane {
-  height: 100%;
+  margin-top: -76px;
+  height: calc(100% + 76px);
   overflow-y: auto;
-  padding: 68px 32px 110px;
-  -webkit-mask-image: linear-gradient(180deg,
-      rgba(0, 0, 0, 0) 0px,
-      rgba(0, 0, 0, 0) 12px,
-      rgba(0, 0, 0, 0.16) 30px,
-      rgba(0, 0, 0, 0.44) 52px,
-      rgba(0, 0, 0, 0.76) 74px,
-      rgba(0, 0, 0, 0.95) 94px,
-      #000 108px,
-      #000 calc(100% - 72px),
-      rgba(0, 0, 0, 0.96) calc(100% - 60px),
-      rgba(0, 0, 0, 0.82) calc(100% - 45px),
-      rgba(0, 0, 0, 0.52) calc(100% - 28px),
-      rgba(0, 0, 0, 0.22) calc(100% - 13px),
-      rgba(0, 0, 0, 0.04) 100%);
-  mask-image: linear-gradient(180deg,
-      rgba(0, 0, 0, 0) 0px,
-      rgba(0, 0, 0, 0) 12px,
-      rgba(0, 0, 0, 0.16) 30px,
-      rgba(0, 0, 0, 0.44) 52px,
-      rgba(0, 0, 0, 0.76) 74px,
-      rgba(0, 0, 0, 0.95) 94px,
-      #000 108px,
-      #000 calc(100% - 72px),
-      rgba(0, 0, 0, 0.96) calc(100% - 60px),
-      rgba(0, 0, 0, 0.82) calc(100% - 45px),
-      rgba(0, 0, 0, 0.52) calc(100% - 28px),
-      rgba(0, 0, 0, 0.22) calc(100% - 13px),
-      rgba(0, 0, 0, 0.04) 100%);
+  padding: 144px 32px 110px;
 }
 
 .map-pane .leaflet-top {
@@ -4587,31 +4588,40 @@ body.has-drawer-open .map-legend {
     z-index: 50;
   }
 
-  .filters-bar::after {
-    content: '';
-    position: absolute;
+  .filters-bar::before {
+    top: 0;
     left: 0;
     right: 0;
     width: auto;
-    top: 100%;
-    height: 36px;
-    pointer-events: none;
+    bottom: -76px;
     background: linear-gradient(180deg,
-        rgba(252, 251, 249, 0.86) 0%,
-        rgba(252, 251, 249, 0.52) 34%,
-        rgba(252, 251, 249, 0.22) 64%,
-        rgba(252, 251, 249, 0.06) 86%,
+        rgba(252, 251, 249, 0.98) 0%,
+        rgba(252, 251, 249, 0.92) 38%,
+        rgba(252, 251, 249, 0.64) 58%,
+        rgba(252, 251, 249, 0.3) 76%,
+        rgba(252, 251, 249, 0.09) 90%,
         rgba(252, 251, 249, 0) 100%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-mask-image: linear-gradient(180deg,
+        #000 0%,
+        #000 40%,
+        rgba(0, 0, 0, 0.68) 62%,
+        rgba(0, 0, 0, 0.28) 80%,
+        rgba(0, 0, 0, 0.08) 92%,
+        transparent 100%);
+    mask-image: linear-gradient(180deg,
+        #000 0%,
+        #000 40%,
+        rgba(0, 0, 0, 0.68) 62%,
+        rgba(0, 0, 0, 0.28) 80%,
+        rgba(0, 0, 0, 0.08) 92%,
+        transparent 100%);
   }
 
+  .filters-bar::after,
   #view-mappa:has(.split-layout[data-mobile-view="list"]) .filters-bar::after {
-    height: 48px;
-    background: linear-gradient(180deg,
-        rgba(252, 251, 249, 0.88) 0%,
-        rgba(252, 251, 249, 0.58) 32%,
-        rgba(252, 251, 249, 0.26) 62%,
-        rgba(252, 251, 249, 0.08) 84%,
-        rgba(252, 251, 249, 0) 100%);
+    display: none;
   }
 
   .floating-categories-bar {
@@ -4784,6 +4794,7 @@ body.has-drawer-open .map-legend {
   .split-layout {
     display: block;
     min-height: auto;
+    margin-top: 0;
   }
 
   .split-layout[data-mobile-view="list"] .map-pane {
@@ -4795,6 +4806,7 @@ body.has-drawer-open .map-legend {
   }
 
   .list-pane {
+    margin-top: 0;
     height: auto;
     overflow-y: visible;
     padding: 58px 14px 145px;
