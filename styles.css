@@ -523,15 +523,15 @@ textarea {
 
 .site-header.is-over-hero::before {
   opacity: 1;
-  background: rgba(252, 251, 249, 0.18);
-  backdrop-filter: blur(20px) saturate(135%);
-  -webkit-backdrop-filter: blur(20px) saturate(135%);
+  background: rgba(252, 251, 249, 0.1);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
 }
 
 .site-header.is-over-hero {
-  background: rgba(252, 251, 249, 0.18);
-  backdrop-filter: blur(20px) saturate(135%);
-  -webkit-backdrop-filter: blur(20px) saturate(135%);
+  background: rgba(252, 251, 249, 0.1);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
   border-bottom-color: transparent;
 }
 
@@ -540,6 +540,20 @@ html.is-standalone .site-header.is-over-hero {
   padding-top: calc(70px + env(safe-area-inset-top, 0px));
   -webkit-transform: none;
   transform: none;
+}
+
+@media (max-width: 900px) {
+  .site-header.is-over-hero {
+    top: -70px;
+    padding-top: calc(70px + env(safe-area-inset-top, 0px));
+    -webkit-transform: none;
+    transform: none;
+  }
+
+  .site-header.is-over-hero.is-header-hidden {
+    -webkit-transform: translate3d(0, -110%, 0);
+    transform: translate3d(0, -110%, 0);
+  }
 }
 
 html.is-standalone .site-header.is-over-hero.is-header-hidden {
