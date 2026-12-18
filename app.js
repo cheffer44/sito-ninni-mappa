@@ -371,7 +371,10 @@
     if (!els.mainHeader) return;
     const currentY = Math.max(0, window.scrollY || 0);
     const isExplore = state.currentView === 'esplora';
-    const isOver = isExplore;
+    const heroEl = document.querySelector('.hero-edition');
+    const heroThreshold = heroEl ? Math.max(150, heroEl.offsetHeight * 0.38) : 260;
+    const isMobileOrApp = window.innerWidth <= 900 || document.documentElement.classList.contains('is-standalone');
+    const isOver = isExplore && (isMobileOrApp || currentY <= heroThreshold);
     els.mainHeader.classList.toggle('is-over-hero', isOver);
 
     if (!isExplore) {
@@ -379,9 +382,6 @@
       lastScrollY = currentY;
       return;
     }
-
-    const heroEl = document.querySelector('.hero-edition');
-    const heroThreshold = heroEl ? Math.max(260, heroEl.offsetHeight * 0.72) : 480;
 
     if (currentY <= heroThreshold) {
       els.mainHeader.classList.remove('is-header-hidden');
