@@ -540,14 +540,14 @@ textarea {
 }
 
 html.is-standalone .site-header.is-over-hero {
-  top: 0;
-  padding-top: env(safe-area-inset-top, 0px);
+  top: -70px;
+  padding-top: calc(70px + env(safe-area-inset-top, 0px));
   -webkit-transform: none;
   transform: none;
 }
 
 @media (max-width: 900px) {
-  body::before {
+  html:not(.is-standalone) body::before {
     content: '';
     position: fixed;
     top: 0;
@@ -559,22 +559,22 @@ html.is-standalone .site-header.is-over-hero {
     pointer-events: none;
   }
 
-  .site-header.is-over-hero {
+  html:not(.is-standalone) .site-header.is-over-hero {
     top: 0;
     padding-top: env(safe-area-inset-top, 0px);
     -webkit-transform: none;
     transform: none;
   }
 
-  .site-header.is-over-hero.is-header-hidden {
+  html:not(.is-standalone) .site-header.is-over-hero.is-header-hidden {
     -webkit-transform: translate3d(0, -110%, 0);
     transform: translate3d(0, -110%, 0);
   }
 }
 
 html.is-standalone .site-header.is-over-hero.is-header-hidden {
-  -webkit-transform: translate3d(0, -110%, 0);
-  transform: translate3d(0, -110%, 0);
+  -webkit-transform: translate3d(0, -260px, 0);
+  transform: translate3d(0, -260px, 0);
 }
 
 .header-inner {
