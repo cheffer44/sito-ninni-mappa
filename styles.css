@@ -5428,6 +5428,14 @@ html.is-standalone #footer-pwa-btn {
 }
 
 @media (max-width: 900px) {
+  html.is-standalone .hero-edition.hero-striped-table {
+    padding-top: calc(74px + env(safe-area-inset-top, 0px));
+  }
+
+  html.is-standalone .saved-container {
+    padding-top: calc(66px + env(safe-area-inset-top, 0px));
+  }
+
   html.is-standalone .floating-dock {
     width: fit-content;
     max-width: calc(100vw - 24px);
