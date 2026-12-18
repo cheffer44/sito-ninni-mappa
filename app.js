@@ -1070,16 +1070,38 @@
   function renderVenueCardHTML(v) {
     const isSaved = state.savedIds.has(v.id);
     const isActive = state.activeVenueId === v.id;
+    const imgs = (v.images && v.images.length) ? v.images : [FALLBACK_IMAGE];
+    const hasMulti = imgs.length > 1;
+    const slidesHtml = imgs
+      .map(
+        (src, idx) => `
+          <img
+            class="card-media-slide"
+            src="${escapeHtml(src)}"
+            alt="${escapeHtml(v.name)} — ${escapeHtml(v.city)}${hasMulti ? ` (${idx + 1}/${imgs.length})` : ''}"
+            loading="lazy"
+            onerror="this.onerror=null;this.src='${FALLBACK_IMAGE}';"
+          />
+        `
+      )
+      .join('');
+    const controlsHtml = hasMulti
+      ? `
+          <button type="button" class="card-media-arrow is-prev" data-card-slide="-1" aria-label="Foto precedente">&#8249;</button>
+          <button type="button" class="card-media-arrow is-next" data-card-slide="1" aria-label="Foto successiva">&#8250;</button>
+          <div class="card-media-dots" aria-hidden="true">
+            ${imgs.map((_, idx) => `<span class="card-media-dot${idx === 0 ? ' is-active' : ''}"></span>`).join('')}
+          </div>
+        `
+      : '';
 
     return `
       <article class="venue-card${isActive ? ' is-active' : ''}" data-id="${escapeHtml(v.id)}" tabindex="0">
         <div class="card-media">
-          <img
-            src="${escapeHtml(v.images[0])}"
-            alt="${escapeHtml(v.name)} — ${escapeHtml(v.city)}"
-            loading="lazy"
-            onerror="this.onerror=null;this.src='${FALLBACK_IMAGE}';"
-          />
+          <div class="card-media-track">
+            ${slidesHtml}
+          </div>
+          ${controlsHtml}
           <button
             type="button"
             class="card-fav-btn${isSaved ? ' saved' : ''}"
@@ -2102,6 +2124,7 @@
       const targetLeft = card.offsetLeft - (viewport.clientWidth - card.offsetWidth) / 2;
       viewport.scrollTo({ left: targetLeft, behavior: smooth ? 'smooth' : 'auto' });
       updateCenteredHighlight();
+      if (!smooth) requestAnimationFrame(updateCenteredHighlight);
     }
 
     let scrollTimer = null;
@@ -2432,7 +2455,35 @@
     });
   });
 
+  document.addEventListener('scroll', (e) => {
+    const track = e.target;
+    if (!track || !track.classList || !track.classList.contains('card-media-track')) return;
+    const width = track.clientWidth;
+    if (!width) return;
+    const idx = Math.round(track.scrollLeft / width);
+    const media = track.parentElement;
+    if (!media) return;
+    media.querySelectorAll('.card-media-dot').forEach((dot, i) => {
+      dot.classList.toggle('is-active', i === idx);
+    });
+  }, true);
+
   document.addEventListener('click', (e) => {
+    const slideBtn = e.target.closest('[data-card-slide]');
+    if (slideBtn) {
+      e.stopPropagation();
+      const media = slideBtn.closest('.card-media');
+      const track = media ? media.querySelector('.card-media-track') : null;
+      if (track && track.clientWidth) {
+        const slides = track.querySelectorAll('.card-media-slide');
+        const dir = Number(slideBtn.dataset.cardSlide) || 1;
+        const curr = Math.round(track.scrollLeft / track.clientWidth);
+        const next = (curr + dir + slides.length) % slides.length;
+        track.scrollTo({ left: next * track.clientWidth, behavior: 'smooth' });
+      }
+      return;
+    }
+
     const favBtn = e.target.closest('[data-fav-id]');
     if (favBtn) {
       e.stopPropagation();
