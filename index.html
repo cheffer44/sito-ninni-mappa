@@ -9,13 +9,15 @@
   <meta name="description" content="La mia mappa di Hotel, Ristoranti e indirizzi scelti per voi." />
   <meta name="theme-color" content="#FAF7F2" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="LUDOVICA" />
   <link rel="icon" type="image/png" href="public/images/app-icon.png?v=1" />
   <link rel="apple-touch-icon" href="public/images/app-icon.png?v=1" />
   <script>
     if (window.navigator.standalone || (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches)) {
       document.documentElement.classList.add('is-standalone');
+      var tc = document.querySelector('meta[name="theme-color"]');
+      if (tc) tc.remove();
     }
   </script>
 
