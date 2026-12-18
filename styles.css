@@ -535,6 +535,18 @@ textarea {
   border-bottom-color: transparent;
 }
 
+html.is-standalone .site-header.is-over-hero {
+  top: -70px;
+  padding-top: calc(70px + env(safe-area-inset-top, 0px));
+  -webkit-transform: none;
+  transform: none;
+}
+
+html.is-standalone .site-header.is-over-hero.is-header-hidden {
+  -webkit-transform: translate3d(0, -110%, 0);
+  transform: translate3d(0, -110%, 0);
+}
+
 .header-inner {
   max-width: 1440px;
   margin: 0 auto;
