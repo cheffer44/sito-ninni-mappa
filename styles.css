@@ -489,10 +489,12 @@ textarea {
   right: 0;
   z-index: 50;
   padding-top: env(safe-area-inset-top, 0px);
-  background: rgba(252, 251, 249, 0.96);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border-bottom: 1px solid var(--hairline);
+  background: linear-gradient(180deg,
+      rgba(252, 251, 249, 0.44) 0%,
+      rgba(250, 247, 242, 0.28) 100%);
+  backdrop-filter: blur(22px) saturate(150%) brightness(1.02);
+  -webkit-backdrop-filter: blur(22px) saturate(150%) brightness(1.02);
+  border-bottom: 1px solid rgba(88, 24, 53, 0.08);
   -webkit-transform: translate3d(0, 0, 0);
   transform: translate3d(0, 0, 0);
   transition:
@@ -516,52 +518,38 @@ textarea {
   right: 0;
   bottom: 100%;
   height: 180px;
-  background: rgba(252, 251, 249, 0.98);
+  background: linear-gradient(180deg,
+      rgba(252, 251, 249, 0.44) 0%,
+      rgba(250, 247, 242, 0.28) 100%);
+  backdrop-filter: blur(22px) saturate(150%) brightness(1.02);
+  -webkit-backdrop-filter: blur(22px) saturate(150%) brightness(1.02);
   pointer-events: none;
   transition: opacity 0.35s ease;
 }
 
 .site-header.is-over-hero::before {
-  opacity: 0;
+  opacity: 1;
 }
 
 .site-header.is-over-hero {
-  background: transparent;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
+  background: linear-gradient(180deg,
+      rgba(252, 251, 249, 0.36) 0%,
+      rgba(250, 247, 242, 0.22) 100%);
+  backdrop-filter: blur(22px) saturate(150%) brightness(1.02);
+  -webkit-backdrop-filter: blur(22px) saturate(150%) brightness(1.02);
   border-bottom-color: transparent;
-  pointer-events: none;
 }
 
-.site-header.is-over-hero .brand-link {
-  position: relative;
-  pointer-events: auto;
-  width: fit-content;
-  padding: 9px 20px 8px;
-  border-radius: var(--radius-pill);
-  background: linear-gradient(135deg,
-      rgba(255, 255, 255, 0.34) 0%,
-      rgba(252, 251, 249, 0.16) 52%,
-      rgba(255, 255, 255, 0.26) 100%);
-  backdrop-filter: blur(24px) saturate(135%) brightness(1.02);
-  -webkit-backdrop-filter: blur(24px) saturate(135%) brightness(1.02);
-  box-shadow: 0 8px 24px rgba(22, 34, 28, 0.08);
+html.is-standalone .site-header {
+  top: -70px;
+  padding-top: calc(70px + env(safe-area-inset-top, 0px));
+  -webkit-transform: none;
+  transform: none;
 }
 
-.site-header.is-over-hero .brand-link::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  padding: 1px;
-  border-radius: inherit;
-  background: linear-gradient(135deg,
-      rgba(255, 255, 255, 0.55) 0%,
-      rgba(255, 255, 255, 0.14) 50%,
-      rgba(255, 255, 255, 0.4) 100%);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  pointer-events: none;
+html.is-standalone .site-header.is-header-hidden {
+  -webkit-transform: translate3d(0, -110%, 0);
+  transform: translate3d(0, -110%, 0);
 }
 
 .header-inner {

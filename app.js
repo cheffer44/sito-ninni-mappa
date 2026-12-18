@@ -371,7 +371,7 @@
     if (!els.mainHeader) return;
     const currentY = Math.max(0, window.scrollY || 0);
     const isExplore = state.currentView === 'esplora';
-    const isOver = isExplore;
+    const isOver = isExplore && currentY < 160;
     els.mainHeader.classList.toggle('is-over-hero', isOver);
 
     if (!isExplore) {
