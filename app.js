@@ -372,8 +372,11 @@
     const currentY = Math.max(0, window.scrollY || 0);
     const isExplore = state.currentView === 'esplora';
     const heroEl = document.querySelector('.hero-edition');
-    const heroThreshold = heroEl ? Math.max(150, heroEl.offsetHeight * 0.38) : 260;
-    const isMobileOrApp = window.innerWidth <= 900 || document.documentElement.classList.contains('is-standalone');
+    const isMobileViewport = window.innerWidth <= 900;
+    const heroThreshold = isMobileViewport
+      ? 75
+      : (heroEl ? Math.max(110, heroEl.offsetHeight * 0.22) : 160);
+    const isMobileOrApp = isMobileViewport || document.documentElement.classList.contains('is-standalone');
     const isOver = isExplore && (isMobileOrApp || currentY <= heroThreshold);
     els.mainHeader.classList.toggle('is-over-hero', isOver);
 
