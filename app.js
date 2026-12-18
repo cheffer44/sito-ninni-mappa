@@ -1133,10 +1133,11 @@
       });
 
       const isSaved = state.savedIds.has(v.id);
+      const popupImg = v.images && v.images.length ? v.images[0] : FALLBACK_IMAGE;
       const popupHtml = `
-        <div>
-          <div class="map-popup-head">
-            <div class="map-popup-city">${escapeHtml(v.city)} · ${escapeHtml(v.category)}</div>
+        <div class="map-popup-card">
+          <div class="map-popup-media">
+            <img src="${escapeHtml(popupImg)}" alt="${escapeHtml(v.name)}" loading="lazy" onerror="this.onerror=null;this.src='${FALLBACK_IMAGE}';" />
             <button
               type="button"
               class="map-popup-fav${isSaved ? ' saved' : ''}"
@@ -1149,10 +1150,12 @@
               </svg>
             </button>
           </div>
-          <div class="map-popup-title">${escapeHtml(v.name)}</div>
-          <div class="map-popup-actions">
-            <button type="button" class="map-popup-btn" data-open-venue="${escapeHtml(v.id)}">Apri scheda &rarr;</button>
-            <button type="button" class="map-popup-link" data-scroll-venue="${escapeHtml(v.id)}">Vedi nella lista &darr;</button>
+          <div class="map-popup-body">
+            <div class="map-popup-city">${escapeHtml(v.category)} &middot; ${escapeHtml(v.city)}</div>
+            <div class="map-popup-title">${escapeHtml(v.name)}</div>
+            <div class="map-popup-actions">
+              <button type="button" class="map-popup-btn" data-open-venue="${escapeHtml(v.id)}" aria-label="Apri scheda"><span class="map-popup-btn-label">Apri scheda </span><span aria-hidden="true">&rarr;</span></button>
+            </div>
           </div>
         </div>
       `;
@@ -1162,7 +1165,11 @@
         offset: [0, -30],
         className: 'ludovica-pin-tooltip'
       });
-      marker.bindPopup(popupHtml);
+      marker.bindPopup(popupHtml, {
+        maxWidth: 268,
+        minWidth: 185,
+        className: 'ludovica-map-popup'
+      });
       marker.on('click', () => highlightVenueCard(v.id, false));
       marker.addTo(markersLayer);
       markersById.set(v.id, { marker, venue: v });
