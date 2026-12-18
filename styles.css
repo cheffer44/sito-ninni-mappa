@@ -503,9 +503,8 @@ textarea {
 }
 
 .site-header.is-header-hidden {
-  -webkit-transform: translate3d(0, -260px, 0);
-  transform: translate3d(0, -260px, 0);
-  opacity: 0;
+  -webkit-transform: translate3d(0, -115%, 0);
+  transform: translate3d(0, -115%, 0);
   pointer-events: none;
 }
 
