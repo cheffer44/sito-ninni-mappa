@@ -2960,15 +2960,12 @@ html.is-standalone .site-header.is-over-hero.is-header-hidden {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  width: 28px;
-  height: 36px;
+  width: 30px;
+  height: 38px;
   border: none;
   background: transparent;
-  color: #DF8FA3;
-  font-family: var(--font-serif);
-  font-size: 28px;
-  line-height: 1;
-  text-shadow: 0 1px 6px rgba(22, 34, 28, 0.45);
+  color: #FADADD;
+  filter: drop-shadow(0 1px 4px rgba(22, 34, 28, 0.5));
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -2979,11 +2976,11 @@ html.is-standalone .site-header.is-over-hero.is-header-hidden {
 }
 
 .card-media-arrow.is-prev {
-  left: 6px;
+  left: 4px;
 }
 
 .card-media-arrow.is-next {
-  right: 6px;
+  right: 4px;
 }
 
 .venue-card:hover .card-media-arrow {
@@ -2991,50 +2988,13 @@ html.is-standalone .site-header.is-over-hero.is-header-hidden {
 }
 
 .card-media-arrow:hover {
-  color: #FADADD;
-  transform: translateY(-50%) scale(1.12);
-}
-
-.card-media-dots {
-  position: absolute;
-  left: 50%;
-  bottom: 10px;
-  transform: translateX(-50%);
-  display: none;
-  align-items: center;
-  gap: 6px;
-  padding: 0;
-  background: transparent;
-  border: none;
-  pointer-events: none;
-  z-index: 2;
-}
-
-@media (hover: none), (max-width: 900px) {
-  .card-media-dots {
-    display: inline-flex;
-  }
-}
-
-.card-media-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: rgba(250, 218, 221, 0.72);
-  box-shadow: 0 1px 4px rgba(22, 34, 28, 0.36);
-  transition: transform 0.22s ease, background-color 0.22s ease;
-}
-
-.card-media-dot.is-active {
-  width: 6px;
-  background: #DF8FA3;
-  box-shadow: 0 1px 5px rgba(22, 34, 28, 0.44);
-  transform: scale(1.22);
+  color: #DF8FA3;
+  transform: translateY(-50%) scale(1.1);
 }
 
 @media (hover: none), (max-width: 900px) {
   .card-media-arrow {
-    display: none;
+    opacity: 0.92;
   }
 }
 

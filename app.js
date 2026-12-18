@@ -1087,11 +1087,16 @@
       .join('');
     const controlsHtml = hasMulti
       ? `
-          <button type="button" class="card-media-arrow is-prev" data-card-slide="-1" aria-label="Foto precedente">&#8249;</button>
-          <button type="button" class="card-media-arrow is-next" data-card-slide="1" aria-label="Foto successiva">&#8250;</button>
-          <div class="card-media-dots" aria-hidden="true">
-            ${imgs.map((_, idx) => `<span class="card-media-dot${idx === 0 ? ' is-active' : ''}"></span>`).join('')}
-          </div>
+          <button type="button" class="card-media-arrow is-prev" data-card-slide="-1" aria-label="Foto precedente">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </button>
+          <button type="button" class="card-media-arrow is-next" data-card-slide="1" aria-label="Foto successiva">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
         `
       : '';
 
@@ -2454,19 +2459,6 @@
       }
     });
   });
-
-  document.addEventListener('scroll', (e) => {
-    const track = e.target;
-    if (!track || !track.classList || !track.classList.contains('card-media-track')) return;
-    const width = track.clientWidth;
-    if (!width) return;
-    const idx = Math.round(track.scrollLeft / width);
-    const media = track.parentElement;
-    if (!media) return;
-    media.querySelectorAll('.card-media-dot').forEach((dot, i) => {
-      dot.classList.toggle('is-active', i === idx);
-    });
-  }, true);
 
   document.addEventListener('click', (e) => {
     const slideBtn = e.target.closest('[data-card-slide]');
