@@ -522,13 +522,16 @@ textarea {
 }
 
 .site-header.is-over-hero::before {
-  opacity: 0;
+  opacity: 1;
+  background: rgba(250, 247, 242, 0.25);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 }
 
 .site-header.is-over-hero {
   background: rgba(250, 247, 242, 0.25);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   border-bottom-color: transparent;
 }
 
