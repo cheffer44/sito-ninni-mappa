@@ -2992,9 +2992,44 @@ html.is-standalone .site-header.is-over-hero.is-header-hidden {
   transform: translateY(-50%) scale(1.1);
 }
 
+.card-media-dots {
+  position: absolute;
+  left: 50%;
+  bottom: 10px;
+  transform: translateX(-50%);
+  display: none;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.card-media-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(250, 218, 221, 0.72);
+  box-shadow: 0 1px 4px rgba(22, 34, 28, 0.36);
+  transition: transform 0.22s ease, background-color 0.22s ease;
+}
+
+.card-media-dot.is-active {
+  width: 6px;
+  background: #DF8FA3;
+  box-shadow: 0 1px 5px rgba(22, 34, 28, 0.44);
+  transform: scale(1.22);
+}
+
 @media (hover: none), (max-width: 900px) {
   .card-media-arrow {
-    opacity: 0.92;
+    display: none;
+  }
+
+  .card-media-dots {
+    display: inline-flex;
   }
 }
 

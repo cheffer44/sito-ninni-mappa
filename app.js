@@ -1097,6 +1097,9 @@
               <polyline points="9 18 15 12 9 6"></polyline>
             </svg>
           </button>
+          <div class="card-media-dots" aria-hidden="true">
+            ${imgs.map((_, idx) => `<span class="card-media-dot${idx === 0 ? ' is-active' : ''}"></span>`).join('')}
+          </div>
         `
       : '';
 
@@ -2327,6 +2330,19 @@
     });
   }
 
+  document.addEventListener('scroll', (e) => {
+    const track = e.target;
+    if (!track || !track.classList || !track.classList.contains('card-media-track')) return;
+    const width = track.clientWidth;
+    if (!width) return;
+    const idx = Math.round(track.scrollLeft / width);
+    const media = track.parentElement;
+    if (!media) return;
+    media.querySelectorAll('.card-media-dot').forEach((dot, i) => {
+      dot.classList.toggle('is-active', i === idx);
+    });
+  }, true);
+
   document.addEventListener('click', (e) => {
     if (!e.target.closest('.status-select-wrap') && !e.target.closest('.search-radius-wrap')) {
       closeCustomSelectMenus();
@@ -2459,6 +2475,19 @@
       }
     });
   });
+
+  document.addEventListener('scroll', (e) => {
+    const track = e.target;
+    if (!track || !track.classList || !track.classList.contains('card-media-track')) return;
+    const width = track.clientWidth;
+    if (!width) return;
+    const idx = Math.round(track.scrollLeft / width);
+    const media = track.parentElement;
+    if (!media) return;
+    media.querySelectorAll('.card-media-dot').forEach((dot, i) => {
+      dot.classList.toggle('is-active', i === idx);
+    });
+  }, true);
 
   document.addEventListener('click', (e) => {
     const slideBtn = e.target.closest('[data-card-slide]');
