@@ -1359,10 +1359,16 @@ html.is-standalone .site-header.is-over-hero.is-header-hidden {
   transition: all 0.35s var(--ease-velvet);
 }
 
-.trip-tab:hover {
-  border-color: var(--bordeaux);
-  background: var(--peony-whisper);
-  transform: translateY(-2px);
+.trip-tab:focus {
+  outline: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .trip-tab:hover {
+    border-color: var(--bordeaux);
+    background: var(--peony-whisper);
+    transform: translateY(-2px);
+  }
 }
 
 .trip-tab.active {
