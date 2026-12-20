@@ -32,7 +32,7 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
     integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
 
-  <link rel="stylesheet" href="styles.css?v=20261220z4" />
+  <link rel="stylesheet" href="styles.css?v=20261220z15" />
 </head>
 
 <body>
@@ -44,33 +44,53 @@
     <div class="inv-stage">
       <div class="inv-envelope" id="inv-envelope-trigger" role="button" tabindex="0"
         aria-label="Tocca il sigillo per aprire l'invito">
-        <!-- Fodera interna rosa pastello visibile -->
+        <!-- Fodera interna rosa pastello -->
         <div class="inv-lining" aria-hidden="true"></div>
 
-        <!-- Lembi laterali e inferiore reali della busta -->
+        <!-- Lembi laterali e inferiore della busta -->
         <div class="inv-flap-left" aria-hidden="true"></div>
         <div class="inv-flap-right" aria-hidden="true"></div>
-        <div class="inv-flap-bottom" aria-hidden="true"></div>
-
-        <!-- Lembo triangolare superiore che si ribalta in 3D -->
-        <div class="inv-flap" aria-hidden="true">
-          <p class="inv-serif-heading">Invito Privato — Il mio taccuino di indirizzi nel mondo</p>
+        <div class="inv-flap-bottom" aria-hidden="true">
+          <img src="public/images/floral-corner.png" alt="" class="inv-corner-floral inv-corner-bl" />
+          <img src="public/images/floral-corner.png" alt="" class="inv-corner-floral inv-corner-br" />
         </div>
 
-        <!-- Vero sigillo in ceralacca bordeaux scontornato in PNG sulla punta del lembo -->
+        <!-- Ombre morbide naturali tra i lembi di carta -->
+        <svg class="inv-fold-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <filter id="inv-flap-shadow" x="-20%" y="-20%" width="140%" height="160%">
+              <feDropShadow dx="0" dy="2.4" stdDeviation="3" flood-color="#1e1618" flood-opacity="0.13" />
+            </filter>
+            <filter id="inv-side-shadow" x="-20%" y="-20%" width="140%" height="140%">
+              <feDropShadow dx="0" dy="0" stdDeviation="1.8" flood-color="#1e1618" flood-opacity="0.07" />
+            </filter>
+            <filter id="inv-bottom-shadow" x="-20%" y="-25%" width="140%" height="150%">
+              <feDropShadow dx="0" dy="-1.4" stdDeviation="2.2" flood-color="#1e1618" flood-opacity="0.08" />
+            </filter>
+          </defs>
+          <polygon points="0,0 51,52 0,100" fill="#FCFBF9" filter="url(#inv-side-shadow)" />
+          <polygon points="100,0 49,52 100,100" fill="#FCFBF9" filter="url(#inv-side-shadow)" />
+          <polygon points="0,100 50,42 100,100" fill="#FCFBF9" filter="url(#inv-bottom-shadow)" />
+          <polygon points="0,0 100,0 50,56" fill="#FCFBF9" filter="url(#inv-flap-shadow)" />
+        </svg>
+
+        <!-- Lembo superiore 3D -->
+        <div class="inv-flap" aria-hidden="true">
+          <span class="inv-crest">Invito privato<br />Il mio taccuino</span>
+        </div>
+
+        <!-- Vero sigillo in ceralacca bordeaux -->
         <div class="inv-wax-seal" id="inv-wax-seal" aria-hidden="true">
           <img src="public/images/wax-seal-real.png?v=2" alt="" class="inv-wax-seal-img" />
         </div>
 
-        <!-- Firma e invito all'azione sul lembo inferiore -->
+        <!-- Firma e micro-invito discreto -->
         <div class="inv-bottom-copy">
           <p class="inv-script-signature">Ludovica</p>
-          <p class="inv-tap-hint">Tocca il sigillo per aprire</p>
+          <p class="inv-tap-hint">Tocca il sigillo</p>
         </div>
       </div>
     </div>
-
-    <button type="button" id="inv-skip-btn" class="inv-skip-btn">Salta</button>
   </div>
   <script>
     try {
@@ -837,7 +857,7 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
     integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script src="data.js?v=20261217b"></script>
-  <script src="app.js?v=20261218z13"></script>
+  <script src="app.js?v=20261220z15"></script>
 </body>
 
 </html>
