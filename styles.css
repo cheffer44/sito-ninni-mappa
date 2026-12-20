@@ -1075,11 +1075,12 @@ html.is-standalone .site-header.is-over-hero.is-header-hidden {
   font-size: 1.22em;
   line-height: 0.85;
   font-weight: 400;
-  opacity: 0.82;
   display: inline-block;
   transform: skewX(-21deg) scale(0.82, 1.07);
   transform-origin: bottom center;
   margin-right: 1px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 .hero-edition-sub {
