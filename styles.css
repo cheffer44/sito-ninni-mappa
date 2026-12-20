@@ -4546,12 +4546,14 @@ body.has-drawer-open .map-legend {
   .bento-mood-card,
   .bento-mood-card.is-hotel-mood {
     position: relative;
+    min-height: 0;
     padding: 16px 18px;
     gap: 0;
     border-radius: 0;
     margin-top: -1px;
     border: 1px solid rgba(88, 24, 53, 0.16);
     box-shadow: none;
+    transition: min-height 0.42s var(--ease-velvet), padding 0.35s var(--ease-velvet), border-color 0.3s ease, box-shadow 0.35s ease;
   }
 
   .bento-mood-card:first-child {
@@ -4573,6 +4575,8 @@ body.has-drawer-open .map-legend {
   .bento-mood-card.is-mood-open,
   .bento-mood-card.is-hotel-mood.is-mood-open {
     z-index: 2;
+    min-height: 245px;
+    justify-content: flex-start;
     padding: 22px 18px;
     gap: 10px;
     border-color: rgba(88, 24, 53, 0.34);
@@ -4653,6 +4657,7 @@ body.has-drawer-open .map-legend {
   }
 
   .bento-mood-card.is-mood-open .bento-mood-body {
+    flex: 1 1 auto;
     grid-template-rows: 1fr;
     opacity: 1;
   }
@@ -4661,8 +4666,13 @@ body.has-drawer-open .map-legend {
     display: flex;
     flex-direction: column;
     gap: 10px;
+    height: 100%;
     overflow: hidden;
     min-height: 0;
+  }
+
+  .bento-mood-card.is-mood-open .bento-mood-cta {
+    margin-top: auto;
   }
 
   #sec-categories {
