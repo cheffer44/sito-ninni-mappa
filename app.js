@@ -545,7 +545,6 @@
         <div class="accordion-panel-scrim" aria-hidden="true"></div>
 
         <div class="accordion-panel-tab">
-          <span class="accordion-tab-time">${escapeHtml(step.time.split('·')[0].trim())}</span>
           <span class="accordion-tab-name">${escapeHtml(step.name)}</span>
           <span class="accordion-tab-plus" aria-hidden="true">+</span>
         </div>
@@ -553,7 +552,6 @@
         <div class="accordion-panel-body">
           <div class="accordion-body-top"></div>
           <div class="accordion-body-bottom">
-            <span class="mono-step-time">${escapeHtml(step.time)}</span>
             <h3 class="accordion-step-title">${escapeHtml(step.name)}</h3>
             <p class="accordion-step-note">${escapeHtml(step.note)}</p>
             <button type="button" class="accordion-open-btn" data-open-venue="${escapeHtml(step.venueId)}">
