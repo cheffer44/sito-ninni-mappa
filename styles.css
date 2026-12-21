@@ -236,6 +236,14 @@ textarea {
   overflow: visible;
   transform-style: preserve-3d;
   transition: transform 0.85s var(--ease-velvet), opacity 0.65s var(--ease-velvet);
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.inv-envelope:focus {
+  outline: none;
 }
 
 .inv-envelope::before {
@@ -345,6 +353,8 @@ textarea {
   font-weight: 500;
   color: var(--ink);
   text-align: center;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
 }
 
 .inv-bottom-copy {
