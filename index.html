@@ -32,7 +32,7 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
     integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
 
-  <link rel="stylesheet" href="styles.css?v=20261221z27" />
+  <link rel="stylesheet" href="styles.css?v=20261221z41" />
 </head>
 
 <body>
@@ -340,9 +340,6 @@
           <div>
             <h2 id="schedule-title" class="sec-title">I viaggi che voglio <em>raccontarti.</em></h2>
           </div>
-          <button type="button" id="schedule-open-trip-btn" class="mono-link-btn">
-            VEDI QUESTO VIAGGIO SULLA MAPPA &rarr;
-          </button>
         </div>
 
         <!-- Titoli scorrevoli dei viaggi -->
@@ -479,17 +476,27 @@
     <!-- Banner Selezione Privata Luoghi del Cuore -->
     <div id="hearts-special-banner" class="hearts-special-banner hidden" role="status">
       <div class="hearts-special-inner">
-        <span class="hearts-special-text">Stai esplorando: <strong>I miei luoghi del cuore</strong></span>
-        <button type="button" id="exit-hearts-btn" class="hearts-special-reset">Mostra tutti i luoghi</button>
+        <span class="hearts-special-text">I miei luoghi del cuore</span>
+        <button type="button" id="exit-hearts-btn" class="hearts-special-reset" aria-label="Torna alla mappa completa">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
       </div>
     </div>
 
     <!-- Banner Selezione Concierge -->
     <div id="concierge-map-banner" class="concierge-map-banner hidden" role="status">
       <div class="hearts-special-inner">
-        <span class="concierge-banner-text">Consigliati per la tua richiesta <span id="concierge-banner-query"
-            class="concierge-banner-query"></span></span>
-        <button type="button" id="exit-concierge-btn" class="concierge-banner-reset">Mostra tutti i luoghi</button>
+        <span class="concierge-banner-text"><span id="concierge-banner-label">Consigliati per la tua richiesta</span>
+          <span id="concierge-banner-query" class="concierge-banner-query"></span></span>
+        <button type="button" id="exit-concierge-btn" class="concierge-banner-reset" aria-label="Torna alla mappa completa">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
       </div>
     </div>
 
@@ -497,7 +504,12 @@
     <div id="saved-map-banner" class="concierge-map-banner hidden" role="status">
       <div class="hearts-special-inner">
         <span class="concierge-banner-text">Stai esplorando: <strong>I tuoi luoghi salvati</strong></span>
-        <button type="button" id="exit-saved-map-btn" class="concierge-banner-reset">Mostra tutti i luoghi</button>
+        <button type="button" id="exit-saved-map-btn" class="concierge-banner-reset" aria-label="Torna alla mappa completa">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
       </div>
     </div>
 
@@ -735,11 +747,6 @@
     <div class="drawer-handle-bar" aria-hidden="true">
       <span class="drawer-handle"></span>
     </div>
-    <div class="drawer-mobile-topbar">
-      <button type="button" id="drawer-back-btn" class="drawer-back-btn">
-        &larr; Torna alla mappa
-      </button>
-    </div>
     <button type="button" id="drawer-close-btn" class="drawer-close" aria-label="Chiudi scheda">
       <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8">
         <line x1="18" y1="6" x2="6" y2="18"></line>
@@ -854,7 +861,7 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
     integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script src="data.js?v=20261217b"></script>
-  <script src="app.js?v=20261220z16"></script>
+  <script src="app.js?v=20261221z39"></script>
 </body>
 
 </html>

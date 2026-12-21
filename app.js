@@ -266,6 +266,7 @@
     conciergeResultsGrid: document.getElementById('concierge-results-grid'),
     conciergeShowMapBtn: document.getElementById('concierge-show-map-btn'),
     conciergeMapBanner: document.getElementById('concierge-map-banner'),
+    conciergeBannerLabel: document.getElementById('concierge-banner-label'),
     conciergeBannerQuery: document.getElementById('concierge-banner-query'),
     exitConciergeBtn: document.getElementById('exit-concierge-btn'),
 
@@ -554,9 +555,14 @@
           <div class="accordion-body-bottom">
             <h3 class="accordion-step-title">${escapeHtml(step.name)}</h3>
             <p class="accordion-step-note">${escapeHtml(step.note)}</p>
-            <button type="button" class="accordion-open-btn" data-open-venue="${escapeHtml(step.venueId)}">
-              Apri scheda &rarr;
-            </button>
+            <div class="accordion-actions">
+              <button type="button" class="accordion-open-btn" data-open-venue="${escapeHtml(step.venueId)}">
+                Apri scheda &rarr;
+              </button>
+              <button type="button" class="accordion-map-btn" data-open-trip-map>
+                Apri sulla mappa &rarr;
+              </button>
+            </div>
           </div>
         </div>
       </article>
@@ -586,6 +592,11 @@
         }
       });
       panel.addEventListener('click', (e) => {
+        if (e.target.closest('[data-open-trip-map]')) {
+          e.stopPropagation();
+          openActiveTripOnMap();
+          return;
+        }
         if (e.target.closest('[data-open-venue]')) return;
         if (!panel.classList.contains('is-active')) {
           activatePanel(panel);
@@ -995,6 +1006,12 @@
     }
     if (els.savedMapBanner) {
       els.savedMapBanner.classList.toggle('hidden', !(state.filters.onlySaved || state.filters.status === 'saved'));
+    }
+    if (els.conciergeBannerLabel) {
+      els.conciergeBannerLabel.textContent =
+        hasConcierge && state.filters.conciergeTitle
+          ? state.filters.conciergeTitle
+          : 'Consigliati per la tua richiesta';
     }
     if (els.conciergeBannerQuery) {
       els.conciergeBannerQuery.textContent =
@@ -1651,7 +1668,8 @@
       onlySaved: false,
       radiusOrigin: null,
       conciergeIds: null,
-      conciergeQuery: ''
+      conciergeQuery: '',
+      conciergeTitle: ''
     };
     syncFilterControlsUI();
     renderMapView(true);
@@ -1899,7 +1917,7 @@
     switchView('mappa', { refocusMap: true });
   });
 
-  els.scheduleOpenTripBtn.addEventListener('click', () => {
+  function openActiveTripOnMap() {
     const activeTrip = TRAVEL_DIARIES[state.activeTripIndex];
     const tripIds = activeTrip && activeTrip.steps
       ? new Set(activeTrip.steps.map((s) => s.venueId))
@@ -1912,11 +1930,16 @@
       budget: 'Tutti',
       onlyHearts: false,
       conciergeIds: tripIds,
-      conciergeQuery: activeTrip ? activeTrip.title : '',
+      conciergeQuery: '',
+      conciergeTitle: activeTrip ? activeTrip.title : '',
       radiusOrigin: null
     };
     switchView('mappa', { refocusMap: true });
-  });
+  }
+
+  if (els.scheduleOpenTripBtn) {
+    els.scheduleOpenTripBtn.addEventListener('click', openActiveTripOnMap);
+  }
 
   els.moodCards.forEach((card) => {
     card.addEventListener('click', () => {
