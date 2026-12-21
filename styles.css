@@ -1421,7 +1421,7 @@ html.is-standalone .site-header.is-over-hero.is-header-hidden {
 }
 
 #view-salvati .sec-title em {
-  color: #C86B82;
+  color: var(--ink);
 }
 
 .mono-link-btn {
@@ -2411,9 +2411,12 @@ html.is-standalone .site-header.is-over-hero.is-header-hidden {
 }
 
 .hearts-special-banner {
+  position: sticky;
+  top: 81px;
+  z-index: 26;
   background: var(--bordeaux);
   border-bottom: 1px solid var(--bordeaux-dark);
-  padding: 14px 32px;
+  padding: 11px 32px;
 }
 
 .hearts-special-inner {
@@ -2697,9 +2700,23 @@ html.is-standalone .site-header.is-over-hero.is-header-hidden {
 }
 
 .concierge-map-banner {
+  position: sticky;
+  top: 81px;
+  z-index: 26;
   background: var(--peony-soft);
   border-bottom: 1px solid rgba(88, 24, 53, 0.25);
   padding: 11px 32px;
+}
+
+@media (min-width: 861px) {
+  #view-mappa:has(.hearts-special-banner:not(.hidden), .concierge-map-banner:not(.hidden)) .filters-bar {
+    top: 134px;
+  }
+
+  #view-mappa:has(.hearts-special-banner:not(.hidden), .concierge-map-banner:not(.hidden)) .map-pane {
+    top: 210px;
+    height: calc(100vh - 210px);
+  }
 }
 
 .concierge-banner-text {
@@ -4545,7 +4562,18 @@ body.has-drawer-open .map-legend {
 
   .concierge-map-banner,
   .hearts-special-banner {
+    position: sticky;
+    top: calc(46px + env(safe-area-inset-top, 0px));
+    z-index: 36;
     padding: 8px 16px;
+  }
+
+  #view-mappa:has(.hearts-special-banner:not(.hidden), .concierge-map-banner:not(.hidden)) .filters-bar {
+    top: calc(91px + env(safe-area-inset-top, 0px));
+  }
+
+  #view-mappa:has(.hearts-special-banner:not(.hidden), .concierge-map-banner:not(.hidden)) .floating-categories-bar {
+    top: calc(151px + env(safe-area-inset-top, 0px));
   }
 
   .concierge-map-banner .hearts-special-inner,
