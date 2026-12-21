@@ -16,7 +16,7 @@
 
   /* Typography */
   --font-serif: 'Playfair Display', Georgia, serif;
-  --font-script: 'Monsieur La Doulaise', 'Playfair Display', cursive;
+  --font-script: 'Imperial Script', 'Playfair Display', cursive;
   --font-mono: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
 
@@ -117,6 +117,59 @@ textarea {
 
 .hidden {
   display: none !important;
+}
+
+/* Simula peso ~300 su Playfair Display (il cui minimo nativo è 400) */
+.brand-logo,
+.hero-title-serif,
+.inv-crest,
+.trip-tab-title,
+.accordion-tab-name,
+.accordion-step-title,
+.bento-mood-title,
+.cat-carousel-name,
+.card-title,
+.map-popup-title,
+.modal-title,
+.concierge-title,
+.concierge-result-name {
+  font-weight: 400 !important;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-synthesis: none;
+}
+
+.brand-logo,
+.hero-title-serif,
+.inv-crest,
+.trip-tab-title,
+.accordion-tab-name,
+.bento-mood-title,
+.cat-carousel-name {
+  -webkit-text-stroke: 0.22px #FAF7F2;
+}
+
+.card-title,
+.map-popup-title,
+.modal-title,
+.concierge-title,
+.concierge-result-name {
+  -webkit-text-stroke: 0.22px #FCFBF9;
+}
+
+.trip-tab.active .trip-tab-title {
+  -webkit-text-stroke: 0.22px #581835;
+}
+
+.cat-carousel-card.is-centered .cat-carousel-name {
+  -webkit-text-stroke: 0.22px #F5D6E0;
+}
+
+.bento-mood-card.is-hotel-mood .bento-mood-title,
+.bento-mood-card.is-mood-open .bento-mood-title,
+.accordion-step-title,
+.brand-logo {
+  -webkit-text-stroke: 0;
 }
 
 /* =========================================================
@@ -320,10 +373,9 @@ textarea {
 .inv-script-signature {
   margin: 0;
   font-family: var(--font-script);
-  font-size: clamp(28px, 3.6vw, 38px);
+  font-size: clamp(32px, 4vw, 42px);
   color: var(--bordeaux);
   line-height: 1;
-  transform: skewX(15deg);
 }
 
 .inv-wax-seal {
@@ -746,12 +798,10 @@ html.is-standalone .site-header.is-over-hero.is-header-hidden {
   inset: 0;
   padding: 1px;
   border-radius: inherit;
-  background: linear-gradient(
-    135deg,
-    rgba(255, 255, 255, 0.28) 0%,
-    rgba(255, 255, 255, 0.08) 48%,
-    rgba(255, 255, 255, 0.2) 100%
-  );
+  background: linear-gradient(135deg,
+      rgba(255, 255, 255, 0.28) 0%,
+      rgba(255, 255, 255, 0.08) 48%,
+      rgba(255, 255, 255, 0.2) 100%);
   backdrop-filter: blur(26px) saturate(120%) brightness(1.05);
   -webkit-backdrop-filter: blur(26px) saturate(120%) brightness(1.05);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
@@ -762,12 +812,10 @@ html.is-standalone .site-header.is-over-hero.is-header-hidden {
 }
 
 .floating-dock.is-over-plum::before {
-  background: linear-gradient(
-    135deg,
-    rgba(250, 218, 221, 0.22) 0%,
-    rgba(88, 24, 53, 0.14) 50%,
-    rgba(250, 218, 221, 0.18) 100%
-  );
+  background: linear-gradient(135deg,
+      rgba(250, 218, 221, 0.22) 0%,
+      rgba(88, 24, 53, 0.14) 50%,
+      rgba(250, 218, 221, 0.18) 100%);
   backdrop-filter: blur(24px) saturate(115%) brightness(1.02);
   -webkit-backdrop-filter: blur(24px) saturate(115%) brightness(1.02);
 }
@@ -1060,9 +1108,8 @@ html.is-standalone .site-header.is-over-hero.is-header-hidden {
 .hero-edition-title em {
   font-style: normal;
   display: inline-block;
-  font-size: 1.08em;
+  font-size: 1.15em;
   letter-spacing: 0.015em;
-  transform: skewX(10deg);
   font-weight: 400;
   color: var(--bordeaux);
   white-space: nowrap;
@@ -1340,7 +1387,7 @@ html.is-standalone .site-header.is-over-hero.is-header-hidden {
 
 .sec-title {
   margin: 0;
-  font-family: var(--font-script);
+  font-family: 'Monsieur La Doulaise', 'Playfair Display', cursive;
   font-size: clamp(41px, 4.5vw, 64px);
   font-weight: 400;
   line-height: 1.08;
@@ -1857,7 +1904,7 @@ html.is-standalone .site-header.is-over-hero.is-header-hidden {
 
 .plum-title {
   margin: 0;
-  font-family: var(--font-script);
+  font-family: 'Monsieur La Doulaise', 'Playfair Display', cursive;
   font-size: clamp(47px, 5.1vw, 74px);
   font-weight: 400;
   line-height: 1.06;
@@ -2417,6 +2464,7 @@ html.is-standalone .site-header.is-over-hero.is-header-hidden {
 }
 
 @media (min-width: 901px) and (max-width: 1180px) {
+
   .filters-bar::before,
   .filters-bar::after {
     top: -12px;
@@ -2799,12 +2847,10 @@ html.is-standalone .site-header.is-over-hero.is-header-hidden {
   inset: 0;
   padding: 1px;
   border-radius: inherit;
-  background: linear-gradient(
-    135deg,
-    rgba(255, 255, 255, 0.28) 0%,
-    rgba(255, 255, 255, 0.08) 48%,
-    rgba(255, 255, 255, 0.2) 100%
-  );
+  background: linear-gradient(135deg,
+      rgba(255, 255, 255, 0.28) 0%,
+      rgba(255, 255, 255, 0.08) 48%,
+      rgba(255, 255, 255, 0.2) 100%);
   backdrop-filter: blur(26px) saturate(120%) brightness(1.05);
   -webkit-backdrop-filter: blur(26px) saturate(120%) brightness(1.05);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
@@ -2814,12 +2860,10 @@ html.is-standalone .site-header.is-over-hero.is-header-hidden {
 }
 
 .cat-pill:not(.active) {
-  background: linear-gradient(
-    135deg,
-    rgba(255, 255, 255, 0.28) 0%,
-    rgba(252, 251, 249, 0.14) 52%,
-    rgba(255, 255, 255, 0.22) 100%
-  );
+  background: linear-gradient(135deg,
+      rgba(255, 255, 255, 0.28) 0%,
+      rgba(252, 251, 249, 0.14) 52%,
+      rgba(255, 255, 255, 0.22) 100%);
   backdrop-filter: blur(24px) saturate(120%) brightness(1.02);
   -webkit-backdrop-filter: blur(24px) saturate(120%) brightness(1.02);
   color: rgba(34, 42, 36, 0.72);
@@ -2827,12 +2871,10 @@ html.is-standalone .site-header.is-over-hero.is-header-hidden {
 }
 
 .cat-pill.active {
-  background: linear-gradient(
-    135deg,
-    rgba(237, 181, 192, 0.78) 0%,
-    rgba(245, 200, 209, 0.62) 52%,
-    rgba(237, 181, 192, 0.72) 100%
-  );
+  background: linear-gradient(135deg,
+      rgba(237, 181, 192, 0.78) 0%,
+      rgba(245, 200, 209, 0.62) 52%,
+      rgba(237, 181, 192, 0.72) 100%);
   backdrop-filter: blur(24px) saturate(160%) brightness(1.04);
   -webkit-backdrop-filter: blur(24px) saturate(160%) brightness(1.04);
   color: var(--bordeaux);
@@ -2840,12 +2882,10 @@ html.is-standalone .site-header.is-over-hero.is-header-hidden {
 }
 
 .cat-pill.active::before {
-  background: linear-gradient(
-    135deg,
-    rgba(182, 96, 118, 0.72) 0%,
-    rgba(208, 128, 148, 0.44) 50%,
-    rgba(182, 96, 118, 0.62) 100%
-  );
+  background: linear-gradient(135deg,
+      rgba(182, 96, 118, 0.72) 0%,
+      rgba(208, 128, 148, 0.44) 50%,
+      rgba(182, 96, 118, 0.62) 100%);
 }
 
 .filter-selects {
@@ -3093,7 +3133,8 @@ html.is-standalone .site-header.is-over-hero.is-header-hidden {
   transform: scale(1.22);
 }
 
-@media (hover: none), (max-width: 900px) {
+@media (hover: none),
+(max-width: 900px) {
   .card-media-arrow {
     display: none;
   }
@@ -3992,11 +4033,10 @@ body.has-drawer-open .map-legend {
 
 .drawer-title {
   margin: 0 0 18px;
-  font-family: 'Ephesis', 'Playfair Display', cursive;
-  font-size: 46px;
+  font-family: var(--font-script);
+  font-size: 48px;
   font-weight: 400;
   line-height: 1.06;
-  opacity: 0.86;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -5708,6 +5748,7 @@ html.is-standalone #footer-pwa-btn {
 }
 
 @media (max-width: 1180px) {
+
   html,
   body,
   .list-pane {
