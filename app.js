@@ -1076,7 +1076,7 @@
       const match = card.dataset.id === venueId;
       card.classList.toggle('is-active', match);
       if (match && scrollIntoView) {
-        card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        card.scrollIntoView({ behavior: 'smooth', block: 'center' });
       }
     });
     syncMarkerIcons();
@@ -1220,7 +1220,8 @@
       marker.on('popupopen', () => marker.closeTooltip());
       marker.on('click', () => {
         marker.closeTooltip();
-        highlightVenueCard(v.id, false);
+        const isDesktop = window.innerWidth > 860;
+        highlightVenueCard(v.id, isDesktop);
       });
       marker.addTo(markersLayer);
       markersById.set(v.id, { marker, venue: v });
@@ -2499,6 +2500,14 @@
       });
       if (view === 'map' && map) {
         setTimeout(() => map.invalidateSize(), 60);
+      } else if (view === 'list' && state.activeVenueId && els.venuesGrid) {
+        const activeCard = Array.from(els.venuesGrid.children).find(
+          (el) => el.dataset && el.dataset.id === state.activeVenueId
+        );
+        if (activeCard) {
+          els.venuesGrid.prepend(activeCard);
+        }
+        window.scrollTo({ top: 0, behavior: 'auto' });
       }
     });
   });

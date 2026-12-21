@@ -5304,7 +5304,7 @@ body.has-drawer-open .map-legend {
   }
 
   .ludovica-map-popup .leaflet-popup-content {
-    width: min(244px, calc(100vw - 48px)) !important;
+    width: min(176px, calc(100vw - 88px)) !important;
     min-width: 0 !important;
   }
 
@@ -5322,16 +5322,12 @@ body.has-drawer-open .map-legend {
   }
 
   .map-popup-card {
-    flex-direction: row;
-    align-items: stretch;
-    min-height: 98px;
+    flex-direction: column;
   }
 
   .map-popup-media {
-    width: 90px;
-    height: auto;
-    min-height: 98px;
-    flex-shrink: 0;
+    width: 100%;
+    height: 74px;
   }
 
   .map-popup-fav {
@@ -5348,23 +5344,22 @@ body.has-drawer-open .map-legend {
 
   .map-popup-body {
     position: relative;
-    flex: 1 1 auto;
-    min-width: 0;
-    padding: 10px 32px 12px 12px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
+    padding: 8px 10px 10px;
   }
 
   .map-popup-city {
-    font-size: 9px;
+    font-size: 8.5px;
+    line-height: 1.2;
   }
 
   .map-popup-title {
     font-size: 15.5px;
-    line-height: 1.16;
-    margin: 3px 0 0;
-    padding-right: 4px;
+    line-height: 22px;
+    margin: 2px 0 0;
+    padding-right: 28px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .map-popup-actions {
@@ -5377,8 +5372,8 @@ body.has-drawer-open .map-legend {
 
   .map-popup-btn {
     position: absolute;
-    right: 6px;
-    bottom: 6px;
+    right: 10px;
+    bottom: 10px;
     width: 22px;
     height: 22px;
     padding: 0;
