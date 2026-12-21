@@ -1205,17 +1205,23 @@
         </div>
       `;
 
-      marker.bindTooltip(escapeHtml(v.name), {
-        direction: 'top',
-        offset: [0, -30],
-        className: 'ludovica-pin-tooltip'
-      });
+      if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        marker.bindTooltip(escapeHtml(v.name), {
+          direction: 'top',
+          offset: [0, -30],
+          className: 'ludovica-pin-tooltip'
+        });
+      }
       marker.bindPopup(popupHtml, {
         maxWidth: 268,
         minWidth: 185,
         className: 'ludovica-map-popup'
       });
-      marker.on('click', () => highlightVenueCard(v.id, false));
+      marker.on('popupopen', () => marker.closeTooltip());
+      marker.on('click', () => {
+        marker.closeTooltip();
+        highlightVenueCard(v.id, false);
+      });
       marker.addTo(markersLayer);
       markersById.set(v.id, { marker, venue: v });
       bounds.push([v.lat, v.lng]);
