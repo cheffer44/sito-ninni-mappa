@@ -1411,12 +1411,12 @@ html.is-standalone .site-header.is-over-hero.is-header-hidden {
   color: var(--bordeaux);
 }
 
-#moods-title em {
-  color: #C86B82;
+#moods-title em,
+#schedule-title em,
+#sec-categories .sec-title em {
+  color: var(--ink);
 }
 
-#schedule-title em,
-#sec-categories .sec-title em,
 #view-salvati .sec-title em {
   color: #C86B82;
 }
