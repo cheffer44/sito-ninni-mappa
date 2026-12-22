@@ -16,6 +16,9 @@
   <script>
     if (window.navigator.standalone || (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches)) {
       document.documentElement.classList.add('is-standalone');
+      if (window.screen && window.screen.height && window.screen.width <= 500) {
+        document.documentElement.style.setProperty('--app-screen-h', window.screen.height + 'px');
+      }
       var tc = document.querySelector('meta[name="theme-color"]');
       if (tc) tc.remove();
     }
@@ -877,7 +880,7 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
     integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script src="data.js?v=20261222z13"></script>
-  <script src="app.js?v=20261222z62"></script>
+  <script src="app.js?v=20261222z61"></script>
 </body>
 
 </html>
