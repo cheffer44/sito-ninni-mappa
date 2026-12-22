@@ -1894,6 +1894,31 @@
     return `${lead} Partirei da ${first.name} (${first.neighborhood || first.city})${detail}, oppure ${second.name}.`;
   }
 
+  function editDistance(a, b) {
+    if (a === b) return 0;
+    const al = a.length;
+    const bl = b.length;
+    if (Math.abs(al - bl) > 2) return 3;
+    const dp = Array.from({ length: al + 1 }, (_, i) => i);
+    for (let j = 1; j <= bl; j++) {
+      let prev = dp[0];
+      dp[0] = j;
+      for (let i = 1; i <= al; i++) {
+        const tmp = dp[i];
+        dp[i] = a[i - 1] === b[j - 1] ? prev : 1 + Math.min(prev, dp[i], dp[i - 1]);
+        prev = tmp;
+      }
+    }
+    return dp[al];
+  }
+
+  function fuzzyTokenMatch(token, target) {
+    if (!token || !target) return false;
+    if (token === target) return true;
+    const maxDist = target.length >= 7 && token.length >= 6 ? 2 : target.length >= 4 && token.length >= 4 ? 1 : 0;
+    return maxDist > 0 && editDistance(token, target) <= maxDist;
+  }
+
   async function runConciergeSearch(rawQuery) {
     const norm = normalizeConciergeText(rawQuery);
     const stopWords = new Set([
@@ -2007,14 +2032,31 @@
       }
     });
 
+    const matchedKnownTokens = new Set();
+
     tokens.forEach((t) => {
-      if (cityAliases[t]) cityAliases[t].forEach((c) => matchedCities.add(c));
+      if (cityAliases[t]) {
+        cityAliases[t].forEach((c) => matchedCities.add(c));
+        matchedKnownTokens.add(t);
+        return;
+      }
+      for (const [alias, cities] of Object.entries(cityAliases)) {
+        if (fuzzyTokenMatch(t, alias)) {
+          cities.forEach((c) => matchedCities.add(c));
+          matchedKnownTokens.add(t);
+          break;
+        }
+      }
     });
 
     const matchedCategories = new Set();
     Object.entries(categorySynonyms).forEach(([cat, words]) => {
-      if (tokens.some((t) => words.includes(t) || normalizeConciergeText(cat).includes(t))) {
-        matchedCategories.add(cat);
+      const catNorm = normalizeConciergeText(cat);
+      for (const t of tokens) {
+        if (words.includes(t) || catNorm.includes(t) || words.some((w) => fuzzyTokenMatch(t, w))) {
+          matchedCategories.add(cat);
+          matchedKnownTokens.add(t);
+        }
       }
     });
 
@@ -2039,6 +2081,7 @@
 
     const knownNonPlaceTokens = new Set([
       ...stopWords,
+      ...matchedKnownTokens,
       ...Object.keys(cityAliases),
       ...Object.values(categorySynonyms).flat(),
       'lista', 'desideri', 'provare', 'wishlist', 'approvati', 'approvato', 'provati', 'cuore', 'preferiti', 'lusso',
