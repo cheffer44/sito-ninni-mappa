@@ -1396,12 +1396,10 @@ html.is-standalone .site-header.is-over-hero.is-header-hidden {
 #schedule-title,
 #schedule-title em,
 #sec-categories .sec-title,
-#sec-categories .sec-title em {
-  color: var(--bordeaux);
-}
-
+#sec-categories .sec-title em,
+#view-salvati .sec-title,
 #view-salvati .sec-title em {
-  color: var(--ink);
+  color: var(--bordeaux);
 }
 
 .mono-link-btn {
