@@ -526,6 +526,16 @@ body:has(#invitation-overlay:not(.hidden):not(.is-fading)) .floating-dock {
 }
 
 @media (max-width: 860px) {
+  html:not(.is-standalone) .invitation-overlay {
+    align-items: flex-start;
+    padding: 60px 24px 0;
+  }
+
+  html:not(.is-standalone) .inv-stage {
+    margin-top: 50dvh;
+    transform: translateY(-50%);
+  }
+
   .inv-envelope {
     min-height: 290px;
     padding: 20px 16px 20px;
