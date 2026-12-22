@@ -4024,6 +4024,8 @@ body.has-drawer-open .map-legend {
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  text-align: center;
+  padding: 6px;
   gap: 2px;
   background: rgba(22, 34, 28, 0.44);
   backdrop-filter: blur(2px);
@@ -5515,6 +5517,20 @@ body.has-drawer-open .map-legend {
 
   .gallery-side {
     gap: 8px;
+  }
+
+  .gallery-more-overlay {
+    padding: 4px;
+  }
+
+  .gallery-more-count {
+    font-size: 18px;
+  }
+
+  .gallery-more-label {
+    font-size: 7.5px;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
   }
 }
 
