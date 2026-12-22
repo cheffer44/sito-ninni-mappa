@@ -4446,6 +4446,10 @@ body.has-drawer-open .map-legend {
     font-size: 13.5px;
     line-height: 1.45;
   }
+
+  .concierge-input::placeholder {
+    font-size: 12px;
+  }
 }
 
 .concierge-kicker {
@@ -4508,6 +4512,13 @@ body.has-drawer-open .map-legend {
   font-family: var(--font-sans);
   font-size: 14.5px;
   color: var(--ink);
+  text-overflow: ellipsis;
+}
+
+.concierge-input::placeholder {
+  font-size: 13px;
+  color: var(--ink-muted);
+  text-overflow: ellipsis;
 }
 
 .concierge-input:focus {
