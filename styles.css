@@ -160,7 +160,8 @@ textarea {
   top: -60px;
   left: 0;
   right: 0;
-  bottom: -60px;
+  height: calc(100lvh + 120px);
+  min-height: calc(100vh + 120px);
   z-index: 220;
   display: flex;
   align-items: center;
@@ -174,7 +175,7 @@ textarea {
       #D6E5DB 92px);
   background-position: left top;
   will-change: opacity;
-  transition: opacity 0.68s var(--ease-velvet);
+  transition: opacity 0.72s var(--ease-velvet);
 }
 
 html:has(#invitation-overlay:not(.hidden):not(.is-fading)),
@@ -192,8 +193,9 @@ body:has(#invitation-overlay:not(.hidden):not(.is-fading)) {
   background-attachment: scroll !important;
 }
 
-body:has(#invitation-overlay:not(.hidden):not(.is-opening)) > *:not(#invitation-overlay):not(script) {
-  visibility: hidden !important;
+body:has(#invitation-overlay:not(.hidden):not(.is-fading)) > *:not(#invitation-overlay):not(script) {
+  opacity: 0 !important;
+  pointer-events: none !important;
 }
 
 body:has(#invitation-overlay:not(.hidden):not(.is-fading)) .floating-dock {
@@ -477,30 +479,32 @@ body:has(#invitation-overlay:not(.hidden):not(.is-fading)) .floating-dock {
 .inv-flap,
 .inv-envelope {
   will-change: transform, opacity;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
 }
 
 .invitation-overlay.is-opening .inv-wax-seal {
-  transform: translate(-50%, -50%) scale(1.12) rotate(-12deg);
+  transform: translate3d(-50%, -50%, 0) scale(1.14) rotate(-10deg);
   opacity: 0;
-  transition: transform 0.36s var(--ease-velvet), opacity 0.3s ease;
+  transition: transform 0.42s var(--ease-velvet), opacity 0.34s ease;
 }
 
 .invitation-overlay.is-opening .inv-tap-hint,
 .invitation-overlay.is-opening .inv-bottom-copy {
   opacity: 0;
-  transition: opacity 0.25s ease;
+  transition: opacity 0.28s ease;
 }
 
 .invitation-overlay.is-opening .inv-flap {
   transform: rotateX(176deg);
   z-index: 1;
-  transition: transform 0.68s var(--ease-velvet);
+  transition: transform 0.72s var(--ease-velvet);
 }
 
 .invitation-overlay.is-opening .inv-envelope {
-  transform: translateY(96px) scale(0.95);
+  transform: translate3d(0, 72px, 0) scale(0.96);
   opacity: 0;
-  transition: transform 0.72s var(--ease-velvet) 0.14s, opacity 0.52s ease 0.2s;
+  transition: transform 0.78s var(--ease-velvet) 0.12s, opacity 0.56s ease 0.18s;
 }
 
 #view-esplora.is-emerging {
@@ -511,12 +515,12 @@ body:has(#invitation-overlay:not(.hidden):not(.is-fading)) .floating-dock {
 @keyframes heroEmergeFromEnvelope {
   from {
     opacity: 0;
-    transform: scale(0.97) translateY(14px);
+    transform: translate3d(0, 12px, 0);
   }
 
   to {
     opacity: 1;
-    transform: scale(1) translateY(0);
+    transform: translate3d(0, 0, 0);
   }
 }
 
@@ -3986,14 +3990,17 @@ body.has-drawer-open .map-legend {
   background: var(--surface-paper);
   box-shadow: -10px 0 36px rgba(22, 34, 28, 0.22);
   z-index: 500;
-  transform: translateX(100%);
-  transition: transform 0.55s var(--ease-velvet);
+  transform: translate3d(100%, 0, 0);
+  will-change: transform;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transition: transform 0.6s var(--ease-velvet);
   display: flex;
   flex-direction: column;
 }
 
 .detail-drawer.open {
-  transform: translateX(0);
+  transform: translate3d(0, 0, 0);
 }
 
 .drawer-handle-bar,
@@ -5760,17 +5767,24 @@ body.has-drawer-open .map-legend {
     color: var(--bordeaux);
   }
 
+  .backdrop {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: rgba(22, 34, 28, 0.48);
+  }
+
   .detail-drawer {
     top: auto;
     bottom: 0;
     width: 100vw;
-    height: 90vh;
+    height: 90dvh;
+    max-height: 90vh;
     border-radius: 2px 2px 0 0;
-    transform: translateY(100%);
+    transform: translate3d(0, 100%, 0);
   }
 
   .detail-drawer.open {
-    transform: translateY(0);
+    transform: translate3d(0, 0, 0);
   }
 
   .drawer-handle-bar {

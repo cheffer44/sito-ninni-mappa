@@ -1733,7 +1733,6 @@
     if (els.drawer) els.drawer.scrollTop = 0;
 
     els.drawerBackdrop.classList.remove('hidden');
-    els.drawer.classList.add('open');
     els.drawer.setAttribute('aria-hidden', 'false');
     document.body.classList.add('has-drawer-open');
     document.body.style.overflow = 'hidden';
@@ -1741,6 +1740,7 @@
     requestAnimationFrame(() => {
       if (els.drawerContent) els.drawerContent.scrollTop = 0;
       if (els.drawer) els.drawer.scrollTop = 0;
+      els.drawer.classList.add('open');
     });
 
     if (state.currentView === 'mappa' && map) {
@@ -3080,8 +3080,6 @@
       setTimeout(() => {
         overlay.classList.add('is-fading');
         if (els.views.esplora) {
-          els.views.esplora.classList.remove('is-emerging');
-          void els.views.esplora.offsetWidth;
           els.views.esplora.classList.add('is-emerging');
         }
       }, 240);
