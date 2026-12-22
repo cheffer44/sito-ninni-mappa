@@ -907,7 +907,7 @@
       : '<circle class="pin-core" cx="14" cy="13.5" r="3.4"/>';
     return L.divIcon({
       className: 'ludovica-pin',
-      html: `<div class="pin-approved ${catClass}${isActive ? ' active' : ''}${isSaved ? ' is-saved' : ''}" title="${escapeHtml(venue.name)} · ${escapeHtml(venue.category)}">
+      html: `<div class="pin-approved ${catClass}${isActive ? ' active' : ''}${isSaved ? ' is-saved' : ''}">
         <svg class="pin-svg" viewBox="0 0 28 36" width="26" height="34" aria-hidden="true">
           <path class="pin-outer-rim" d="M14 1.5C7.1 1.5 1.5 7.1 1.5 14c0 8.6 10.6 18.8 12 20.1a.75.75 0 0 0 1 0c1.4-1.3 12-11.5 12-20.1 0-6.9-5.6-12.5-12.5-12.5Z"/>
           <path class="pin-body" d="M14 3C7.9 3 3 7.9 3 14c0 7.6 9.3 16.6 11 18.2 1.7-1.6 11-10.6 11-18.2 0-6.1-4.9-11-11-11Z"/>
