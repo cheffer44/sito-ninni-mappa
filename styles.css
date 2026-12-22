@@ -982,8 +982,8 @@ html.is-standalone .site-header.is-over-hero.is-header-hidden {
   background-image: repeating-linear-gradient(90deg,
       #FAF7F2 0px,
       #FAF7F2 46px,
-      #E8D8E0 46px,
-      #E8D8E0 92px);
+      #EFDAE1 46px,
+      #EFDAE1 92px);
 }
 
 .botanical-divider-svg {
@@ -1320,8 +1320,8 @@ html.is-standalone .site-header.is-over-hero.is-header-hidden {
   background-image: repeating-linear-gradient(90deg,
       #FAF7F2 0px,
       #FAF7F2 46px,
-      #E8D8E0 46px,
-      #E8D8E0 92px);
+      #EFDAE1 46px,
+      #EFDAE1 92px);
   padding: 88px 36px;
 }
 
@@ -2382,8 +2382,8 @@ html.is-standalone .site-header.is-over-hero.is-header-hidden {
   background-image: repeating-linear-gradient(90deg,
       #FAF7F2 0px,
       #FAF7F2 46px,
-      #E8D8E0 46px,
-      #E8D8E0 92px);
+      #EFDAE1 46px,
+      #EFDAE1 92px);
 }
 
 #view-mappa.is-hearts-mode .status-select-wrap {
@@ -4775,7 +4775,7 @@ body.has-drawer-open .map-legend {
   .botanical-divider.botanical-divider-stone,
   #view-mappa.is-hearts-mode {
     background-attachment: scroll;
-    background-image: linear-gradient(90deg, #E8D8E0 0 50%, #FAF7F2 50% 100%);
+    background-image: linear-gradient(90deg, #EFDAE1 0 50%, #FAF7F2 50% 100%);
     background-size: 22.2222% 100%;
     background-position: left top;
   }
