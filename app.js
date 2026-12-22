@@ -1005,7 +1005,7 @@
       els.conciergeMapBanner.classList.toggle('hidden', !hasConcierge);
     }
     if (els.savedMapBanner) {
-      els.savedMapBanner.classList.toggle('hidden', !(state.filters.onlySaved || state.filters.status === 'saved'));
+      els.savedMapBanner.classList.add('hidden');
     }
     if (els.conciergeBannerLabel) {
       els.conciergeBannerLabel.textContent =
@@ -2710,14 +2710,15 @@
       if (state.savedIds.size === 0) return;
       state.filters = {
         search: '',
-        status: 'Tutti',
+        status: 'saved',
         categories: new Set(ALL_CATEGORIES),
         city: 'Tutte',
         budget: 'Tutti',
         onlyHearts: false,
-        onlySaved: true,
+        onlySaved: false,
         conciergeIds: null,
         conciergeQuery: '',
+        conciergeTitle: '',
         radiusOrigin: null
       };
       switchView('mappa', { refocusMap: true });
