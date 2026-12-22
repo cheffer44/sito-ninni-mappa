@@ -1397,29 +1397,38 @@
       : 'Cosa non perdere';
 
     const imgs = v.images && v.images.length ? v.images : [FALLBACK_IMAGE];
-    const sideImgs = imgs.slice(1, 3);
+    const sideImgs = imgs.slice(1, 4);
+    const extraCount = Math.max(0, imgs.length - (1 + sideImgs.length));
+    const galleryClass = sideImgs.length === 0 ? 'drawer-gallery is-single' : 'drawer-gallery';
+    const sideClass =
+      sideImgs.length >= 3
+        ? 'gallery-side has-3'
+        : sideImgs.length === 2
+          ? 'gallery-side has-2'
+          : 'gallery-side has-1';
 
     const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
       `${v.name} ${v.neighborhood} ${v.city}`
     )}`;
 
     els.drawerContent.innerHTML = `
-      <p class="drawer-gallery-kicker">LE MIE FOTO</p>
-      <div class="drawer-gallery">
+      <div class="${galleryClass}">
         <div class="gallery-main" data-gallery-idx="0" role="button" tabindex="0" aria-label="Ingrandisci foto principale">
           <img src="${escapeHtml(imgs[0])}" alt="${escapeHtml(v.name)}" onerror="this.onerror=null;this.src='${FALLBACK_IMAGE}';" />
         </div>
         ${
           sideImgs.length > 0
-            ? `<div class="gallery-side">
+            ? `<div class="${sideClass}">
                 ${sideImgs
-                  .map(
-                    (src, idx) => `
-                  <div class="gallery-thumb" data-gallery-idx="${idx + 1}" role="button" tabindex="0" aria-label="Ingrandisci foto ${idx + 2}">
+                  .map((src, idx) => {
+                    const isLastMore = extraCount > 0 && idx === sideImgs.length - 1;
+                    return `
+                  <div class="gallery-thumb${isLastMore ? ' has-more' : ''}" data-gallery-idx="${idx + 1}" role="button" tabindex="0" aria-label="${isLastMore ? `Vedi tutte le ${imgs.length} foto` : `Ingrandisci foto ${idx + 2}`}">
                     <img src="${escapeHtml(src)}" alt="${escapeHtml(v.name)}" onerror="this.onerror=null;this.src='${FALLBACK_IMAGE}';" />
+                    ${isLastMore ? `<span class="gallery-more-overlay"><span class="gallery-more-count">+${extraCount}</span><span class="gallery-more-label">Altre foto</span></span>` : ''}
                   </div>
-                `
-                  )
+                `;
+                  })
                   .join('')}
               </div>`
             : ''
@@ -1629,12 +1638,19 @@
 
     state.activeVenueId = venue.id;
     renderDrawerContent(venue);
+    if (els.drawerContent) els.drawerContent.scrollTop = 0;
+    if (els.drawer) els.drawer.scrollTop = 0;
 
     els.drawerBackdrop.classList.remove('hidden');
     els.drawer.classList.add('open');
     els.drawer.setAttribute('aria-hidden', 'false');
     document.body.classList.add('has-drawer-open');
     document.body.style.overflow = 'hidden';
+
+    requestAnimationFrame(() => {
+      if (els.drawerContent) els.drawerContent.scrollTop = 0;
+      if (els.drawer) els.drawer.scrollTop = 0;
+    });
 
     if (state.currentView === 'mappa' && map) {
       highlightVenueCard(venue.id, false);

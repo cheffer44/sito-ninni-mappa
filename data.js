@@ -98,7 +98,8 @@ const VENUES = [
     images: [
       "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1000&q=80",
       "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=1000&q=80",
-      "https://images.unsplash.com/photo-1513519245088-029295015038?auto=format&fit=crop&w=1000&q=80"
+      "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1000&q=80",
+      "https://images.unsplash.com/photo-1540518614846-7eded433c457?auto=format&fit=crop&w=1000&q=80"
     ],
     story:
       "Entro sempre solo per dare un'occhiata e puntualmente esco con due candelabri in ottone o un servizio di piatti spaiati anni Settanta. Sembra il salotto di una zia collezionista con un gusto impeccabile per il lino e la ceramica.",
@@ -148,7 +149,9 @@ const VENUES = [
     images: [
       "https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=1000&q=80",
       "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1000&q=80",
-      "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1000&q=80"
+      "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1000&q=80",
+      "https://images.unsplash.com/photo-1540518614846-7eded433c457?auto=format&fit=crop&w=1000&q=80",
+      "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1000&q=80"
     ],
     story:
       "Il posto dove prenoto quando voglio fingere di avere un appartamento nel Marais con il parquet che scricchiola al punto giusto. Le tende in lino trasformano anche la luce grigia di Parigi in un set cinematografico.",
@@ -172,8 +175,7 @@ const VENUES = [
     lat: 48.8511,
     lng: 2.3348,
     images: [
-      "https://images.unsplash.com/photo-1540518614846-7eded433c457?auto=format&fit=crop&w=1000&q=80",
-      "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1000&q=80"
+      "https://images.unsplash.com/photo-1540518614846-7eded433c457?auto=format&fit=crop&w=1000&q=80"
     ],
     story:
       "Me ne ha parlato un'amica architetto di Anversa giurando che hanno una selezione incredibile di lampade francesi anni Cinquanta e vasi in gres. Non sono ancora riuscita a passare negli orari di apertura ma è la mia prima tappa al prossimo Eurostar.",
