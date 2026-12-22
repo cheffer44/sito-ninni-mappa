@@ -4536,24 +4536,105 @@ body.has-drawer-open .map-legend {
 }
 
 .concierge-response {
-  margin-top: 24px;
-  padding-top: 22px;
+  margin-top: 4px;
+  margin-bottom: 16px;
+  padding-top: 14px;
   border-top: 1px solid var(--hairline);
 }
 
-.concierge-reply-text {
-  margin: 0 0 16px;
-  font-family: var(--font-serif);
-  font-size: 22px;
-  line-height: 1.35;
+.concierge-chat-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.concierge-chat-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.concierge-clear-btn {
+  background: none;
+  border: 1px solid rgba(88, 24, 53, 0.25);
+  border-radius: var(--radius-pill);
+  padding: 4px 11px;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
   color: var(--bordeaux);
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.concierge-clear-btn:hover {
+  background: var(--peony-whisper);
+  border-color: var(--bordeaux);
+}
+
+.concierge-chat-thread {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-height: min(44vh, 380px);
+  overflow-y: auto;
+  padding-right: 4px;
+  margin-bottom: 14px;
+}
+
+.chat-msg {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.chat-msg.is-user {
+  align-items: flex-end;
+}
+
+.chat-msg.is-bot {
+  align-items: flex-start;
+}
+
+.chat-bubble {
+  max-width: 88%;
+  padding: 10px 15px;
+  border-radius: 14px;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.chat-msg.is-user .chat-bubble {
+  background: var(--bordeaux);
+  color: #FCFBF9;
+  border-bottom-right-radius: 4px;
+  font-family: var(--font-sans);
+}
+
+.chat-msg.is-bot .chat-bubble {
+  background: var(--bg-linen);
+  border: 1px solid rgba(88, 24, 53, 0.14);
+  color: var(--ink);
+  border-bottom-left-radius: 4px;
+  font-family: var(--font-serif);
+  font-size: 17px;
+  line-height: 1.4;
+}
+
+.chat-msg.is-bot .concierge-results-grid {
+  width: 100%;
+  margin-bottom: 0;
 }
 
 .concierge-results-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-  margin-bottom: 18px;
+  gap: 10px;
+  margin-bottom: 14px;
 }
 
 .concierge-result-card {

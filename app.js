@@ -262,8 +262,8 @@
     conciergeForm: document.getElementById('concierge-form'),
     conciergeInput: document.getElementById('concierge-input'),
     conciergeResponse: document.getElementById('concierge-response'),
-    conciergeReplyText: document.getElementById('concierge-reply-text'),
-    conciergeResultsGrid: document.getElementById('concierge-results-grid'),
+    conciergeChatThread: document.getElementById('concierge-chat-thread'),
+    conciergeClearBtn: document.getElementById('concierge-clear-btn'),
     conciergeShowMapBtn: document.getElementById('concierge-show-map-btn'),
     conciergeMapBanner: document.getElementById('concierge-map-banner'),
     conciergeBannerLabel: document.getElementById('concierge-banner-label'),
@@ -1818,6 +1818,27 @@
   }
 
   const conciergeGeoCache = new Map();
+  const conciergeContext = {
+    cities: new Set(),
+    categories: new Set(),
+    regionLabel: '',
+    geoTarget: null,
+    radiusKm: 180,
+    shownIds: new Set()
+  };
+
+  function resetConciergeChat() {
+    conciergeContext.cities.clear();
+    conciergeContext.categories.clear();
+    conciergeContext.regionLabel = '';
+    conciergeContext.geoTarget = null;
+    conciergeContext.radiusKm = 180;
+    conciergeContext.shownIds.clear();
+    lastConciergeResults = [];
+    lastConciergeQuery = '';
+    if (els.conciergeChatThread) els.conciergeChatThread.innerHTML = '';
+    if (els.conciergeResponse) els.conciergeResponse.classList.add('hidden');
+  }
 
   async function geocodePlaceForConcierge(placeQuery) {
     const key = normalizeConciergeText(placeQuery);
@@ -1968,6 +1989,14 @@
       norm.includes('approvat') || norm.includes('provat') || norm.includes('sicur');
     const wantsHeart = norm.includes('cuore') || norm.includes('intoccabil') || norm.includes('preferit');
     const wantsLuxury = norm.includes('lusso') || norm.includes('luxury') || norm.includes('esclusiv');
+    const wantsCheaper =
+      norm.includes('economic') || norm.includes('meno car') || norm.includes('informal') || norm.includes('semplic');
+    const isFollowUpMore =
+      norm.includes('altr') || norm.includes('ancora') || norm.includes('piu in la') ||
+      norm.includes('lontan') || norm.includes('alternativ') || norm.includes('divers');
+    const hasFollowUpCue =
+      isFollowUpMore || norm.includes('invece') || norm.includes('li ') || norm.endsWith(' li') ||
+      norm.includes('zona') || norm.includes('specializzat') || wantsCheaper || wantsLuxury;
 
     const matchedCities = new Set();
     let matchedRegionLabel = '';
@@ -1988,6 +2017,25 @@
         matchedCategories.add(cat);
       }
     });
+
+    // Memoria conversazionale: eredita città / categoria precedente se è un follow-up
+    const hadPreviousContext = conciergeContext.cities.size > 0 || conciergeContext.geoTarget !== null;
+    if (matchedCities.size === 0 && hadPreviousContext && (matchedCategories.size > 0 || hasFollowUpCue || tokens.length <= 3)) {
+      conciergeContext.cities.forEach((c) => matchedCities.add(c));
+      if (!matchedRegionLabel && conciergeContext.regionLabel) matchedRegionLabel = conciergeContext.regionLabel;
+    } else if (matchedCities.size > 0) {
+      conciergeContext.cities = new Set(matchedCities);
+      conciergeContext.regionLabel = matchedRegionLabel;
+      conciergeContext.geoTarget = null;
+      conciergeContext.radiusKm = 180;
+      if (!isFollowUpMore) conciergeContext.shownIds.clear();
+    }
+
+    if (matchedCategories.size === 0 && conciergeContext.categories.size > 0 && isFollowUpMore) {
+      conciergeContext.categories.forEach((c) => matchedCategories.add(c));
+    } else if (matchedCategories.size > 0) {
+      conciergeContext.categories = new Set(matchedCategories);
+    }
 
     const knownNonPlaceTokens = new Set([
       ...stopWords,
@@ -2011,7 +2059,8 @@
       if (wantsWishlist) score += v.status === 'wishlist' ? 30 : -18;
       if (wantsApproved && v.status === 'approved') score += 16;
       if (wantsHeart && v.isHeart) score += 22;
-      if (wantsLuxury && (v.budget === '€€€€' || v.budget === '€€€')) score += 10;
+      if (wantsLuxury && (v.budget === '€€€€' || v.budget === '€€€')) score += 14;
+      if (wantsCheaper) score += (v.budget === '€' || v.budget === '€€') ? 18 : -10;
 
       tokens.forEach((t) => {
         if (vCity.includes(t)) score += 20;
@@ -2052,27 +2101,42 @@
 
     // 2. Se nessuna città nota è stata riconosciuta, prova a geocodificare un eventuale luogo esterno (es. "Como", "Bergamo")
     if (matchedCities.size === 0) {
-      const candidatePlace = extractCandidatePlace(rawQuery, knownNonPlaceTokens);
-      if (candidatePlace) {
-        const geo = await geocodePlaceForConcierge(candidatePlace);
-        if (geo && Number.isFinite(geo.lat) && Number.isFinite(geo.lng)) {
-          const geoPool = matchedCategories.size > 0
-            ? poolBase.filter((v) => matchedCategories.has(v.category))
-            : poolBase;
-          const withDist = geoPool
-            .map((v) => ({ venue: v, km: haversineKm(geo.lat, geo.lng, v.lat, v.lng) }))
-            .sort((a, b) => a.km - b.km);
-          const nearby = withDist.filter((item) => item.km <= 180).slice(0, 4);
-          const chosen = (nearby.length > 0 ? nearby : withDist.slice(0, 3));
-          const closest = chosen[0];
-          const approxKm = Math.max(1, Math.round(closest.km));
-          const catNote = matchedCategories.size > 0 ? ` (${Array.from(matchedCategories).join(', ')})` : '';
-          const reply = buildConciergeEditorialNote(
-            chosen.map((c) => c.venue),
-            `Direttamente a ${geo.label} non ho ancora indirizzi nel taccuino, ma il posto più vicino${catNote} è a circa ${approxKm} km, a ${closest.venue.city}.`
-          );
-          return { results: chosen.map((c) => c.venue), reply };
+      let geo = conciergeContext.geoTarget;
+      if (!isFollowUpMore || !geo) {
+        const candidatePlace = extractCandidatePlace(rawQuery, knownNonPlaceTokens);
+        if (candidatePlace) {
+          geo = await geocodePlaceForConcierge(candidatePlace);
+          if (geo) {
+            conciergeContext.geoTarget = geo;
+            conciergeContext.cities.clear();
+            conciergeContext.radiusKm = 180;
+            conciergeContext.shownIds.clear();
+          }
         }
+      } else if (isFollowUpMore) {
+        conciergeContext.radiusKm += 180;
+      }
+
+      if (geo && Number.isFinite(geo.lat) && Number.isFinite(geo.lng)) {
+        const geoPool = matchedCategories.size > 0
+          ? poolBase.filter((v) => matchedCategories.has(v.category))
+          : poolBase;
+        const withDist = geoPool
+          .map((v) => ({ venue: v, km: haversineKm(geo.lat, geo.lng, v.lat, v.lng) }))
+          .sort((a, b) => a.km - b.km);
+        const unseen = withDist.filter((item) => !conciergeContext.shownIds.has(item.venue.id));
+        const baseDistPool = unseen.length > 0 ? unseen : withDist;
+        const nearby = baseDistPool.filter((item) => item.km <= conciergeContext.radiusKm).slice(0, 4);
+        const chosen = nearby.length > 0 ? nearby : baseDistPool.slice(0, 3);
+        chosen.forEach((c) => conciergeContext.shownIds.add(c.venue.id));
+        const closest = chosen[0];
+        const approxKm = Math.max(1, Math.round(closest.km));
+        const catNote = matchedCategories.size > 0 ? ` (${Array.from(matchedCategories).join(', ')})` : '';
+        const leadText = isFollowUpMore
+          ? `Allargando un po' più in là da ${geo.label}, a circa ${approxKm} km (${closest.venue.city}) trovi anche questi:`
+          : `Direttamente a ${geo.label} non ho ancora indirizzi nel taccuino, ma il posto più vicino${catNote} è a circa ${approxKm} km, a ${closest.venue.city}.`;
+        const reply = buildConciergeEditorialNote(chosen.map((c) => c.venue), leadText);
+        return { results: chosen.map((c) => c.venue), reply };
       }
     }
 
@@ -2081,9 +2145,13 @@
       .sort((a, b) => b.score - a.score);
 
     const hasStrictFilter = matchedCities.size > 0 || matchedCategories.size > 0 || wantsWishlist || wantsHeart || wantsApproved;
-    let top = (hasStrictFilter ? scored : scored.filter((item) => item.score > 4))
-      .slice(0, 4)
-      .map((item) => item.venue);
+    let poolFiltered = hasStrictFilter ? scored : scored.filter((item) => item.score > 4);
+    if (isFollowUpMore) {
+      const unseen = poolFiltered.filter((item) => !conciergeContext.shownIds.has(item.venue.id));
+      if (unseen.length > 0) poolFiltered = unseen;
+    }
+    let top = poolFiltered.slice(0, 4).map((item) => item.venue);
+    top.forEach((v) => conciergeContext.shownIds.add(v.id));
 
     let reply = '';
     if (top.length === 0) {
@@ -2127,18 +2195,26 @@
 
   async function renderConciergeResults(query) {
     const trimmed = query.trim();
-    if (!trimmed) return;
+    if (!trimmed || !els.conciergeChatThread) return;
 
-    els.conciergeReplyText.textContent = 'Sto consultando il taccuino…';
-    els.conciergeResultsGrid.innerHTML = '';
     els.conciergeResponse.classList.remove('hidden');
+
+    const userMsg = document.createElement('div');
+    userMsg.className = 'chat-msg is-user';
+    userMsg.innerHTML = `<div class="chat-bubble">${escapeHtml(trimmed)}</div>`;
+    els.conciergeChatThread.appendChild(userMsg);
+
+    const botMsg = document.createElement('div');
+    botMsg.className = 'chat-msg is-bot';
+    botMsg.innerHTML = `<div class="chat-bubble">Sto consultando il taccuino…</div>`;
+    els.conciergeChatThread.appendChild(botMsg);
+    els.conciergeChatThread.scrollTop = els.conciergeChatThread.scrollHeight;
 
     const { results, reply } = await runConciergeSearch(trimmed);
     lastConciergeResults = results;
     lastConciergeQuery = trimmed;
 
-    els.conciergeReplyText.textContent = reply;
-    els.conciergeResultsGrid.innerHTML = results
+    const cardsHtml = results
       .map(
         (v) => `
         <button type="button" class="concierge-result-card" data-concierge-open="${escapeHtml(v.id)}">
@@ -2153,7 +2229,11 @@
       )
       .join('');
 
-    els.conciergeResponse.classList.remove('hidden');
+    botMsg.innerHTML = `
+      <div class="chat-bubble">${escapeHtml(reply)}</div>
+      ${cardsHtml ? `<div class="concierge-results-grid">${cardsHtml}</div>` : ''}
+    `;
+    els.conciergeChatThread.scrollTop = els.conciergeChatThread.scrollHeight;
   }
 
   // =========================================================
@@ -2885,10 +2965,15 @@
     });
   });
 
+  if (els.conciergeClearBtn) els.conciergeClearBtn.addEventListener('click', resetConciergeChat);
+
   if (els.conciergeForm) {
     els.conciergeForm.addEventListener('submit', (e) => {
       e.preventDefault();
-      renderConciergeResults(els.conciergeInput.value);
+      const val = els.conciergeInput.value;
+      if (!val.trim()) return;
+      els.conciergeInput.value = '';
+      renderConciergeResults(val);
     });
   }
 

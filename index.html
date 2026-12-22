@@ -32,7 +32,7 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
     integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
 
-  <link rel="stylesheet" href="styles.css?v=20261222z57" />
+  <link rel="stylesheet" href="styles.css?v=20261222z59" />
 </head>
 
 <body>
@@ -851,6 +851,19 @@
       </div>
     </div>
 
+    <div id="concierge-response" class="concierge-response hidden" aria-live="polite">
+      <div class="concierge-chat-topbar">
+        <span class="concierge-chat-label">Conversazione</span>
+        <button type="button" id="concierge-clear-btn" class="concierge-clear-btn">Nuova chat</button>
+      </div>
+      <div id="concierge-chat-thread" class="concierge-chat-thread"></div>
+      <div class="concierge-actions">
+        <button type="button" id="concierge-show-map-btn" class="btn-edition-primary">
+          Vedi questi risultati sulla Mappa &rarr;
+        </button>
+      </div>
+    </div>
+
     <form id="concierge-form" class="concierge-form">
       <input type="text" id="concierge-input" class="concierge-input"
         placeholder="Es. Un riad in Marocco o un bistrò a Parigi..." autocomplete="off" />
@@ -858,23 +871,13 @@
         Cerca
       </button>
     </form>
-
-    <div id="concierge-response" class="concierge-response hidden" aria-live="polite">
-      <p id="concierge-reply-text" class="concierge-reply-text"></p>
-      <div id="concierge-results-grid" class="concierge-results-grid"></div>
-      <div class="concierge-actions">
-        <button type="button" id="concierge-show-map-btn" class="btn-edition-primary">
-          Vedi questi risultati sulla Mappa &rarr;
-        </button>
-      </div>
-    </div>
   </div>
 
   <!-- Leaflet JS -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
     integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script src="data.js?v=20261222z13"></script>
-  <script src="app.js?v=20261222z58"></script>
+  <script src="app.js?v=20261222z59"></script>
 </body>
 
 </html>
