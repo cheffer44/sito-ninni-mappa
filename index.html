@@ -32,7 +32,7 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
     integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
 
-  <link rel="stylesheet" href="styles.css?v=20261222z34" />
+  <link rel="stylesheet" href="styles.css?v=20261222z38" />
 </head>
 
 <body>
@@ -113,9 +113,17 @@
     <button type="button" class="dock-btn active" data-nav="esplora">Esplora</button>
     <button type="button" class="dock-btn" data-nav="mappa">Mappa</button>
     <button type="button" class="dock-btn dock-concierge-btn" id="dock-concierge-btn" aria-haspopup="dialog">
-      <svg class="concierge-star-icon" viewBox="0 0 24 24" width="13" height="13" fill="currentColor"
-        aria-hidden="true">
-        <path d="M12 2l2.1 7.9L22 12l-7.9 2.1L12 22l-2.1-7.9L2 12l7.9-2.1L12 2z"></path>
+      <svg class="concierge-star-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor"
+        stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <defs>
+          <path id="sf-arm" d="M12 12V2.2M9 4.2L12 6.8l3-2.6" />
+        </defs>
+        <use href="#sf-arm" />
+        <use href="#sf-arm" transform="rotate(60 12 12)" />
+        <use href="#sf-arm" transform="rotate(120 12 12)" />
+        <use href="#sf-arm" transform="rotate(180 12 12)" />
+        <use href="#sf-arm" transform="rotate(240 12 12)" />
+        <use href="#sf-arm" transform="rotate(300 12 12)" />
       </svg>
       <span>Chiedi a me</span>
     </button>
@@ -155,9 +163,14 @@
               Apri la Mappa &rarr;
             </button>
             <button type="button" class="btn-concierge-ghost" id="hero-concierge-btn" aria-haspopup="dialog">
-              <svg class="concierge-star-icon" viewBox="0 0 24 24" width="13" height="13" fill="currentColor"
-                aria-hidden="true">
-                <path d="M12 2l2.1 7.9L22 12l-7.9 2.1L12 22l-2.1-7.9L2 12l7.9-2.1L12 2z"></path>
+              <svg class="concierge-star-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor"
+                stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <use href="#sf-arm" />
+                <use href="#sf-arm" transform="rotate(60 12 12)" />
+                <use href="#sf-arm" transform="rotate(120 12 12)" />
+                <use href="#sf-arm" transform="rotate(180 12 12)" />
+                <use href="#sf-arm" transform="rotate(240 12 12)" />
+                <use href="#sf-arm" transform="rotate(300 12 12)" />
               </svg>
               <span>Chiedi a me</span>
             </button>
@@ -814,17 +827,29 @@
       </svg>
     </button>
 
-    <p class="mono-kicker concierge-kicker">
-      <svg class="concierge-star-icon" viewBox="0 0 24 24" width="12" height="12" fill="currentColor"
-        aria-hidden="true">
-        <path d="M12 2l2.1 7.9L22 12l-7.9 2.1L12 22l-2.1-7.9L2 12l7.9-2.1L12 2z"></path>
-      </svg>
-      <span>IL MIO CONCIERGE</span>
-    </p>
-    <h2 id="concierge-modal-title" class="modal-title concierge-title">Dimmi cosa stai cercando.</h2>
-    <p class="modal-subtitle concierge-subtitle">
-      Scrivimi come faresti su WhatsApp: ti suggerisco gli indirizzi giusti dal mio taccuino e li isolo sulla mappa.
-    </p>
+    <div class="concierge-hero-row">
+      <div class="concierge-hero-copy">
+        <p class="mono-kicker concierge-kicker">
+          <svg class="concierge-star-icon" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor"
+            stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <use href="#sf-arm" />
+            <use href="#sf-arm" transform="rotate(60 12 12)" />
+            <use href="#sf-arm" transform="rotate(120 12 12)" />
+            <use href="#sf-arm" transform="rotate(180 12 12)" />
+            <use href="#sf-arm" transform="rotate(240 12 12)" />
+            <use href="#sf-arm" transform="rotate(300 12 12)" />
+          </svg>
+          <span>IL MIO CONCIERGE</span>
+        </p>
+        <h2 id="concierge-modal-title" class="modal-title concierge-title">Dimmi cosa stai cercando.</h2>
+        <p class="modal-subtitle concierge-subtitle">
+          Scrivimi come faresti su WhatsApp: ti suggerisco gli indirizzi giusti dal mio taccuino e li isolo sulla mappa.
+        </p>
+      </div>
+      <div class="concierge-corgi-wrap" aria-hidden="true">
+        <img src="public/images/corgi-concierge.png" alt="" class="concierge-corgi-img" />
+      </div>
+    </div>
 
     <div class="concierge-prompts" id="concierge-prompts" aria-label="Domande rapide">
       <button type="button" class="concierge-prompt-pill" data-prompt="Una cena intima a Milano con la luce giusta">Una
