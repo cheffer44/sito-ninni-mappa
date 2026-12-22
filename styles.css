@@ -201,6 +201,11 @@ body:has(#invitation-overlay:not(.hidden):not(.is-fading)) {
   background-attachment: scroll !important;
 }
 
+body:has(#invitation-overlay:not(.hidden):not(.is-fading)) > *:not(#invitation-overlay):not(script) {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
 body:has(#invitation-overlay:not(.hidden):not(.is-fading)) .floating-dock {
   opacity: 0;
   visibility: hidden;
