@@ -1442,7 +1442,6 @@
         </span>
       </div>
 
-      <div class="drawer-location">${escapeHtml(v.city)} · ${escapeHtml(v.neighborhood)}</div>
       <h2 id="drawer-title" class="drawer-title">${escapeHtml(v.name)}</h2>
 
       ${

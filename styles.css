@@ -3970,7 +3970,7 @@ body.has-drawer-open .map-legend {
   grid-template-columns: 1fr 1fr;
   gap: 10px;
   height: 270px;
-  margin-bottom: 22px;
+  margin-bottom: 14px;
 }
 
 .drawer-gallery.is-single {
@@ -4070,7 +4070,7 @@ body.has-drawer-open .map-legend {
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  margin-bottom: 10px;
+  margin-bottom: 14px;
 }
 
 .drawer-cat-pill,
@@ -5510,7 +5510,7 @@ body.has-drawer-open .map-legend {
     grid-template-columns: 1.15fr 1fr;
     gap: 8px;
     height: 196px;
-    margin-bottom: 18px;
+    margin-bottom: 12px;
   }
 
   .gallery-side {
