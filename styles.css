@@ -15,7 +15,7 @@
   --hairline: rgba(22, 34, 28, 0.13);
 
   /* Typography */
-  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-serif: 'Oranienbaum', Georgia, serif;
   --font-script: 'Imperial Script', 'Playfair Display', cursive;
   --font-mono: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -119,12 +119,10 @@ textarea {
   display: none !important;
 }
 
-/* Simula peso ~300 su Playfair Display (il cui minimo nativo è 400) */
 .brand-logo,
 .hero-title-serif,
 .inv-crest,
 .trip-tab-title,
-.accordion-tab-name,
 .accordion-step-title,
 .bento-mood-title,
 .cat-carousel-name,
@@ -133,43 +131,7 @@ textarea {
 .modal-title,
 .concierge-title,
 .concierge-result-name {
-  font-weight: 400 !important;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  font-synthesis: none;
-}
-
-.brand-logo,
-.hero-title-serif,
-.inv-crest,
-.trip-tab-title,
-.accordion-tab-name,
-.bento-mood-title,
-.cat-carousel-name {
-  -webkit-text-stroke: 0.22px #FAF7F2;
-}
-
-.card-title,
-.map-popup-title,
-.modal-title,
-.concierge-title,
-.concierge-result-name {
-  -webkit-text-stroke: 0.22px #FCFBF9;
-}
-
-.trip-tab.active .trip-tab-title {
-  -webkit-text-stroke: 0.22px #581835;
-}
-
-.cat-carousel-card.is-centered .cat-carousel-name {
-  -webkit-text-stroke: 0.22px #F5D6E0;
-}
-
-.bento-mood-card.is-hotel-mood .bento-mood-title,
-.bento-mood-card.is-mood-open .bento-mood-title,
-.accordion-step-title,
-.brand-logo {
-  -webkit-text-stroke: 0;
+  transform: translateY(0.06em);
 }
 
 /* =========================================================
@@ -347,7 +309,7 @@ textarea {
 
 .inv-crest {
   font-family: var(--font-serif);
-  font-size: clamp(16px, 2vw, 20px);
+  font-size: clamp(17.5px, 2.2vw, 22px);
   line-height: 1.28;
   letter-spacing: 0.02em;
   font-weight: 500;
@@ -713,8 +675,9 @@ html.is-standalone .site-header.is-over-hero.is-header-hidden {
 
 .brand-logo {
   font-family: var(--font-serif);
-  font-size: clamp(23px, 2.2vw, 30px);
+  font-size: clamp(25px, 2.4vw, 32.5px);
   font-weight: 600;
+  font-synthesis: none;
   line-height: 0.95;
   letter-spacing: 0.16em;
   color: #2D0E34;
@@ -1109,7 +1072,7 @@ html.is-standalone .site-header.is-over-hero.is-header-hidden {
 .hero-title-serif {
   font-family: var(--font-serif);
   font-weight: 400;
-  font-size: 0.66em;
+  font-size: 0.72em;
   letter-spacing: 0.015em;
   display: inline-block;
   margin-bottom: 4px;
@@ -1511,7 +1474,7 @@ html.is-standalone .site-header.is-over-hero.is-header-hidden {
 
 .trip-tab-title {
   font-family: var(--font-serif);
-  font-size: 20px;
+  font-size: 22px;
   font-weight: 500;
   line-height: 1.08;
 }
@@ -1610,7 +1573,7 @@ html.is-standalone .site-header.is-over-hero.is-header-hidden {
   transform: rotate(180deg);
   margin: auto 0;
   font-family: var(--font-serif);
-  font-size: 21px;
+  font-size: 23px;
   font-weight: 500;
   color: var(--ink);
   line-height: 1.08;
@@ -1669,7 +1632,7 @@ html.is-standalone .site-header.is-over-hero.is-header-hidden {
 .accordion-step-title {
   margin: 0;
   font-family: var(--font-serif);
-  font-size: clamp(28px, 3vw, 38px);
+  font-size: clamp(30px, 3.2vw, 41px);
   font-weight: 500;
   line-height: 1.05;
   color: #FCFBF9;
@@ -1876,7 +1839,7 @@ html.is-standalone .site-header.is-over-hero.is-header-hidden {
 .bento-mood-title {
   margin: 0;
   font-family: var(--font-serif);
-  font-size: clamp(22px, 2.05vw, 27px);
+  font-size: clamp(24px, 2.25vw, 29.5px);
   font-weight: 500;
   line-height: 1.08;
   letter-spacing: -0.01em;
@@ -2100,7 +2063,7 @@ html.is-standalone .site-header.is-over-hero.is-header-hidden {
 
 .cat-carousel-name {
   font-family: var(--font-serif);
-  font-size: 24px;
+  font-size: 26px;
   font-weight: 500;
   line-height: 1.12;
   color: var(--ink);
@@ -3301,7 +3264,7 @@ html.is-standalone .site-header.is-over-hero.is-header-hidden {
 .card-title {
   margin: 0 0 8px;
   font-family: var(--font-serif);
-  font-size: 23px;
+  font-size: 25px;
   font-weight: 500;
   line-height: 1.06;
   color: var(--ink);
@@ -3872,7 +3835,7 @@ html.is-standalone .site-header.is-over-hero.is-header-hidden {
 
 .map-popup-title {
   font-family: var(--font-serif);
-  font-size: 19px;
+  font-size: 21px;
   line-height: 1.16;
   font-weight: 500;
   margin: 4px 0 10px;
@@ -4259,7 +4222,7 @@ body.has-drawer-open .map-legend {
 .modal-title {
   margin: 0 0 10px;
   font-family: var(--font-serif);
-  font-size: 34px;
+  font-size: 37px;
   font-weight: 500;
 }
 
@@ -4325,7 +4288,7 @@ body.has-drawer-open .map-legend {
 }
 
 .concierge-title {
-  font-size: clamp(30px, 3.6vw, 42px);
+  font-size: clamp(32px, 3.8vw, 45px);
   line-height: 1.08;
 }
 
@@ -4446,7 +4409,7 @@ body.has-drawer-open .map-legend {
 
 .concierge-result-name {
   font-family: var(--font-serif);
-  font-size: 20px;
+  font-size: 22px;
   font-weight: 500;
   line-height: 1.15;
   color: var(--ink);
