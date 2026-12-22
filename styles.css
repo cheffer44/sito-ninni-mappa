@@ -3539,6 +3539,7 @@ html.is-standalone .site-header.is-over-hero.is-header-hidden {
 .cat-swatch.cat-esperienze,
 .pin-cat-esperienze {
   --pin-bg: #FAD7C0;
+  --pin-core: #C8794A;
 }
 
 .cat-swatch {
@@ -3594,8 +3595,9 @@ html.is-standalone .site-header.is-over-hero.is-header-hidden {
 
 .pin-outer-rim {
   fill: #FCFBF9;
-  stroke: rgba(88, 24, 53, 0.36);
-  stroke-width: 0.9px;
+  stroke: var(--pin-core, rgba(88, 24, 53, 0.45));
+  stroke-opacity: 0.72;
+  stroke-width: 0.95px;
 }
 
 .pin-body {
@@ -3617,7 +3619,8 @@ html.is-standalone .site-header.is-over-hero.is-header-hidden {
 }
 
 .pin-approved.active .pin-outer-rim {
-  stroke: var(--bordeaux);
+  stroke: var(--pin-core, var(--bordeaux));
+  stroke-opacity: 1;
   stroke-width: 1.4px;
 }
 
