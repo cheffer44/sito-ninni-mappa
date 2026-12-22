@@ -1856,7 +1856,7 @@ html.is-standalone .site-header.is-over-hero.is-header-hidden {
 .bento-mood-title {
   margin: 0;
   font-family: var(--font-serif);
-  font-size: clamp(24px, 2.25vw, 29.5px);
+  font-size: clamp(26px, 2.55vw, 34px);
   font-weight: 400;
   line-height: 1.08;
   letter-spacing: -0.01em;
@@ -1866,7 +1866,7 @@ html.is-standalone .site-header.is-over-hero.is-header-hidden {
 
 .bento-mood-desc {
   margin: 0;
-  font-size: 14.5px;
+  font-size: 13.5px;
   color: var(--ink-muted);
   flex: 1;
 }
@@ -4414,7 +4414,6 @@ body.has-drawer-open .map-legend {
   width: 100%;
   height: auto;
   display: block;
-  mix-blend-mode: multiply;
 }
 
 @media (max-width: 680px) {
@@ -4683,7 +4682,8 @@ body.has-drawer-open .map-legend {
     writing-mode: horizontal-tb;
     transform: none;
     margin: 0;
-    font-size: 21px;
+    font-size: clamp(18px, 4.9vw, 22px);
+    letter-spacing: -0.01em;
     flex: 1;
     max-height: none;
   }
@@ -4990,6 +4990,7 @@ body.has-drawer-open .map-legend {
   }
 
   .bento-mood-card.is-mood-open .bento-mood-title {
+    font-size: clamp(23px, 6.2vw, 28px);
     color: #FCFBF9;
     text-shadow: 0 2px 16px rgba(22, 34, 28, 0.34);
   }
