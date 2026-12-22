@@ -5524,13 +5524,11 @@ body.has-drawer-open .map-legend {
   }
 
   .gallery-more-count {
-    font-size: 18px;
+    font-size: 20px;
   }
 
   .gallery-more-label {
-    font-size: 7.5px;
-    letter-spacing: 0.08em;
-    white-space: nowrap;
+    display: none;
   }
 }
 
