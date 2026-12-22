@@ -1817,15 +1817,81 @@
       .trim();
   }
 
-  function runConciergeSearch(rawQuery) {
+  const conciergeGeoCache = new Map();
+
+  async function geocodePlaceForConcierge(placeQuery) {
+    const key = normalizeConciergeText(placeQuery);
+    if (!key) return null;
+    if (conciergeGeoCache.has(key)) return conciergeGeoCache.get(key);
+    try {
+      const url = `https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(placeQuery)}`;
+      const res = await fetch(url, { headers: { Accept: 'application/json' } });
+      if (!res.ok) return null;
+      const data = await res.json();
+      if (!Array.isArray(data) || data.length === 0) {
+        conciergeGeoCache.set(key, null);
+        return null;
+      }
+      const hit = {
+        lat: parseFloat(data[0].lat),
+        lng: parseFloat(data[0].lon),
+        label: String(data[0].display_name || placeQuery).split(',')[0].trim()
+      };
+      conciergeGeoCache.set(key, hit);
+      return hit;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function extractCandidatePlace(rawQuery, knownGeoTokens) {
+    const cleaned = String(rawQuery || '').trim();
+    const prepMatch = cleaned.match(/\b(?:a|ad|in|verso|vicino(?:\s+a)?|nei\s+dintorni\s+di|dintorni\s+di|zona)\s+([A-Za-zÀ-ÿ'’\-]+(?:\s+[A-Za-zÀ-ÿ'’\-]+){0,2})/i);
+    if (prepMatch && prepMatch[1]) {
+      const cand = prepMatch[1].trim();
+      const candTokens = normalizeConciergeText(cand).split(' ').filter(Boolean);
+      if (candTokens.some((t) => !knownGeoTokens.has(t))) {
+        return cand;
+      }
+    }
+    const normTokens = normalizeConciergeText(cleaned).split(' ').filter((t) => t.length >= 3);
+    const leftover = normTokens.filter((t) => !knownGeoTokens.has(t));
+    if (leftover.length >= 1 && leftover.length <= 2) {
+      return leftover.join(' ');
+    }
+    return null;
+  }
+
+  function buildConciergeEditorialNote(venues, lead) {
+    if (!venues || venues.length === 0) return lead;
+    const first = venues[0];
+    const detail = first.highlight ? ` (${first.highlight.replace(/\.$/, '')})` : '';
+    if (venues.length === 1) {
+      return `${lead} Ti direi ${first.name} a ${first.city}${detail}.`;
+    }
+    const second = venues[1];
+    return `${lead} Partirei da ${first.name} (${first.neighborhood || first.city})${detail}, oppure ${second.name}.`;
+  }
+
+  async function runConciergeSearch(rawQuery) {
     const norm = normalizeConciergeText(rawQuery);
     const stopWords = new Set([
-      'un', 'una', 'uno', 'il', 'lo', 'la', 'i', 'gli', 'le', 'di', 'a', 'da', 'in', 'con', 'su',
-      'per', 'tra', 'fra', 'che', 'mi', 'ti', 'ci', 'si', 'cosa', 'dove', 'come', 'qualcosa',
-      'vorrei', 'cerco', 'consigli', 'consigliami', 'mostrami', 'dammi', 'fare', 'stare', 'andare',
-      'nella', 'nel', 'nelle', 'nei', 'del', 'della', 'delle', 'degli', 'tua', 'tuo', 'mio', 'mia', 'o', 'e'
+      'un', 'una', 'uno', 'il', 'lo', 'la', 'i', 'gli', 'le', 'di', 'a', 'ad', 'da', 'in', 'con', 'su',
+      'per', 'tra', 'fra', 'che', 'mi', 'ti', 'ci', 'si', 'cosa', 'dove', 'come', 'qualcosa', 'posto', 'posti',
+      'vorrei', 'cerco', 'consigli', 'consigliami', 'mostrami', 'dammi', 'fare', 'stare', 'andare', 'sono',
+      'nella', 'nel', 'nelle', 'nei', 'del', 'della', 'delle', 'degli', 'tua', 'tuo', 'mio', 'mia', 'o', 'e',
+      'zona', 'vicino', 'dintorni', 'vicina', 'vicini', 'buon', 'buona', 'bello', 'bella', 'bel'
     ]);
     const tokens = norm.split(' ').filter((t) => t.length >= 2 && !stopWords.has(t));
+
+    const regionAliases = [
+      { match: ['nord italia', 'alta italia', 'settentrione'], cities: ['Milano', 'St. Moritz'], label: 'Nord Italia' },
+      { match: ['sud italia', 'mezzogiorno', 'campania'], cities: ['Costiera Amalfitana'], label: 'Sud Italia' },
+      { match: ['lombardia'], cities: ['Milano'], label: 'Lombardia' },
+      { match: ['alpi', 'montagna', 'neve', 'sci'], cities: ['St. Moritz'], label: 'montagna' },
+      { match: ['mare', 'isola', 'isole', 'spiaggia'], cities: ['Costiera Amalfitana', 'Formentera', 'Bali', 'Thailandia'], label: 'mare' },
+      { match: ['europa'], cities: ['Milano', 'Parigi', 'Londra', 'Roma', 'St. Moritz', 'Costiera Amalfitana', 'Formentera', 'Stoccolma', 'Normandia'], label: 'Europa' }
+    ];
 
     const cityAliases = {
       milano: ['Milano'],
@@ -1889,10 +1955,11 @@
 
     const categorySynonyms = {
       Hotel: ['hotel', 'albergo', 'alberghi', 'dormire', 'suite', 'camera', 'dimora', 'ryokan', 'riad', 'resort', 'lodge', 'silenzioso', 'sparire', 'weekend', 'riposo', 'fuga', 'piscina', 'spa', 'camino'],
-      Ristoranti: ['cena', 'pranzo', 'ristorante', 'ristoranti', 'osteria', 'trattoria', 'bistrot', 'tavola', 'mangiare', 'romantica', 'intima', 'luce', 'candele', 'pesce', 'ostriche', 'tartufo', 'vino', 'cucina'],
+      Ristoranti: ['cena', 'cenare', 'pranzo', 'pranzare', 'ristorante', 'ristoranti', 'osteria', 'trattoria', 'bistrot', 'tavola', 'mangiare', 'romantica', 'intima', 'luce', 'candele', 'pesce', 'ostriche', 'tartufo', 'vino', 'cucina'],
       'Cocktail Bar': ['cocktail', 'drink', 'aperitivo', 'bar', 'sera', 'notte', 'martini', 'negroni', 'whisky', 'vinili', 'jazz', 'musica'],
       'Caffè & Pasticcerie': ['colazione', 'caffe', 'cappuccino', 'brioche', 'croissant', 'pasticceria', 'pasticcerie', 'te', 'matcha', 'torta', 'fika', 'mattina', 'dolce'],
-      'Per la casa': ['shopping', 'arredamento', 'casa', 'design', 'negozio', 'negozi', 'oggetti', 'ceramiche', 'tappeti', 'lampade', 'candele', 'lino', 'regalo', 'galleria']
+      'Per la casa': ['shopping', 'arredamento', 'casa', 'design', 'negozio', 'negozi', 'oggetti', 'ceramiche', 'tappeti', 'lampade', 'candele', 'lino', 'regalo', 'galleria'],
+      Esperienze: ['esperienza', 'esperienze', 'museo', 'arte', 'gita', 'safari', 'barca', 'passeggiata', 'visita']
     };
 
     const wantsWishlist =
@@ -1903,6 +1970,14 @@
     const wantsLuxury = norm.includes('lusso') || norm.includes('luxury') || norm.includes('esclusiv');
 
     const matchedCities = new Set();
+    let matchedRegionLabel = '';
+    regionAliases.forEach((reg) => {
+      if (reg.match.some((phrase) => norm.includes(phrase))) {
+        reg.cities.forEach((c) => matchedCities.add(c));
+        matchedRegionLabel = reg.label;
+      }
+    });
+
     tokens.forEach((t) => {
       if (cityAliases[t]) cityAliases[t].forEach((c) => matchedCities.add(c));
     });
@@ -1914,53 +1989,123 @@
       }
     });
 
-    const scored = VENUES.filter((v) => v.category !== 'Esperienze').map((v) => {
+    const knownNonPlaceTokens = new Set([
+      ...stopWords,
+      ...Object.keys(cityAliases),
+      ...Object.values(categorySynonyms).flat(),
+      'lista', 'desideri', 'provare', 'wishlist', 'approvati', 'approvato', 'provati', 'cuore', 'preferiti', 'lusso',
+      'nord', 'sud', 'italia', 'europa', 'lombardia', 'alpi', 'montagna', 'neve', 'mare', 'isola', 'isole'
+    ]);
+
+    const poolBase = matchedCategories.has('Esperienze')
+      ? VENUES
+      : VENUES.filter((v) => v.category !== 'Esperienze');
+
+    const scoreVenue = (v) => {
       let score = 0;
       const vCity = normalizeConciergeText(v.city);
       const vNeigh = normalizeConciergeText(v.neighborhood);
       const vName = normalizeConciergeText(v.name);
       const vText = normalizeConciergeText(`${v.story} ${v.highlight} ${v.address}`);
 
-      if (matchedCities.has(v.city)) score += 45;
-      if (matchedCategories.has(v.category)) score += 24;
-
-      if (wantsWishlist) {
-        score += v.status === 'wishlist' ? 36 : -18;
-      }
+      if (wantsWishlist) score += v.status === 'wishlist' ? 30 : -18;
       if (wantsApproved && v.status === 'approved') score += 16;
       if (wantsHeart && v.isHeart) score += 22;
       if (wantsLuxury && (v.budget === '€€€€' || v.budget === '€€€')) score += 10;
 
       tokens.forEach((t) => {
-        if (vCity.includes(t)) score += 28;
-        if (vNeigh.includes(t)) score += 24;
-        if (vName.includes(t)) score += 20;
+        if (vCity.includes(t)) score += 20;
+        if (vNeigh.includes(t)) score += 20;
+        if (vName.includes(t)) score += 18;
         if (vText.includes(t)) score += 9;
       });
 
       if (v.isHeart) score += 2;
       if (v.status === 'approved') score += 1;
+      return score;
+    };
 
-      return { venue: v, score };
-    });
+    // 1. Filtro rigoroso per città/regione e categoria se specificate
+    let candidatePool = poolBase;
+    if (matchedCities.size > 0) {
+      candidatePool = candidatePool.filter((v) => matchedCities.has(v.city));
+    }
+    if (matchedCategories.size > 0) {
+      const byCat = candidatePool.filter((v) => matchedCategories.has(v.category));
+      if (byCat.length > 0) {
+        candidatePool = byCat;
+      } else if (matchedCities.size > 0) {
+        // Es. chiesta categoria specifica in una città che non la ha: spiega chiaramente invece di mescolare
+        const cityOnly = poolBase.filter((v) => matchedCities.has(v.city));
+        const cityTop = cityOnly.sort((a, b) => scoreVenue(b) - scoreVenue(a)).slice(0, 3);
+        const cityNames = Array.from(matchedCities).join(', ');
+        const catNames = Array.from(matchedCategories).join(', ');
+        return {
+          results: cityTop,
+          reply: buildConciergeEditorialNote(
+            cityTop,
+            `A ${cityNames} al momento non ho indirizzi in ${catNames}, ma restando in zona ti consiglio questi dal mio taccuino.`
+          )
+        };
+      }
+    }
 
-    scored.sort((a, b) => b.score - a.score);
-    let top = scored.filter((item) => item.score > 4).slice(0, 4).map((item) => item.venue);
+    // 2. Se nessuna città nota è stata riconosciuta, prova a geocodificare un eventuale luogo esterno (es. "Como", "Bergamo")
+    if (matchedCities.size === 0) {
+      const candidatePlace = extractCandidatePlace(rawQuery, knownNonPlaceTokens);
+      if (candidatePlace) {
+        const geo = await geocodePlaceForConcierge(candidatePlace);
+        if (geo && Number.isFinite(geo.lat) && Number.isFinite(geo.lng)) {
+          const geoPool = matchedCategories.size > 0
+            ? poolBase.filter((v) => matchedCategories.has(v.category))
+            : poolBase;
+          const withDist = geoPool
+            .map((v) => ({ venue: v, km: haversineKm(geo.lat, geo.lng, v.lat, v.lng) }))
+            .sort((a, b) => a.km - b.km);
+          const nearby = withDist.filter((item) => item.km <= 180).slice(0, 4);
+          const chosen = (nearby.length > 0 ? nearby : withDist.slice(0, 3));
+          const closest = chosen[0];
+          const approxKm = Math.max(1, Math.round(closest.km));
+          const catNote = matchedCategories.size > 0 ? ` (${Array.from(matchedCategories).join(', ')})` : '';
+          const reply = buildConciergeEditorialNote(
+            chosen.map((c) => c.venue),
+            `Direttamente a ${geo.label} non ho ancora indirizzi nel taccuino, ma il posto più vicino${catNote} è a circa ${approxKm} km, a ${closest.venue.city}.`
+          );
+          return { results: chosen.map((c) => c.venue), reply };
+        }
+      }
+    }
 
-    let reply = 'Per quello che hai in mente ho selezionato questi indirizzi dal mio taccuino:';
+    const scored = candidatePool
+      .map((v) => ({ venue: v, score: scoreVenue(v) }))
+      .sort((a, b) => b.score - a.score);
+
+    const hasStrictFilter = matchedCities.size > 0 || matchedCategories.size > 0 || wantsWishlist || wantsHeart || wantsApproved;
+    let top = (hasStrictFilter ? scored : scored.filter((item) => item.score > 4))
+      .slice(0, 4)
+      .map((item) => item.venue);
+
+    let reply = '';
     if (top.length === 0) {
       top = VENUES.filter((v) => v.isHeart).slice(0, 3);
-      reply =
-        'Non ho trovato una parola esatta nel mio taccuino, ma se dovessi portarti da qualche parte oggi inizierei da questi tre indirizzi intoccabili:';
+      reply = buildConciergeEditorialNote(
+        top,
+        'Non ho trovato una corrispondenza esatta nel mio taccuino, ma se dovessi portarti da qualche parte oggi inizierei da questi indirizzi intoccabili.'
+      );
     } else if (wantsWishlist) {
-      reply = 'Ecco gli indirizzi dalla mia lista desideri che corrispondono a quello che cerchi:';
+      reply = buildConciergeEditorialNote(top, 'Ecco gli indirizzi dalla mia lista desideri più in linea con quello che cerchi.');
+    } else if (matchedRegionLabel) {
+      reply = buildConciergeEditorialNote(top, `In ${matchedRegionLabel} ho selezionato questi indirizzi dal mio taccuino.`);
     } else if (matchedCities.size === 1) {
       const onlyCity = Array.from(matchedCities)[0];
-      reply = `A ${onlyCity} andrei dritta qui — sono esattamente gli indirizzi che mando su WhatsApp alle amiche:`;
+      const catPart = matchedCategories.size > 0 ? ` per ${Array.from(matchedCategories).join(' e ')}` : '';
+      reply = buildConciergeEditorialNote(top, `A ${onlyCity}${catPart} andrei dritta qui.`);
     } else if (matchedCategories.has('Hotel') && !matchedCategories.has('Ristoranti')) {
-      reply = 'Per staccare davvero senza rumore, ecco le dimore che sceglierei subito:';
+      reply = buildConciergeEditorialNote(top, 'Per staccare davvero senza rumore, ecco le dimore che sceglierei subito.');
     } else if (matchedCategories.has('Ristoranti') && !matchedCategories.has('Hotel')) {
-      reply = 'Per una tavola con l’atmosfera giusta, ti ho isolato questi indirizzi:';
+      reply = buildConciergeEditorialNote(top, 'Per una tavola con l’atmosfera giusta, ti ho isolato questi indirizzi.');
+    } else {
+      reply = buildConciergeEditorialNote(top, 'Per quello che hai in mente ho selezionato questi indirizzi dal mio taccuino.');
     }
 
     return { results: top, reply };
@@ -1980,11 +2125,15 @@
     els.conciergeModal.classList.add('hidden');
   }
 
-  function renderConciergeResults(query) {
+  async function renderConciergeResults(query) {
     const trimmed = query.trim();
     if (!trimmed) return;
 
-    const { results, reply } = runConciergeSearch(trimmed);
+    els.conciergeReplyText.textContent = 'Sto consultando il taccuino…';
+    els.conciergeResultsGrid.innerHTML = '';
+    els.conciergeResponse.classList.remove('hidden');
+
+    const { results, reply } = await runConciergeSearch(trimmed);
     lastConciergeResults = results;
     lastConciergeQuery = trimmed;
 
