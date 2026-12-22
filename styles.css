@@ -157,16 +157,12 @@ textarea {
    ========================================================= */
 .invitation-overlay {
   position: fixed;
-  top: -20px;
-  left: 0;
-  right: 0;
-  bottom: -100px;
-  min-height: 115lvh;
+  inset: 0;
   z-index: 220;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 44px 24px 124px;
+  padding: calc(24px + env(safe-area-inset-top, 0px)) 24px calc(24px + env(safe-area-inset-bottom, 0px));
   background-color: #FAF7F2;
   background-image: repeating-linear-gradient(90deg,
       #FAF7F2 0px,
@@ -174,6 +170,13 @@ textarea {
       #D6E5DB 46px,
       #D6E5DB 92px);
   transition: opacity 0.65s var(--ease-velvet);
+}
+
+html:has(#invitation-overlay:not(.hidden):not(.is-fading)),
+body:has(#invitation-overlay:not(.hidden):not(.is-fading)) {
+  overflow: hidden;
+  height: 100%;
+  background-color: #FAF7F2;
 }
 
 body:has(#invitation-overlay:not(.hidden):not(.is-fading)) > *:not(#invitation-overlay):not(script) {
