@@ -157,29 +157,37 @@ textarea {
    ========================================================= */
 .invitation-overlay {
   position: fixed;
-  inset: 0;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: -48px;
   z-index: 220;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: calc(24px + env(safe-area-inset-top, 0px)) 24px calc(24px + env(safe-area-inset-bottom, 0px));
+  padding: calc(24px + env(safe-area-inset-top, 0px)) 24px calc(72px + env(safe-area-inset-bottom, 0px));
   background-color: #FAF7F2;
   background-image: repeating-linear-gradient(90deg,
       #FAF7F2 0px,
       #FAF7F2 46px,
       #D6E5DB 46px,
       #D6E5DB 92px);
-  transition: opacity 0.65s var(--ease-velvet);
+  will-change: opacity;
+  transition: opacity 0.68s var(--ease-velvet);
 }
 
 html:has(#invitation-overlay:not(.hidden):not(.is-fading)),
 body:has(#invitation-overlay:not(.hidden):not(.is-fading)) {
   overflow: hidden;
-  height: 100%;
   background-color: #FAF7F2;
+  background-image: repeating-linear-gradient(90deg,
+      #FAF7F2 0px,
+      #FAF7F2 46px,
+      #D6E5DB 46px,
+      #D6E5DB 92px);
 }
 
-body:has(#invitation-overlay:not(.hidden):not(.is-fading)) > *:not(#invitation-overlay):not(script) {
+body:has(#invitation-overlay:not(.hidden):not(.is-opening)) > *:not(#invitation-overlay):not(script) {
   visibility: hidden !important;
 }
 
@@ -460,35 +468,45 @@ body:has(#invitation-overlay:not(.hidden):not(.is-fading)) .floating-dock {
 }
 
 /* Sequenza di apertura cinematografica: la Hero emerge dalla busta */
+.inv-wax-seal,
+.inv-flap,
+.inv-envelope {
+  will-change: transform, opacity;
+}
+
 .invitation-overlay.is-opening .inv-wax-seal {
-  transform: translate(-50%, -50%) scale(1.14) rotate(-16deg);
+  transform: translate(-50%, -50%) scale(1.12) rotate(-12deg);
   opacity: 0;
+  transition: transform 0.36s var(--ease-velvet), opacity 0.3s ease;
 }
 
 .invitation-overlay.is-opening .inv-tap-hint,
 .invitation-overlay.is-opening .inv-bottom-copy {
   opacity: 0;
+  transition: opacity 0.25s ease;
 }
 
 .invitation-overlay.is-opening .inv-flap {
   transform: rotateX(176deg);
   z-index: 1;
+  transition: transform 0.68s var(--ease-velvet);
 }
 
 .invitation-overlay.is-opening .inv-envelope {
-  transform: translateY(130px) scale(0.92);
+  transform: translateY(96px) scale(0.95);
   opacity: 0;
-  transition: transform 0.8s var(--ease-velvet) 0.16s, opacity 0.55s ease 0.24s;
+  transition: transform 0.72s var(--ease-velvet) 0.14s, opacity 0.52s ease 0.2s;
 }
 
 #view-esplora.is-emerging {
-  animation: heroEmergeFromEnvelope 0.85s var(--ease-velvet);
+  will-change: transform, opacity;
+  animation: heroEmergeFromEnvelope 0.85s var(--ease-velvet) both;
 }
 
 @keyframes heroEmergeFromEnvelope {
   from {
-    opacity: 0.72;
-    transform: scale(0.95) translateY(24px);
+    opacity: 0;
+    transform: scale(0.97) translateY(14px);
   }
 
   to {
