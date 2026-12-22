@@ -1969,7 +1969,10 @@
   function openConciergeModal() {
     els.conciergeBackdrop.classList.remove('hidden');
     els.conciergeModal.classList.remove('hidden');
-    setTimeout(() => els.conciergeInput && els.conciergeInput.focus(), 60);
+    els.conciergeModal.scrollTop = 0;
+    if (window.innerWidth > 860 && els.conciergeInput) {
+      setTimeout(() => els.conciergeInput.focus(), 60);
+    }
   }
 
   function closeConciergeModal() {

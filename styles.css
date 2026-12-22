@@ -4422,18 +4422,29 @@ body.has-drawer-open .map-legend {
     flex-direction: column-reverse;
     align-items: center;
     text-align: center;
-    gap: 8px;
-    margin-bottom: 16px;
+    gap: 10px;
+    margin-bottom: 20px;
   }
 
   .concierge-corgi-wrap {
     flex: none;
-    width: 225px;
+    width: 215px;
     margin-right: 0;
   }
 
   .concierge-kicker {
     justify-content: center;
+    margin-bottom: 6px;
+  }
+
+  .concierge-title {
+    font-size: 30px;
+    margin-bottom: 8px;
+  }
+
+  .concierge-subtitle {
+    font-size: 13.5px;
+    line-height: 1.45;
   }
 }
 
@@ -4441,6 +4452,12 @@ body.has-drawer-open .map-legend {
   display: inline-flex;
   align-items: center;
   gap: 7px;
+  line-height: 1;
+}
+
+.concierge-kicker .concierge-star-icon {
+  display: block;
+  transform: translateY(-1px);
 }
 
 .concierge-title {
@@ -5326,7 +5343,21 @@ body.has-drawer-open .map-legend {
   }
 
   .concierge-modal {
-    padding: 26px 18px;
+    top: 50%;
+    left: 14px;
+    right: 14px;
+    width: auto;
+    transform: translateY(-50%);
+    max-height: calc(100dvh - 28px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+    padding: 24px 20px 24px;
+    z-index: 620;
+  }
+
+  .concierge-modal .modal-close {
+    top: 12px;
+    right: 12px;
+    width: 32px;
+    height: 32px;
   }
 
   .concierge-form {
