@@ -1733,6 +1733,7 @@
     if (els.drawer) els.drawer.scrollTop = 0;
 
     els.drawerBackdrop.classList.remove('hidden');
+    els.drawer.classList.add('open');
     els.drawer.setAttribute('aria-hidden', 'false');
     document.body.classList.add('has-drawer-open');
     document.body.style.overflow = 'hidden';
@@ -1740,7 +1741,6 @@
     requestAnimationFrame(() => {
       if (els.drawerContent) els.drawerContent.scrollTop = 0;
       if (els.drawer) els.drawer.scrollTop = 0;
-      els.drawer.classList.add('open');
     });
 
     if (state.currentView === 'mappa' && map) {

@@ -182,9 +182,13 @@ html.is-standalone .invitation-overlay {
   height: calc(var(--app-screen-h, 100lvh) + 120px);
 }
 
+html:has(#invitation-overlay:not(.hidden)),
+body:has(#invitation-overlay:not(.hidden)) {
+  overflow: hidden !important;
+}
+
 html:has(#invitation-overlay:not(.hidden):not(.is-fading)),
 body:has(#invitation-overlay:not(.hidden):not(.is-fading)) {
-  overflow: hidden !important;
   min-height: 100lvh !important;
   background-color: #FAF7F2 !important;
   background-image: repeating-linear-gradient(90deg,
@@ -197,12 +201,9 @@ body:has(#invitation-overlay:not(.hidden):not(.is-fading)) {
   background-attachment: scroll !important;
 }
 
-body:has(#invitation-overlay:not(.hidden):not(.is-opening)) > *:not(#invitation-overlay):not(script) {
-  visibility: hidden !important;
-}
-
 body:has(#invitation-overlay:not(.hidden):not(.is-fading)) .floating-dock {
   opacity: 0;
+  visibility: hidden;
   pointer-events: none;
 }
 
@@ -216,7 +217,7 @@ body:has(#invitation-overlay:not(.hidden):not(.is-fading)) .floating-dock {
 
 .invitation-overlay::after {
   content: '';
-  position: fixed;
+  position: absolute;
   inset: 0;
   background: radial-gradient(circle at 50% 48%, rgba(252, 251, 249, 0.42) 0%, rgba(250, 218, 221, 0.16) 40%, rgba(22, 34, 28, 0.08) 100%);
   pointer-events: none;
@@ -508,7 +509,7 @@ body:has(#invitation-overlay:not(.hidden):not(.is-fading)) .floating-dock {
   transition: transform 0.72s var(--ease-velvet) 0.14s, opacity 0.52s ease 0.2s;
 }
 
-#view-esplora.is-emerging {
+#view-esplora.is-emerging .hero-edition {
   will-change: transform, opacity;
   animation: heroEmergeFromEnvelope 0.85s var(--ease-velvet) both;
 }
