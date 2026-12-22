@@ -2410,7 +2410,9 @@ html.is-standalone .site-header.is-over-hero.is-header-hidden {
 .hearts-special-text {
   font-family: var(--font-serif);
   font-size: 22px;
-  line-height: 1.2;
+  line-height: 1;
+  display: inline-block;
+  transform: translateY(0.06em);
   color: #FCFBF9;
 }
 
@@ -2700,6 +2702,9 @@ html.is-standalone .site-header.is-over-hero.is-header-hidden {
 .concierge-banner-text {
   font-family: var(--font-serif);
   font-size: 20px;
+  line-height: 1;
+  display: inline-block;
+  transform: translateY(0.06em);
   color: var(--bordeaux);
 }
 
@@ -4724,13 +4729,14 @@ body.has-drawer-open .map-legend {
   .concierge-map-banner .hearts-special-inner,
   .hearts-special-banner .hearts-special-inner {
     flex-wrap: nowrap;
+    align-items: center;
     gap: 10px;
   }
 
   .concierge-banner-text,
   .hearts-special-text {
-    font-size: 16.5px;
-    line-height: 1.15;
+    font-size: 17px;
+    line-height: 1;
   }
 
   .concierge-banner-reset,
