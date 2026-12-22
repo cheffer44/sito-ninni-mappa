@@ -1511,11 +1511,72 @@
           ${isSaved ? 'Salvato nei preferiti' : 'Salva nei preferiti'}
         </button>
       </div>
+
+      <div class="drawer-map-link-row">
+        <button type="button" class="drawer-map-link" id="drawer-map-btn">
+          Vedi sulla mappa &rarr;
+        </button>
+        <span class="drawer-link-sep" aria-hidden="true">·</span>
+        <button type="button" class="drawer-map-link" id="drawer-share-btn">
+          <span>Condividi</span>
+          <svg viewBox="0 0 24 24" width="9" height="9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="18" cy="5" r="2.5"></circle>
+            <circle cx="6" cy="12" r="2.5"></circle>
+            <circle cx="18" cy="19" r="2.5"></circle>
+            <line x1="8.3" y1="13.3" x2="15.7" y2="17.7"></line>
+            <line x1="15.7" y1="6.3" x2="8.3" y2="10.7"></line>
+          </svg>
+        </button>
+      </div>
     `;
 
     const favBtn = document.getElementById('drawer-fav-btn');
     if (favBtn) {
       favBtn.addEventListener('click', () => toggleSaved(v.id));
+    }
+
+    const mapBtn = document.getElementById('drawer-map-btn');
+    if (mapBtn) {
+      mapBtn.addEventListener('click', () => {
+        closeDrawer();
+        if (state.currentView !== 'mappa') {
+          switchView('mappa', { refocusMap: false });
+        }
+        if (window.innerWidth <= 860 && els.splitLayout) {
+          els.splitLayout.setAttribute('data-mobile-view', 'map');
+          els.mobileSwitchBtns.forEach((b) => {
+            const active = b.dataset.view === 'map';
+            b.classList.toggle('active', active);
+            b.setAttribute('aria-selected', String(active));
+          });
+        }
+        if (!markersById.has(v.id)) {
+          resetAllFilters();
+        }
+        highlightVenueCard(v.id, window.innerWidth > 860);
+        if (map) {
+          requestAnimationFrame(() => {
+            map.invalidateSize({ animate: false });
+            map.setView([v.lat, v.lng], Math.max(map.getZoom(), 13), { animate: false });
+            const entry = markersById.get(v.id);
+            if (entry) entry.marker.openPopup();
+          });
+        }
+      });
+    }
+
+    const shareBtn = document.getElementById('drawer-share-btn');
+    if (shareBtn) {
+      shareBtn.addEventListener('click', () => {
+        const shareUrl = `${window.location.origin}${window.location.pathname}#place=${encodeURIComponent(v.id)}`;
+        const shareText = `${v.name} (${v.city}) — dal taccuino di Ludovica`;
+        if (navigator.share) {
+          navigator.share({ title: v.name, text: shareText, url: shareUrl }).catch(() => {});
+        } else {
+          const waUrl = `https://wa.me/?text=${encodeURIComponent(`${shareText}\n${shareUrl}`)}`;
+          window.open(waUrl, '_blank', 'noopener,noreferrer');
+        }
+      });
     }
 
     els.drawerContent.querySelectorAll('[data-gallery-idx]').forEach((item) => {
@@ -1557,6 +1618,7 @@
       <div class="lightbox-caption">
         <div class="lightbox-title"></div>
         <div class="lightbox-counter"></div>
+        <div class="lightbox-dots"></div>
       </div>
     `;
     document.body.appendChild(el);
@@ -1571,7 +1633,9 @@
       stepPhotoLightbox(1);
     });
     el.addEventListener('click', (e) => {
-      if (e.target === el) closePhotoLightbox();
+      if (e.target === el || e.target.classList.contains('lightbox-stage')) {
+        closePhotoLightbox();
+      }
     });
 
     let touchStartX = 0;
@@ -1600,14 +1664,42 @@
     const total = lightboxState.images.length;
     const src = lightboxState.images[lightboxState.index] || FALLBACK_IMAGE;
     const img = el.querySelector('.lightbox-img');
+    img.classList.add('is-switching');
     img.src = src;
     img.alt = lightboxState.title;
-    img.onerror = () => { img.onerror = null; img.src = FALLBACK_IMAGE; };
+    img.onload = () => img.classList.remove('is-switching');
+    img.onerror = () => {
+      img.onerror = null;
+      img.src = FALLBACK_IMAGE;
+      img.classList.remove('is-switching');
+    };
+    requestAnimationFrame(() => img.classList.remove('is-switching'));
 
     el.querySelector('.lightbox-title').textContent = lightboxState.title;
     el.querySelector('.lightbox-counter').textContent = total > 1 ? `${lightboxState.index + 1} / ${total}` : '';
     el.querySelector('.lightbox-prev').style.display = total > 1 ? '' : 'none';
     el.querySelector('.lightbox-next').style.display = total > 1 ? '' : 'none';
+
+    const dotsWrap = el.querySelector('.lightbox-dots');
+    if (dotsWrap) {
+      if (total > 1) {
+        dotsWrap.innerHTML = lightboxState.images
+          .map(
+            (_, idx) =>
+              `<button type="button" class="lightbox-dot${idx === lightboxState.index ? ' is-active' : ''}" data-lb-idx="${idx}" aria-label="Vai alla foto ${idx + 1}"></button>`
+          )
+          .join('');
+        dotsWrap.querySelectorAll('[data-lb-idx]').forEach((btn) => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            lightboxState.index = Number(btn.dataset.lbIdx);
+            renderPhotoLightbox();
+          });
+        });
+      } else {
+        dotsWrap.innerHTML = '';
+      }
+    }
   }
 
   function stepPhotoLightbox(delta) {
@@ -1659,6 +1751,13 @@
         entry.marker.openPopup();
       }
     }
+
+    const placeHash = `#place=${encodeURIComponent(venue.id)}`;
+    if (window.location.hash !== placeHash) {
+      try {
+        history.replaceState(null, '', placeHash);
+      } catch (_) {}
+    }
   }
 
   function closeDrawer() {
@@ -1667,6 +1766,11 @@
     els.drawerBackdrop.classList.add('hidden');
     document.body.classList.remove('has-drawer-open');
     document.body.style.overflow = '';
+    if (window.location.hash.startsWith('#place=')) {
+      try {
+        history.replaceState(null, '', `#${state.currentView || 'esplora'}`);
+      } catch (_) {}
+    }
   }
 
   function openPwaModal() {
@@ -2779,4 +2883,18 @@
   initTravelDiaries();
   initCategoryCarousel();
   initScrollReveal();
+
+  function openPlaceFromHash() {
+    if (!window.location.hash.startsWith('#place=')) return;
+    const placeId = decodeURIComponent(window.location.hash.slice('#place='.length));
+    const venue = VENUES.find((v) => v.id === placeId);
+    if (!venue) return;
+    if (els.invitationOverlay) {
+      els.invitationOverlay.classList.add('hidden');
+    }
+    openDrawer(venue.id);
+  }
+
+  openPlaceFromHash();
+  window.addEventListener('hashchange', openPlaceFromHash);
 })();
