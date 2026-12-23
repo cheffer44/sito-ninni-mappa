@@ -3309,7 +3309,7 @@ html.is-standalone .site-header.is-over-hero.is-header-hidden {
 }
 
 .card-excerpt {
-  margin: 0 0 14px;
+  margin: 0;
   font-size: 13.5px;
   color: var(--ink-muted);
   display: -webkit-box;
@@ -5290,7 +5290,7 @@ body.has-drawer-open .map-legend {
 
   .saved-grid .card-body {
     padding: 10px 11px 12px;
-    gap: 4px;
+    gap: 3px;
   }
 
   .saved-grid .card-meta-row {
@@ -5310,11 +5310,13 @@ body.has-drawer-open .map-legend {
   }
 
   .saved-grid .card-title {
+    margin-bottom: 3px;
     font-size: 18px;
     line-height: 1.16;
   }
 
   .saved-grid .card-excerpt {
+    margin-bottom: 0;
     font-size: 11.5px;
     line-height: 1.38;
     -webkit-line-clamp: 2;
