@@ -2994,8 +2994,11 @@
       if (window.innerWidth > 860 || !els.drawer.classList.contains('open')) return;
       if (e.touches.length !== 1) return;
       startedOnHandle = Boolean(handleBar && handleBar.contains(e.target));
+      const drawerRect = els.drawer.getBoundingClientRect();
+      const touchOffsetY = e.touches[0].clientY - drawerRect.top;
+      const startedNearTop = startedOnHandle || touchOffsetY <= 72;
       const atScrollTop = !els.drawerContent || els.drawerContent.scrollTop <= 0;
-      if (!startedOnHandle && !atScrollTop) return;
+      if (!startedNearTop || (!startedOnHandle && !atScrollTop)) return;
       startY = e.touches[0].clientY;
       startX = e.touches[0].clientX;
       startTime = Date.now();
