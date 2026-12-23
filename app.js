@@ -1088,7 +1088,8 @@
     syncMarkerIcons();
   }
 
-  function renderVenueCardHTML(v) {
+  function renderVenueCardHTML(v, options = {}) {
+    const { showHighlight = false } = options;
     const isSaved = state.savedIds.has(v.id);
     const isActive = state.activeVenueId === v.id;
     const imgs = (v.images && v.images.length) ? v.images : [FALLBACK_IMAGE];
@@ -1148,7 +1149,7 @@
             <span class="card-location">${escapeHtml(v.category)} · ${escapeHtml(v.city)}</span>
           </div>
           <h3 class="card-title">${escapeHtml(v.name)}</h3>
-          <p class="card-excerpt">${escapeHtml(v.story)}</p>
+          <p class="card-excerpt">${escapeHtml(showHighlight && v.highlight ? v.highlight : v.story)}</p>
         </div>
       </article>
     `;
@@ -1313,7 +1314,7 @@
     }
 
     els.savedEmpty.classList.add('hidden');
-    els.savedGrid.innerHTML = savedVenues.map(renderVenueCardHTML).join('');
+    els.savedGrid.innerHTML = savedVenues.map((v) => renderVenueCardHTML(v, { showHighlight: true })).join('');
   }
 
   // =========================================================
