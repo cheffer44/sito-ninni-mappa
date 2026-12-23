@@ -5405,6 +5405,11 @@ body.has-drawer-open .map-legend {
     text-overflow: ellipsis;
   }
 
+  .search-wrap:has(.search-near-me-inline.is-active) .search-input,
+  .search-wrap:has(#search-radius-label:not(.hidden)) .search-input {
+    padding-right: 114px;
+  }
+
   .search-trailing-controls {
     right: 6px;
     gap: 4px;
@@ -5418,6 +5423,7 @@ body.has-drawer-open .map-legend {
     width: 26px;
     height: 26px;
     padding: 0;
+    line-height: 0;
     border: 1px solid transparent;
     border-radius: 50%;
     background: transparent;
@@ -5425,6 +5431,11 @@ body.has-drawer-open .map-legend {
     opacity: 0.78;
     cursor: pointer;
     transition: background-color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+  }
+
+  .search-near-me-inline svg {
+    display: block;
+    flex-shrink: 0;
   }
 
   .search-near-me-inline.is-active {
@@ -5756,7 +5767,9 @@ body.has-drawer-open .map-legend {
   .drawer-handle-bar {
     display: flex;
     justify-content: center;
-    padding: 10px 0 8px;
+    padding: 12px 0 10px;
+    touch-action: none;
+    cursor: grab;
   }
 
   .drawer-close {

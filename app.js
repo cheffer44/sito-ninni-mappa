@@ -1055,6 +1055,12 @@
     [els.nearMeBtn, els.nearMeInlineBtn].forEach((btn) => {
       if (btn) btn.classList.toggle('is-active', isNearMe);
     });
+    if (els.mapSearchInput) {
+      const hasRadius = isNearMe || Boolean(state.filters.radiusOrigin && state.filters.radiusOrigin.km > 0);
+      els.mapSearchInput.placeholder = hasRadius
+        ? 'Cerca hotel, ristorante…'
+        : 'Cerca hotel, ristorante, città o meta…';
+    }
     const allSelected = state.filters.categories.size === ALL_CATEGORIES.length;
     els.categoryPills.forEach((pill) => {
       const cat = pill.dataset.category;
@@ -1733,6 +1739,8 @@
     if (els.drawer) els.drawer.scrollTop = 0;
 
     els.drawerBackdrop.classList.remove('hidden');
+    els.drawer.style.transition = '';
+    els.drawer.style.transform = '';
     els.drawer.classList.add('open');
     els.drawer.setAttribute('aria-hidden', 'false');
     document.body.classList.add('has-drawer-open');
@@ -1761,6 +1769,8 @@
   }
 
   function closeDrawer() {
+    els.drawer.style.transition = '';
+    els.drawer.style.transform = '';
     els.drawer.classList.remove('open');
     els.drawer.setAttribute('aria-hidden', 'true');
     els.drawerBackdrop.classList.add('hidden');
@@ -2963,6 +2973,77 @@
   els.drawerCloseBtn.addEventListener('click', closeDrawer);
   if (els.drawerBackBtn) els.drawerBackBtn.addEventListener('click', closeDrawer);
   els.drawerBackdrop.addEventListener('click', closeDrawer);
+
+  // Mobile swipe-down to close detail drawer (from handle bar or top of scroll)
+  (function initDrawerSwipeDown() {
+    if (!els.drawer) return;
+    const handleBar = els.drawer.querySelector('.drawer-handle-bar');
+    let startY = 0;
+    let startX = 0;
+    let startTime = 0;
+    let currentDeltaY = 0;
+    let isDragging = false;
+    let startedOnHandle = false;
+
+    const resetSwipeStyles = () => {
+      els.drawer.style.transition = '';
+      els.drawer.style.transform = '';
+    };
+
+    els.drawer.addEventListener('touchstart', (e) => {
+      if (window.innerWidth > 860 || !els.drawer.classList.contains('open')) return;
+      if (e.touches.length !== 1) return;
+      startedOnHandle = Boolean(handleBar && handleBar.contains(e.target));
+      const atScrollTop = !els.drawerContent || els.drawerContent.scrollTop <= 0;
+      if (!startedOnHandle && !atScrollTop) return;
+      startY = e.touches[0].clientY;
+      startX = e.touches[0].clientX;
+      startTime = Date.now();
+      currentDeltaY = 0;
+      isDragging = false;
+    }, { passive: true });
+
+    els.drawer.addEventListener('touchmove', (e) => {
+      if (window.innerWidth > 860 || !els.drawer.classList.contains('open')) return;
+      if (e.touches.length !== 1 || !startTime) return;
+      const dy = e.touches[0].clientY - startY;
+      const dx = Math.abs(e.touches[0].clientX - startX);
+      if (!isDragging) {
+        if (dy > 8 && dy > dx * 1.15 && (startedOnHandle || !els.drawerContent || els.drawerContent.scrollTop <= 0)) {
+          isDragging = true;
+          els.drawer.style.transition = 'none';
+        } else if (dy < -8 || dx > 16) {
+          startTime = 0;
+          return;
+        }
+      }
+      if (isDragging) {
+        currentDeltaY = Math.max(0, dy);
+        els.drawer.style.transform = `translateY(${currentDeltaY}px)`;
+        if (e.cancelable) e.preventDefault();
+      }
+    }, { passive: false });
+
+    const finishSwipe = () => {
+      if (!isDragging) {
+        startTime = 0;
+        return;
+      }
+      const elapsed = Math.max(1, Date.now() - startTime);
+      const velocity = currentDeltaY / elapsed;
+      const shouldClose = currentDeltaY > 95 || (velocity > 0.45 && currentDeltaY > 36);
+      isDragging = false;
+      startTime = 0;
+      currentDeltaY = 0;
+      resetSwipeStyles();
+      if (shouldClose) {
+        closeDrawer();
+      }
+    };
+
+    els.drawer.addEventListener('touchend', finishSwipe, { passive: true });
+    els.drawer.addEventListener('touchcancel', finishSwipe, { passive: true });
+  })();
 
   [els.footerPwaBtn, els.savedPwaBtn].forEach((btn) => {
     if (btn) btn.addEventListener('click', openPwaModal);
