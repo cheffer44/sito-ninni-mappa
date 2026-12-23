@@ -1474,6 +1474,10 @@ html.is-standalone .site-header.is-over-hero.is-header-hidden {
   cursor: pointer;
 }
 
+#saved-show-map-btn {
+  color: var(--ink);
+}
+
 /* =========================================================
    II · I MIEI DIARI DI VIAGGIO (SCORREVOLE + HOVER-REVEAL)
    ========================================================= */
