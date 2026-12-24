@@ -2410,14 +2410,14 @@
     const cardsHtml = results
       .map(
         (v) => `
-        <button type="button" class="concierge-result-card" data-concierge-open="${escapeHtml(v.id)}">
+        <div class="concierge-result-card">
           <img src="${escapeHtml(v.images[0])}" alt="${escapeHtml(v.name)}" onerror="this.onerror=null;this.src='${FALLBACK_IMAGE}';" />
           <div class="concierge-result-meta">
             <div class="concierge-result-city">${escapeHtml(getDisplayLocality(v))}</div>
             <div class="concierge-result-name">${escapeHtml(v.name)}</div>
             <div class="concierge-result-cat">${escapeHtml(v.category)}</div>
           </div>
-        </button>
+        </div>
       `
       )
       .join('');
