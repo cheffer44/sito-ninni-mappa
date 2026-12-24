@@ -2,6 +2,7 @@
   'use strict';
 
   const STORAGE_KEY = 'ludovica_archive_saved_v1';
+  const NOTES_STORAGE_KEY = 'ludovica_place_notes_v1';
   const INVITATION_STORAGE_KEY = 'ludovica_invitation_seen';
   const WORLD_CENTER = [26, 12];
   const WORLD_ZOOM = 2;
@@ -299,6 +300,31 @@
   function persistSavedIds() {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify([...state.savedIds]));
+    } catch {
+      // Ignore storage errors
+    }
+  }
+
+  function loadPlaceNotes() {
+    try {
+      const raw = localStorage.getItem(NOTES_STORAGE_KEY);
+      if (!raw) return {};
+      const parsed = JSON.parse(raw);
+      return parsed && typeof parsed === 'object' ? parsed : {};
+    } catch {
+      return {};
+    }
+  }
+
+  function savePlaceNote(venueId, text) {
+    try {
+      const notes = loadPlaceNotes();
+      if (text && text.trim()) {
+        notes[venueId] = text;
+      } else {
+        delete notes[venueId];
+      }
+      localStorage.setItem(NOTES_STORAGE_KEY, JSON.stringify(notes));
     } catch {
       // Ignore storage errors
     }
@@ -1510,6 +1536,18 @@
           : ''
       }
 
+      <div class="drawer-note-box">
+        <p class="box-kicker">PER NON DIMENTICARE</p>
+        <textarea
+          id="drawer-note-input"
+          class="drawer-note-input"
+          rows="1"
+          maxlength="280"
+          placeholder="Aggiungi un appunto personale…"
+          aria-label="Appunti personali per questo luogo"
+        >${escapeHtml(loadPlaceNotes()[v.id] || '')}</textarea>
+      </div>
+
       <div class="drawer-actions">
         <a href="${mapsUrl}" target="_blank" rel="noopener noreferrer" class="btn-edition-primary">
           Apri su Google Maps
@@ -1540,6 +1578,19 @@
     const favBtn = document.getElementById('drawer-fav-btn');
     if (favBtn) {
       favBtn.addEventListener('click', () => toggleSaved(v.id));
+    }
+
+    const noteInput = document.getElementById('drawer-note-input');
+    if (noteInput) {
+      const autoResizeNote = () => {
+        noteInput.style.height = 'auto';
+        noteInput.style.height = `${noteInput.scrollHeight}px`;
+      };
+      requestAnimationFrame(autoResizeNote);
+      noteInput.addEventListener('input', () => {
+        autoResizeNote();
+        savePlaceNote(v.id, noteInput.value);
+      });
     }
 
     const mapBtn = document.getElementById('drawer-map-btn');
@@ -2233,10 +2284,29 @@
     return { results: top, reply };
   }
 
+  function syncConciergeViewport() {
+    if (!els.conciergeModal || els.conciergeModal.classList.contains('hidden')) return;
+    const vv = window.visualViewport;
+    if (!vv) {
+      document.body.classList.remove('concierge-keyboard-open');
+      document.documentElement.style.removeProperty('--vv-height');
+      document.documentElement.style.removeProperty('--vv-offset-top');
+      return;
+    }
+    document.documentElement.style.setProperty('--vv-height', `${Math.round(vv.height)}px`);
+    document.documentElement.style.setProperty('--vv-offset-top', `${Math.round(vv.offsetTop)}px`);
+    const isKeyboardOpen = window.innerHeight - vv.height > 120;
+    document.body.classList.toggle('concierge-keyboard-open', isKeyboardOpen);
+    if (isKeyboardOpen && els.conciergeChatThread) {
+      els.conciergeChatThread.scrollTop = els.conciergeChatThread.scrollHeight;
+    }
+  }
+
   function openConciergeModal() {
     els.conciergeBackdrop.classList.remove('hidden');
     els.conciergeModal.classList.remove('hidden');
     els.conciergeModal.scrollTop = 0;
+    syncConciergeViewport();
     if (window.innerWidth > 860 && els.conciergeInput) {
       setTimeout(() => els.conciergeInput.focus(), 60);
     }
@@ -2245,6 +2315,20 @@
   function closeConciergeModal() {
     els.conciergeBackdrop.classList.add('hidden');
     els.conciergeModal.classList.add('hidden');
+    document.body.classList.remove('concierge-keyboard-open');
+    document.documentElement.style.removeProperty('--vv-height');
+    document.documentElement.style.removeProperty('--vv-offset-top');
+  }
+
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', syncConciergeViewport);
+    window.visualViewport.addEventListener('scroll', syncConciergeViewport);
+  }
+  if (els.conciergeInput) {
+    els.conciergeInput.addEventListener('focus', () => {
+      setTimeout(syncConciergeViewport, 80);
+      setTimeout(syncConciergeViewport, 280);
+    });
   }
 
   async function renderConciergeResults(query) {
