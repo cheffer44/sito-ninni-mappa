@@ -502,6 +502,11 @@ body:has(#invitation-overlay:not(.hidden):not(.is-fading)) .floating-dock {
   transition: opacity 0.25s ease;
 }
 
+.invitation-overlay.is-opening .inv-crest {
+  opacity: 0;
+  transition: opacity 0.14s ease;
+}
+
 .invitation-overlay.is-opening .inv-flap {
   transform: rotateX(176deg);
   z-index: 1;
