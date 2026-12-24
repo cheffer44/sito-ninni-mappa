@@ -4479,6 +4479,12 @@ body.has-drawer-open .map-legend {
   flex-direction: column;
   flex: 1 1 auto;
   min-height: 0;
+  overflow: hidden;
+}
+
+.concierge-results-head,
+.concierge-actions {
+  flex-shrink: 0;
 }
 
 .concierge-form {
@@ -4500,6 +4506,7 @@ body.concierge-keyboard-open .concierge-chat-thread {
   justify-content: space-between;
   gap: 18px;
   margin-bottom: 18px;
+  flex-shrink: 0;
 }
 
 .concierge-hero-copy {
@@ -5563,7 +5570,7 @@ body.concierge-keyboard-open .concierge-chat-thread {
     right: 14px;
     width: auto;
     transform: translateY(-50%);
-    max-height: calc(var(--vv-height, 100dvh) - 24px - env(safe-area-inset-top, 0px));
+    max-height: calc(var(--vv-height, 100dvh) - 28px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
     padding: 20px 18px 18px;
     z-index: 620;
     display: flex;
@@ -5576,12 +5583,15 @@ body.concierge-keyboard-open .concierge-chat-thread {
     flex-direction: column;
     flex: 1 1 auto;
     min-height: 0;
+    overflow: hidden;
   }
 
   .concierge-chat-thread {
     flex: 1 1 auto;
     min-height: 0;
     max-height: none;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
   }
 
   .concierge-form {
@@ -5594,6 +5604,7 @@ body.concierge-keyboard-open .concierge-chat-thread {
   }
 
   body.concierge-keyboard-open .concierge-modal {
+    max-height: calc(var(--vv-height, 100dvh) - 16px - env(safe-area-inset-top, 0px));
     padding: 16px 16px 14px;
   }
 
