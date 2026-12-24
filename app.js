@@ -2344,13 +2344,15 @@
     userMsg.innerHTML = `<div class="chat-bubble">${escapeHtml(trimmed)}</div>`;
     els.conciergeChatThread.appendChild(userMsg);
 
-    const scrollConciergeToConversation = () => {
+    const scrollConciergeToConversation = (anchorEl) => {
       if (!els.conciergeScrollBody) return;
       const heroCopy = els.conciergeScrollBody.querySelector('.concierge-hero-copy');
       const minTarget = heroCopy ? heroCopy.offsetTop : 0;
-      const bottomTarget = Math.max(0, els.conciergeScrollBody.scrollHeight - els.conciergeScrollBody.clientHeight);
+      const isStickyHeader = window.innerWidth <= 860 && heroCopy;
+      const stickyOffset = isStickyHeader ? heroCopy.offsetHeight + 12 : 12;
+      const anchorTop = anchorEl ? Math.max(minTarget, anchorEl.offsetTop - stickyOffset) : minTarget;
       els.conciergeScrollBody.scrollTo({
-        top: Math.max(minTarget, bottomTarget),
+        top: anchorTop,
         behavior: 'smooth'
       });
     };
@@ -2359,7 +2361,7 @@
     botMsg.className = 'chat-msg is-bot';
     botMsg.innerHTML = `<div class="chat-bubble">Sto consultando il taccuino…</div>`;
     els.conciergeChatThread.appendChild(botMsg);
-    scrollConciergeToConversation();
+    scrollConciergeToConversation(userMsg);
 
     const { results, reply } = await runConciergeSearch(trimmed);
     lastConciergeResults = results;
@@ -2384,7 +2386,7 @@
       <div class="chat-bubble">${escapeHtml(reply)}</div>
       ${cardsHtml ? `<div class="concierge-results-grid">${cardsHtml}</div>` : ''}
     `;
-    scrollConciergeToConversation();
+    scrollConciergeToConversation(botMsg);
   }
 
   // =========================================================
