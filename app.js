@@ -1955,7 +1955,7 @@
       return `${lead} Ti direi ${first.name} a ${first.city}${detail}.`;
     }
     const second = venues[1];
-    return `${lead} Partirei da ${first.name} (${first.neighborhood || first.city})${detail}, oppure ${second.name}.`;
+    return `${lead} Partirei da ${first.name} (${first.city})${detail}, oppure ${second.name}.`;
   }
 
   function editDistance(a, b) {
@@ -2373,7 +2373,7 @@
         <button type="button" class="concierge-result-card" data-concierge-open="${escapeHtml(v.id)}">
           <img src="${escapeHtml(v.images[0])}" alt="${escapeHtml(v.name)}" onerror="this.onerror=null;this.src='${FALLBACK_IMAGE}';" />
           <div class="concierge-result-meta">
-            <div class="concierge-result-city">${escapeHtml(v.city)} · ${escapeHtml(v.neighborhood)}</div>
+            <div class="concierge-result-city">${escapeHtml(v.city)}</div>
             <div class="concierge-result-name">${escapeHtml(v.name)}</div>
             <div class="concierge-result-cat">${escapeHtml(v.category)}</div>
           </div>
