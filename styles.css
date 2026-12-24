@@ -5613,7 +5613,7 @@ body.concierge-keyboard-open .concierge-chat-thread {
   .concierge-modal:has(#concierge-response:not(.hidden)) .concierge-scroll-body {
     display: flex;
     flex-direction: column;
-    padding-top: 20px;
+    padding-top: 0;
   }
 
   .concierge-modal:has(#concierge-response:not(.hidden)) .concierge-hero-row {
@@ -5622,6 +5622,7 @@ body.concierge-keyboard-open .concierge-chat-thread {
 
   .concierge-modal:has(#concierge-response:not(.hidden)) .concierge-corgi-wrap {
     order: -1;
+    padding-top: 20px;
     margin: 0 auto 10px;
   }
 
