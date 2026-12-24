@@ -4474,15 +4474,26 @@ body.has-drawer-open .map-legend {
   box-shadow: 0 28px 70px rgba(22, 34, 28, 0.22);
 }
 
-.concierge-results {
-  display: flex;
-  flex-direction: column;
+.concierge-scroll-body {
   flex: 1 1 auto;
   min-height: 0;
-  overflow: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-right: 4px;
 }
 
-.concierge-results-head,
+.concierge-modal:has(#concierge-response:not(.hidden)) .concierge-subtitle {
+  display: none;
+}
+
+.concierge-response {
+  margin-top: 4px;
+  margin-bottom: 8px;
+  padding-top: 14px;
+  border-top: 1px solid var(--hairline);
+}
+
+.concierge-chat-topbar,
 .concierge-actions {
   flex-shrink: 0;
 }
@@ -4645,13 +4656,6 @@ body.concierge-keyboard-open .concierge-chat-thread {
   padding: 0 24px;
 }
 
-.concierge-response {
-  margin-top: 4px;
-  margin-bottom: 16px;
-  padding-top: 14px;
-  border-top: 1px solid var(--hairline);
-}
-
 .concierge-chat-topbar {
   display: flex;
   align-items: center;
@@ -4690,9 +4694,7 @@ body.concierge-keyboard-open .concierge-chat-thread {
   display: flex;
   flex-direction: column;
   gap: 14px;
-  max-height: min(44vh, 380px);
-  overflow-y: auto;
-  padding-right: 4px;
+  padding-right: 2px;
   margin-bottom: 14px;
 }
 
@@ -4741,10 +4743,22 @@ body.concierge-keyboard-open .concierge-chat-thread {
 }
 
 .concierge-results-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  display: flex;
+  flex-wrap: nowrap;
   gap: 10px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x proximity;
+  padding-bottom: 4px;
   margin-bottom: 14px;
+  scrollbar-width: thin;
+}
+
+.concierge-results-grid .concierge-result-card {
+  flex: 0 0 260px;
+  min-width: 240px;
+  scroll-snap-align: start;
 }
 
 .concierge-result-card {
@@ -5578,24 +5592,38 @@ body.concierge-keyboard-open .concierge-chat-thread {
     overflow: hidden;
   }
 
-  .concierge-results {
+  .concierge-modal:has(#concierge-response:not(.hidden)) .concierge-scroll-body {
     display: flex;
     flex-direction: column;
-    flex: 1 1 auto;
-    min-height: 0;
-    overflow: hidden;
   }
 
-  .concierge-chat-thread {
-    flex: 1 1 auto;
-    min-height: 0;
-    max-height: none;
-    overflow-y: auto;
-    -webkit-overflow-scrolling: touch;
+  .concierge-modal:has(#concierge-response:not(.hidden)) .concierge-hero-row {
+    display: contents;
+  }
+
+  .concierge-modal:has(#concierge-response:not(.hidden)) .concierge-corgi-wrap {
+    order: -1;
+    margin: 0 auto 10px;
+  }
+
+  .concierge-modal:has(#concierge-response:not(.hidden)) .concierge-hero-copy {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    background: rgba(252, 251, 249, 0.97);
+    padding: 4px 36px 10px;
+    border-bottom: 1px solid rgba(88, 24, 53, 0.08);
+  }
+
+  .concierge-modal:has(#concierge-response:not(.hidden)) .concierge-response {
+    border-top: none;
+    padding-top: 10px;
+    margin-top: 0;
   }
 
   .concierge-form {
     flex-shrink: 0;
+    margin-top: 10px;
   }
 
   body.concierge-keyboard-open .concierge-corgi-wrap,
@@ -5624,6 +5652,7 @@ body.concierge-keyboard-open .concierge-chat-thread {
     right: 12px;
     width: 32px;
     height: 32px;
+    z-index: 20;
   }
 
   .concierge-form {
@@ -5631,8 +5660,9 @@ body.concierge-keyboard-open .concierge-chat-thread {
     align-items: stretch;
   }
 
-  .concierge-results-grid {
-    grid-template-columns: 1fr;
+  .concierge-results-grid .concierge-result-card {
+    flex: 0 0 232px;
+    min-width: 220px;
   }
 
   .status-select-wrap {

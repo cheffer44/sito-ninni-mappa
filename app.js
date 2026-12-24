@@ -263,6 +263,7 @@
     conciergeForm: document.getElementById('concierge-form'),
     conciergeInput: document.getElementById('concierge-input'),
     conciergeResponse: document.getElementById('concierge-response'),
+    conciergeScrollBody: document.getElementById('concierge-scroll-body'),
     conciergeChatThread: document.getElementById('concierge-chat-thread'),
     conciergeClearBtn: document.getElementById('concierge-clear-btn'),
     conciergeShowMapBtn: document.getElementById('concierge-show-map-btn'),
@@ -1900,6 +1901,7 @@
     lastConciergeQuery = '';
     if (els.conciergeChatThread) els.conciergeChatThread.innerHTML = '';
     if (els.conciergeResponse) els.conciergeResponse.classList.add('hidden');
+    if (els.conciergeScrollBody) els.conciergeScrollBody.scrollTop = 0;
   }
 
   async function geocodePlaceForConcierge(placeQuery) {
@@ -2297,8 +2299,8 @@
     document.documentElement.style.setProperty('--vv-offset-top', `${Math.round(vv.offsetTop)}px`);
     const isKeyboardOpen = window.innerHeight - vv.height > 120;
     document.body.classList.toggle('concierge-keyboard-open', isKeyboardOpen);
-    if (isKeyboardOpen && els.conciergeChatThread) {
-      els.conciergeChatThread.scrollTop = els.conciergeChatThread.scrollHeight;
+    if (isKeyboardOpen && els.conciergeScrollBody) {
+      els.conciergeScrollBody.scrollTop = els.conciergeScrollBody.scrollHeight;
     }
   }
 
@@ -2342,11 +2344,22 @@
     userMsg.innerHTML = `<div class="chat-bubble">${escapeHtml(trimmed)}</div>`;
     els.conciergeChatThread.appendChild(userMsg);
 
+    const scrollConciergeToConversation = () => {
+      if (!els.conciergeScrollBody) return;
+      const heroCopy = els.conciergeScrollBody.querySelector('.concierge-hero-copy');
+      const minTarget = heroCopy ? heroCopy.offsetTop : 0;
+      const bottomTarget = Math.max(0, els.conciergeScrollBody.scrollHeight - els.conciergeScrollBody.clientHeight);
+      els.conciergeScrollBody.scrollTo({
+        top: Math.max(minTarget, bottomTarget),
+        behavior: 'smooth'
+      });
+    };
+
     const botMsg = document.createElement('div');
     botMsg.className = 'chat-msg is-bot';
     botMsg.innerHTML = `<div class="chat-bubble">Sto consultando il taccuino…</div>`;
     els.conciergeChatThread.appendChild(botMsg);
-    els.conciergeChatThread.scrollTop = els.conciergeChatThread.scrollHeight;
+    scrollConciergeToConversation();
 
     const { results, reply } = await runConciergeSearch(trimmed);
     lastConciergeResults = results;
@@ -2371,7 +2384,7 @@
       <div class="chat-bubble">${escapeHtml(reply)}</div>
       ${cardsHtml ? `<div class="concierge-results-grid">${cardsHtml}</div>` : ''}
     `;
-    els.conciergeChatThread.scrollTop = els.conciergeChatThread.scrollHeight;
+    scrollConciergeToConversation();
   }
 
   // =========================================================
