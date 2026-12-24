@@ -4764,7 +4764,7 @@ body.concierge-keyboard-open .concierge-chat-thread {
   overflow-y: hidden;
   -webkit-overflow-scrolling: touch;
   scroll-snap-type: x proximity;
-  padding-bottom: 4px;
+  padding: 2px 0 4px;
   margin-bottom: 14px;
   scrollbar-width: thin;
 }
@@ -4783,13 +4783,24 @@ body.concierge-keyboard-open .concierge-chat-thread {
   background: var(--bg-linen);
   border: 1px solid var(--hairline);
   text-align: left;
+  -webkit-tap-highlight-color: transparent;
   transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.25s var(--ease-velvet);
 }
 
-.concierge-result-card:hover {
+.concierge-result-card:focus {
+  outline: none;
+}
+
+.concierge-result-card:focus-visible {
   border-color: var(--bordeaux);
-  background: var(--peony-whisper);
-  transform: translateY(-1px);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .concierge-result-card:hover {
+    border-color: var(--bordeaux);
+    background: var(--peony-whisper);
+    transform: translateY(-1px);
+  }
 }
 
 .concierge-result-card img {
