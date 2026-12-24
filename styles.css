@@ -4456,6 +4456,17 @@ body.has-drawer-open .map-legend {
 /* =========================================================
    MODALE "IL MIO CONCIERGE" (LIQUID GLASS EDITORIALE)
    ========================================================= */
+html:has(#concierge-modal:not(.hidden)),
+body:has(#concierge-modal:not(.hidden)) {
+  overflow: hidden !important;
+  overscroll-behavior: none !important;
+}
+
+#concierge-backdrop {
+  touch-action: none;
+  overscroll-behavior: none;
+}
+
 .concierge-modal {
   position: fixed;
   top: calc(var(--vv-offset-top, 0px) + var(--vv-height, 100dvh) / 2);
@@ -4466,6 +4477,7 @@ body.has-drawer-open .map-legend {
   display: flex;
   flex-direction: column;
   overflow: hidden;
+  overscroll-behavior: contain;
   background: rgba(252, 251, 249, 0.94);
   backdrop-filter: blur(22px);
   border: 1px solid rgba(88, 24, 53, 0.28);
@@ -4478,6 +4490,8 @@ body.has-drawer-open .map-legend {
   flex: 1 1 auto;
   min-height: 0;
   overflow-y: auto;
+  overscroll-behavior-y: contain;
+  touch-action: pan-y;
   -webkit-overflow-scrolling: touch;
   padding-right: 4px;
 }
@@ -4503,7 +4517,7 @@ body.has-drawer-open .map-legend {
 }
 
 body.concierge-keyboard-open .concierge-corgi-wrap,
-body.concierge-keyboard-open .concierge-hero-copy {
+body.concierge-keyboard-open .concierge-subtitle {
   display: none;
 }
 
@@ -5592,9 +5606,14 @@ body.concierge-keyboard-open .concierge-chat-thread {
     overflow: hidden;
   }
 
+  .concierge-modal:has(#concierge-response:not(.hidden)) {
+    padding-top: 0;
+  }
+
   .concierge-modal:has(#concierge-response:not(.hidden)) .concierge-scroll-body {
     display: flex;
     flex-direction: column;
+    padding-top: 20px;
   }
 
   .concierge-modal:has(#concierge-response:not(.hidden)) .concierge-hero-row {
@@ -5610,8 +5629,9 @@ body.concierge-keyboard-open .concierge-chat-thread {
     position: sticky;
     top: 0;
     z-index: 3;
-    background: rgba(252, 251, 249, 0.97);
-    padding: 4px 36px 10px;
+    background: #FCFBF9;
+    padding: 18px 36px 10px;
+    margin: 0 -4px 0 0;
     border-bottom: 1px solid rgba(88, 24, 53, 0.08);
   }
 
@@ -5627,13 +5647,20 @@ body.concierge-keyboard-open .concierge-chat-thread {
   }
 
   body.concierge-keyboard-open .concierge-corgi-wrap,
-  body.concierge-keyboard-open .concierge-hero-copy {
+  body.concierge-keyboard-open .concierge-subtitle {
     display: none;
   }
 
   body.concierge-keyboard-open .concierge-modal {
-    max-height: calc(var(--vv-height, 100dvh) - 16px - env(safe-area-inset-top, 0px));
-    padding: 16px 16px 14px;
+    top: calc(var(--vv-offset-top, 0px) + 12px + env(safe-area-inset-top, 0px));
+    transform: none;
+    max-height: calc(var(--vv-height, 100dvh) - 22px - env(safe-area-inset-top, 0px));
+    padding: 18px 16px 14px;
+  }
+
+  body.concierge-keyboard-open .concierge-title {
+    font-size: 24px;
+    margin-bottom: 4px;
   }
 
   body.concierge-keyboard-open .concierge-form {

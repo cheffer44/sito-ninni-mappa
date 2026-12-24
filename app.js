@@ -1041,8 +1041,7 @@
           : 'Consigliati per la tua richiesta';
     }
     if (els.conciergeBannerQuery) {
-      els.conciergeBannerQuery.textContent =
-        hasConcierge && state.filters.conciergeQuery ? `· "${state.filters.conciergeQuery}"` : '';
+      els.conciergeBannerQuery.textContent = '';
     }
     els.mapSearchInput.value = state.filters.search;
     if (!state.filters.radiusOrigin) {
@@ -1955,7 +1954,7 @@
       return `${lead} Ti direi ${first.name} a ${first.city}${detail}.`;
     }
     const second = venues[1];
-    return `${lead} Partirei da ${first.name} (${first.city})${detail}, oppure ${second.name}.`;
+    return `${lead} Partirei da ${first.name} (${first.neighborhood || first.city})${detail}, oppure ${second.name}.`;
   }
 
   function editDistance(a, b) {
@@ -2333,6 +2332,27 @@
     });
   }
 
+  // Prevent iOS Safari / Web App from scrolling the background page when Concierge is open
+  document.addEventListener('touchmove', (e) => {
+    if (!els.conciergeModal || els.conciergeModal.classList.contains('hidden')) return;
+    const inHorizResults = e.target.closest && e.target.closest('.concierge-results-grid');
+    if (inHorizResults) return;
+    const scrollBody = els.conciergeScrollBody;
+    const inScrollBody = scrollBody && scrollBody.contains(e.target);
+    if (!inScrollBody || scrollBody.scrollHeight <= scrollBody.clientHeight) {
+      if (e.cancelable) e.preventDefault();
+    }
+  }, { passive: false });
+
+  if (els.conciergeScrollBody) {
+    els.conciergeScrollBody.addEventListener('touchstart', () => {
+      const el = els.conciergeScrollBody;
+      if (el.scrollHeight <= el.clientHeight) return;
+      if (el.scrollTop <= 0) el.scrollTop = 1;
+      else if (el.scrollTop + el.clientHeight >= el.scrollHeight) el.scrollTop = el.scrollHeight - el.clientHeight - 1;
+    }, { passive: true });
+  }
+
   async function renderConciergeResults(query) {
     const trimmed = query.trim();
     if (!trimmed || !els.conciergeChatThread) return;
@@ -2373,7 +2393,7 @@
         <button type="button" class="concierge-result-card" data-concierge-open="${escapeHtml(v.id)}">
           <img src="${escapeHtml(v.images[0])}" alt="${escapeHtml(v.name)}" onerror="this.onerror=null;this.src='${FALLBACK_IMAGE}';" />
           <div class="concierge-result-meta">
-            <div class="concierge-result-city">${escapeHtml(v.city)}</div>
+            <div class="concierge-result-city">${escapeHtml(v.city)} · ${escapeHtml(v.neighborhood)}</div>
             <div class="concierge-result-name">${escapeHtml(v.name)}</div>
             <div class="concierge-result-cat">${escapeHtml(v.category)}</div>
           </div>
