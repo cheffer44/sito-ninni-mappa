@@ -235,6 +235,11 @@
     savedGrid: document.getElementById('saved-grid'),
     savedEmpty: document.getElementById('saved-empty'),
     savedGoExploreBtn: document.getElementById('saved-go-explore-btn'),
+    savedTools: document.getElementById('saved-tools'),
+    savedSearchInput: document.getElementById('saved-search-input'),
+    savedSearchClear: document.getElementById('saved-search-clear'),
+    savedFilterEmpty: document.getElementById('saved-filter-empty'),
+    savedResetFilterBtn: document.getElementById('saved-reset-filter-btn'),
     savedShowMapBtn: document.getElementById('saved-show-map-btn'),
     savedMapBanner: document.getElementById('saved-map-banner'),
     exitSavedMapBtn: document.getElementById('exit-saved-map-btn'),
@@ -299,6 +304,38 @@
     'British Columbia',
     'Bali'
   ]);
+
+  const CITY_TO_COUNTRY = {
+    'Milano': 'Italia',
+    'Roma': 'Italia',
+    'Costiera Amalfitana': 'Italia',
+    'Parigi': 'Francia',
+    'Normandia': 'Francia',
+    'St. Moritz': 'Svizzera',
+    'Londra': 'Regno Unito',
+    'New York': 'Stati Uniti',
+    'Formentera': 'Spagna',
+    'Stoccolma': 'Svezia',
+    'Giappone': 'Giappone',
+    'Tokyo': 'Giappone',
+    'Marocco': 'Marocco',
+    'Thailandia': 'Thailandia',
+    'Bali': 'Indonesia',
+    'Dubai': 'Emirati Arabi',
+    'Shanghai': 'Cina',
+    'Rio de Janeiro': 'Brasile',
+    'Perù': 'Perù',
+    'Sudafrica': 'Sudafrica',
+    'Tanzania': 'Tanzania',
+    'British Columbia': 'Canada'
+  };
+
+  function getVenueCountry(v) {
+    if (!v) return '';
+    return CITY_TO_COUNTRY[v.city] || v.city || '';
+  }
+
+  let savedFilterQuery = '';
 
   function getDisplayLocality(v) {
     if (!v) return '';
@@ -1353,14 +1390,45 @@
     if (els.savedShowMapBtn) {
       els.savedShowMapBtn.classList.toggle('hidden', savedVenues.length === 0);
     }
+    if (els.savedTools) {
+      els.savedTools.classList.toggle('hidden', savedVenues.length === 0);
+    }
     if (savedVenues.length === 0) {
+      savedFilterQuery = '';
+      if (els.savedSearchInput) els.savedSearchInput.value = '';
+      if (els.savedSearchClear) els.savedSearchClear.classList.add('hidden');
+      if (els.savedFilterEmpty) els.savedFilterEmpty.classList.add('hidden');
       els.savedGrid.innerHTML = '';
       els.savedEmpty.classList.remove('hidden');
       return;
     }
 
     els.savedEmpty.classList.add('hidden');
-    els.savedGrid.innerHTML = savedVenues.map((v) => renderVenueCardHTML(v, { showHighlight: true })).join('');
+
+    const q = savedFilterQuery.trim().toLowerCase();
+    const notesMap = q ? loadPlaceNotes() : null;
+    const visibleVenues = savedVenues.filter((v) => {
+      if (!q) return true;
+      const note = notesMap ? (notesMap[v.id] || '') : '';
+      const hay = [
+        v.name,
+        v.city,
+        getDisplayLocality(v),
+        getVenueCountry(v),
+        v.category,
+        v.story,
+        v.highlight,
+        note
+      ]
+        .join(' ')
+        .toLowerCase();
+      return hay.includes(q);
+    });
+
+    if (els.savedFilterEmpty) {
+      els.savedFilterEmpty.classList.toggle('hidden', visibleVenues.length > 0);
+    }
+    els.savedGrid.innerHTML = visibleVenues.map((v) => renderVenueCardHTML(v, { showHighlight: true })).join('');
   }
 
   // =========================================================
@@ -1432,6 +1500,25 @@
     if (state.activeVenueId === venueId && els.drawer.classList.contains('open')) {
       const venue = VENUES.find((v) => v.id === venueId);
       if (venue) renderDrawerContent(venue);
+    }
+
+    if (!wasSaved) {
+      if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+        try { navigator.vibrate(12); } catch (_) {}
+      }
+      requestAnimationFrame(() => {
+        const targets = [
+          ...document.querySelectorAll(`[data-fav-id="${CSS.escape(venueId)}"]`),
+          document.getElementById('drawer-fav-btn'),
+          els.dockSavedCount
+        ].filter(Boolean);
+        targets.forEach((el) => {
+          el.classList.remove('is-just-saved');
+          void el.offsetWidth;
+          el.classList.add('is-just-saved');
+          setTimeout(() => el.classList.remove('is-just-saved'), 650);
+        });
+      });
     }
 
     if (!wasSaved) {
@@ -2323,10 +2410,28 @@
     }
   }
 
+  function applyConciergeTimeTouch() {
+    if (!els.conciergeInput) return;
+    const now = new Date();
+    const mins = now.getHours() * 60 + now.getMinutes();
+    if (mins >= 5 * 60 && mins <= 10 * 60 + 45) {
+      els.conciergeInput.placeholder = 'Es. Un caffè o una pasticceria per stamattina…';
+    } else if (mins >= 10 * 60 + 46 && mins <= 14 * 60 + 4) {
+      els.conciergeInput.placeholder = 'Es. Un pranzo veloce, un caffè…';
+    } else if (mins >= 14 * 60 + 5 && mins <= 17 * 60 + 29) {
+      els.conciergeInput.placeholder = 'Es. Un giro alla ricerca di arredi…';
+    } else if (mins >= 17 * 60 + 30 && mins <= 21 * 60 + 59) {
+      els.conciergeInput.placeholder = 'Es. Un ristorante per stasera o un cocktail bar…';
+    } else {
+      els.conciergeInput.placeholder = 'Es. Un hotel silenzioso o un ultimo drink…';
+    }
+  }
+
   function openConciergeModal() {
     els.conciergeBackdrop.classList.remove('hidden');
     els.conciergeModal.classList.remove('hidden');
     els.conciergeModal.scrollTop = 0;
+    applyConciergeTimeTouch();
     syncConciergeViewport();
     if (window.innerWidth > 860 && els.conciergeInput) {
       setTimeout(() => els.conciergeInput.focus(), 60);
@@ -3024,7 +3129,66 @@
 
   els.resetFiltersBtn.addEventListener('click', resetAllFilters);
   els.emptyResetBtn.addEventListener('click', resetAllFilters);
+  if (els.venuesGrid && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    let hoveredMapEntry = null;
+    const clearHoveredPin = () => {
+      if (!hoveredMapEntry) return;
+      const el = hoveredMapEntry.marker.getElement();
+      if (el) el.classList.remove('is-hover-highlight');
+      hoveredMapEntry.marker.setZIndexOffset(0);
+      hoveredMapEntry = null;
+    };
+
+    els.venuesGrid.addEventListener('mouseover', (e) => {
+      if (window.innerWidth <= 860) return;
+      const card = e.target.closest('.venue-card');
+      if (!card) {
+        clearHoveredPin();
+        return;
+      }
+      const entry = markersById.get(card.dataset.id);
+      if (hoveredMapEntry === entry) return;
+      clearHoveredPin();
+      if (!entry) return;
+      const el = entry.marker.getElement();
+      if (el) el.classList.add('is-hover-highlight');
+      entry.marker.setZIndexOffset(900);
+      hoveredMapEntry = entry;
+    });
+
+    els.venuesGrid.addEventListener('mouseleave', clearHoveredPin);
+  }
+
   els.savedGoExploreBtn.addEventListener('click', () => switchView('esplora'));
+
+  if (els.savedSearchInput) {
+    els.savedSearchInput.addEventListener('input', () => {
+      savedFilterQuery = els.savedSearchInput.value || '';
+      if (els.savedSearchClear) {
+        els.savedSearchClear.classList.toggle('hidden', !savedFilterQuery.trim());
+      }
+      renderSavedView();
+    });
+  }
+
+  if (els.savedSearchClear) {
+    els.savedSearchClear.addEventListener('click', () => {
+      savedFilterQuery = '';
+      if (els.savedSearchInput) els.savedSearchInput.value = '';
+      els.savedSearchClear.classList.add('hidden');
+      renderSavedView();
+      if (els.savedSearchInput) els.savedSearchInput.focus();
+    });
+  }
+
+  if (els.savedResetFilterBtn) {
+    els.savedResetFilterBtn.addEventListener('click', () => {
+      savedFilterQuery = '';
+      if (els.savedSearchInput) els.savedSearchInput.value = '';
+      if (els.savedSearchClear) els.savedSearchClear.classList.add('hidden');
+      renderSavedView();
+    });
+  }
 
   els.resetWorldBtn.addEventListener('click', () => {
     if (map) map.flyTo(WORLD_CENTER, WORLD_ZOOM, { duration: 0.9 });

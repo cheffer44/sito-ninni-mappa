@@ -35,7 +35,7 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
     integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
 
-  <link rel="stylesheet" href="styles.css?v=20261226z104" />
+  <link rel="stylesheet" href="styles.css?v=20261226z107" />
 </head>
 
 <body>
@@ -701,8 +701,34 @@
         <button type="button" id="saved-pwa-btn" class="pwa-saved-btn">Salva su Home</button>
       </div>
 
+      <div id="saved-tools" class="saved-tools hidden">
+        <div id="saved-passport" class="saved-passport" aria-label="Passaporto delle nazioni salvate"></div>
+        <div class="saved-search-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor"
+            stroke-width="1.8" aria-hidden="true">
+            <circle cx="11" cy="11" r="7.5"></circle>
+            <path d="m21 21-4.35-4.35"></path>
+          </svg>
+          <input type="search" id="saved-search-input" class="saved-search-input"
+            placeholder="Cerca nome, città, nazione o appunto…" autocomplete="off" />
+          <button type="button" id="saved-search-clear" class="saved-search-clear hidden"
+            aria-label="Cancella ricerca">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"
+              aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
       <div id="saved-grid" class="saved-grid">
         <!-- Popolato da app.js -->
+      </div>
+
+      <div id="saved-filter-empty" class="empty-state hidden">
+        <p class="empty-desc">Nessun indirizzo salvato corrisponde alla ricerca.</p>
+        <button type="button" id="saved-reset-filter-btn" class="btn-edition-primary">Mostra tutti i salvati</button>
       </div>
 
       <div id="saved-empty" class="empty-state hidden">
@@ -881,7 +907,7 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
     integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script src="data.js?v=20261222z13"></script>
-  <script src="app.js?v=20261226z78"></script>
+  <script src="app.js?v=20261226z84"></script>
 </body>
 
 </html>
