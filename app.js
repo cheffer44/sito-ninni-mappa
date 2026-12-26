@@ -1489,10 +1489,19 @@
     updateSavedCountUI();
 
     if (state.currentView === 'mappa') {
-      const openPopupVenueId = Array.from(markersById.entries()).find(([, entry]) => entry.marker.isPopupOpen())?.[0];
-      renderMapView(false);
-      if (openPopupVenueId && markersById.has(openPopupVenueId)) {
-        markersById.get(openPopupVenueId).marker.openPopup();
+      if (state.filters.status === 'saved') {
+        const openPopupVenueId = Array.from(markersById.entries()).find(([, entry]) => entry.marker.isPopupOpen())?.[0];
+        renderMapView(false);
+        if (openPopupVenueId && markersById.has(openPopupVenueId)) {
+          markersById.get(openPopupVenueId).marker.openPopup();
+        }
+      } else {
+        const isNowSaved = !wasSaved;
+        document.querySelectorAll(`[data-fav-id="${CSS.escape(venueId)}"]`).forEach((btn) => {
+          btn.classList.toggle('saved', isNowSaved);
+          btn.setAttribute('aria-pressed', String(isNowSaved));
+          btn.setAttribute('aria-label', isNowSaved ? 'Rimuovi dai salvati' : 'Salva nei preferiti');
+        });
       }
     }
     if (state.currentView === 'salvati') renderSavedView();
@@ -1500,25 +1509,6 @@
     if (state.activeVenueId === venueId && els.drawer.classList.contains('open')) {
       const venue = VENUES.find((v) => v.id === venueId);
       if (venue) renderDrawerContent(venue);
-    }
-
-    if (!wasSaved) {
-      if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
-        try { navigator.vibrate(12); } catch (_) {}
-      }
-      requestAnimationFrame(() => {
-        const targets = [
-          ...document.querySelectorAll(`[data-fav-id="${CSS.escape(venueId)}"]`),
-          document.getElementById('drawer-fav-btn'),
-          els.dockSavedCount
-        ].filter(Boolean);
-        targets.forEach((el) => {
-          el.classList.remove('is-just-saved');
-          void el.offsetWidth;
-          el.classList.add('is-just-saved');
-          setTimeout(() => el.classList.remove('is-just-saved'), 650);
-        });
-      });
     }
 
     if (!wasSaved) {

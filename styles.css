@@ -3285,42 +3285,6 @@ input[type="search"]::-webkit-search-decoration {
   stroke: var(--peony);
 }
 
-.card-fav-btn.is-just-saved,
-#drawer-fav-btn.is-just-saved,
-.dock-badge.is-just-saved {
-  position: relative;
-  animation: favHeartBeat 0.48s var(--ease-velvet) both;
-}
-
-.card-fav-btn.is-just-saved::after,
-#drawer-fav-btn.is-just-saved::after {
-  content: '';
-  position: absolute;
-  inset: -2px;
-  border-radius: inherit;
-  border: 1.5px solid rgba(244, 194, 194, 0.9);
-  pointer-events: none;
-  animation: favPeonyRipple 0.58s var(--ease-velvet) forwards;
-}
-
-@keyframes favHeartBeat {
-  0% { transform: scale(1); }
-  35% { transform: scale(1.18); }
-  70% { transform: scale(0.96); }
-  100% { transform: scale(1); }
-}
-
-@keyframes favPeonyRipple {
-  0% {
-    opacity: 0.95;
-    transform: scale(0.95);
-  }
-  100% {
-    opacity: 0;
-    transform: scale(1.42);
-  }
-}
-
 .card-body {
   position: relative;
   padding: 18px 20px 20px;
