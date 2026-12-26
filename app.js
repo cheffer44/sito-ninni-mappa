@@ -3134,11 +3134,12 @@
       if (window.innerWidth > 860 || !els.drawer.classList.contains('open')) return;
       if (e.touches.length !== 1) return;
       startedOnHandle = Boolean(handleBar && handleBar.contains(e.target));
+      const startedOnGallery = Boolean(e.target.closest && e.target.closest('.drawer-gallery'));
       const drawerRect = els.drawer.getBoundingClientRect();
       const touchOffsetY = e.touches[0].clientY - drawerRect.top;
-      const startedNearTop = startedOnHandle || touchOffsetY <= 72;
+      const startedInSwipeZone = startedOnHandle || startedOnGallery || touchOffsetY <= 72;
       const atScrollTop = !els.drawerContent || els.drawerContent.scrollTop <= 0;
-      if (!startedNearTop || (!startedOnHandle && !atScrollTop)) return;
+      if (!startedInSwipeZone || (!startedOnHandle && !atScrollTop)) return;
       startY = e.touches[0].clientY;
       startX = e.touches[0].clientX;
       startTime = Date.now();
@@ -3151,10 +3152,14 @@
       if (e.touches.length !== 1 || !startTime) return;
       const dy = e.touches[0].clientY - startY;
       const dx = Math.abs(e.touches[0].clientX - startX);
+      const canDragDown = startedOnHandle || !els.drawerContent || els.drawerContent.scrollTop <= 0;
       if (!isDragging) {
-        if (dy > 8 && dy > dx * 1.15 && (startedOnHandle || !els.drawerContent || els.drawerContent.scrollTop <= 0)) {
-          isDragging = true;
-          els.drawer.style.transition = 'none';
+        if (dy > 0 && dy > dx && canDragDown) {
+          if (e.cancelable) e.preventDefault();
+          if (dy > 6) {
+            isDragging = true;
+            els.drawer.style.transition = 'none';
+          }
         } else if (dy < -8 || dx > 16) {
           startTime = 0;
           return;

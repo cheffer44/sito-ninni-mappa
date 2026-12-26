@@ -3975,6 +3975,14 @@ html.is-standalone .site-header.is-over-hero.is-header-hidden {
   background: rgba(22, 34, 28, 0.45);
   backdrop-filter: blur(6px);
   z-index: 490;
+  touch-action: none;
+  overscroll-behavior: none;
+}
+
+html:has(body.has-drawer-open),
+body.has-drawer-open {
+  overflow: hidden !important;
+  overscroll-behavior: none !important;
 }
 
 body.has-drawer-open .map-legend {
@@ -4025,6 +4033,7 @@ body.has-drawer-open .map-legend {
 
 .drawer-content {
   overflow-y: auto;
+  overscroll-behavior-y: contain;
   height: 100%;
   padding: 26px 30px 44px;
 }
