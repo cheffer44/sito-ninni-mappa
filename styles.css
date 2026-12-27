@@ -1431,6 +1431,21 @@ html.is-standalone .site-header.is-over-hero.is-header-hidden {
   background: transparent;
 }
 
+#sec-mood .sec-head-split,
+#sec-schedule .sec-head-split,
+#sec-categories .sec-head-split {
+  justify-content: center;
+  text-align: center;
+}
+
+@media (min-width: 861px) {
+  #sec-mood .sec-head-split,
+  #sec-schedule .sec-head-split,
+  #sec-categories .sec-head-split {
+    margin-bottom: 44px;
+  }
+}
+
 .saved-head-card {
   background: rgba(252, 251, 249, 0.92);
   border-radius: 2px;
@@ -1443,7 +1458,7 @@ html.is-standalone .site-header.is-over-hero.is-header-hidden {
 .sec-title {
   margin: 0;
   font-family: 'Monsieur La Doulaise', 'Playfair Display', cursive;
-  font-size: clamp(41px, 4.5vw, 64px);
+  font-size: clamp(45.5px, 4.5vw, 64px);
   font-weight: 400;
   line-height: 1.08;
   color: var(--ink);
@@ -1952,7 +1967,7 @@ html.is-standalone .site-header.is-over-hero.is-header-hidden {
 .bento-mood-cta {
   margin-top: 8px;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 500;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -1994,9 +2009,9 @@ html.is-standalone .site-header.is-over-hero.is-header-hidden {
 .plum-title {
   margin: 0;
   font-family: 'Monsieur La Doulaise', 'Playfair Display', cursive;
-  font-size: clamp(47px, 5.1vw, 74px);
+  font-size: clamp(45.5px, 4.5vw, 64px);
   font-weight: 400;
-  line-height: 1.06;
+  line-height: 1.08;
   color: #FCFBF9;
   transform: skewX(15deg);
   transform-origin: left center;
@@ -2009,7 +2024,7 @@ html.is-standalone .site-header.is-over-hero.is-header-hidden {
 
 .plum-lead {
   margin: 0;
-  font-size: 16px;
+  font-size: 15px;
   line-height: 1.7;
   color: rgba(252, 251, 249, 0.84);
   max-width: 490px;
@@ -2019,7 +2034,7 @@ html.is-standalone .site-header.is-over-hero.is-header-hidden {
   margin-top: 12px;
   align-self: flex-start;
   font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-size: 10.5px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: #FCFBF9;
@@ -5423,6 +5438,16 @@ body.concierge-keyboard-open .concierge-chat-thread {
 
   .plum-copy {
     padding: 34px 24px;
+    align-items: center;
+    text-align: center;
+  }
+
+  .plum-cta {
+    align-self: center;
+  }
+
+  .plum-title {
+    transform-origin: center center;
   }
 
   .trips-scroller {
