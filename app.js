@@ -1722,14 +1722,62 @@
 
     const shareBtn = document.getElementById('drawer-share-btn');
     if (shareBtn) {
+      const showShareCopiedNotice = () => {
+        const labelEl = shareBtn.querySelector('span');
+        if (labelEl) {
+          const orig = labelEl.textContent;
+          labelEl.textContent = 'Link copiato ✓';
+          shareBtn.classList.add('is-copied');
+          setTimeout(() => {
+            labelEl.textContent = orig;
+            shareBtn.classList.remove('is-copied');
+          }, 2000);
+        }
+        let toast = document.getElementById('editorial-toast');
+        if (!toast) {
+          toast = document.createElement('div');
+          toast.id = 'editorial-toast';
+          toast.className = 'editorial-toast';
+          toast.setAttribute('role', 'status');
+          toast.setAttribute('aria-live', 'polite');
+          document.body.appendChild(toast);
+        }
+        toast.textContent = 'Link copiato negli appunti';
+        toast.classList.remove('is-visible');
+        void toast.offsetWidth;
+        toast.classList.add('is-visible');
+        clearTimeout(toast._hideTimer);
+        toast._hideTimer = setTimeout(() => {
+          toast.classList.remove('is-visible');
+        }, 2200);
+      };
+
       shareBtn.addEventListener('click', () => {
         const shareUrl = `${window.location.origin}${window.location.pathname}#place=${encodeURIComponent(v.id)}`;
         const shareText = `${v.name} (${v.city}) — dal taccuino di Ludovica`;
+
+        const copyToClipboard = () => {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(shareUrl).then(showShareCopiedNotice).catch(() => {});
+          } else {
+            const tmp = document.createElement('textarea');
+            tmp.value = shareUrl;
+            tmp.setAttribute('readonly', '');
+            tmp.style.position = 'fixed';
+            tmp.style.opacity = '0';
+            document.body.appendChild(tmp);
+            tmp.select();
+            try {
+              if (document.execCommand('copy')) showShareCopiedNotice();
+            } catch (_) {}
+            tmp.remove();
+          }
+        };
+
+        copyToClipboard();
+
         if (navigator.share) {
           navigator.share({ title: v.name, text: shareText, url: shareUrl }).catch(() => {});
-        } else {
-          const waUrl = `https://wa.me/?text=${encodeURIComponent(`${shareText}\n${shareUrl}`)}`;
-          window.open(waUrl, '_blank', 'noopener,noreferrer');
         }
       });
     }
