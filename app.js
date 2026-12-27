@@ -3602,7 +3602,18 @@
     if (els.invitationOverlay) {
       els.invitationOverlay.classList.add('hidden');
     }
+    if (state.currentView !== 'mappa') {
+      switchView('mappa');
+    }
     openDrawer(venue.id);
+    if (map) {
+      requestAnimationFrame(() => {
+        map.invalidateSize({ animate: false });
+        map.setView([venue.lat, venue.lng], Math.max(map.getZoom(), 13), { animate: false });
+        const entry = markersById.get(venue.id);
+        if (entry) entry.marker.openPopup();
+      });
+    }
   }
 
   openPlaceFromHash();

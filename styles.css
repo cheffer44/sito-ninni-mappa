@@ -5450,6 +5450,17 @@ body.concierge-keyboard-open .concierge-chat-thread {
     transform-origin: center center;
   }
 
+  .editorial-toast {
+    top: calc(16px + env(safe-area-inset-top, 0px));
+    bottom: auto;
+    transform: translate(-50%, -14px);
+    white-space: nowrap;
+  }
+
+  .editorial-toast.is-visible {
+    transform: translate(-50%, 0);
+  }
+
   .trips-scroller {
     width: 100vw;
     margin-left: calc(50% - 50vw);
